@@ -14,7 +14,219 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          business_type: string | null
+          created_at: string
+          email: string
+          id: string
+          name: string
+          phone: string
+          requirement: string
+          source: string
+        }
+        Insert: {
+          business_type?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          phone: string
+          requirement: string
+          source?: string
+        }
+        Update: {
+          business_type?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          phone?: string
+          requirement?: string
+          source?: string
+        }
+        Relationships: []
+      }
+      order_items: {
+        Row: {
+          id: string
+          line_total_inr: number
+          order_id: string
+          product_id: string | null
+          product_name: string
+          quantity: number
+          unit_price_inr: number
+          weight_kg: number
+        }
+        Insert: {
+          id?: string
+          line_total_inr: number
+          order_id: string
+          product_id?: string | null
+          product_name: string
+          quantity: number
+          unit_price_inr: number
+          weight_kg: number
+        }
+        Update: {
+          id?: string
+          line_total_inr?: number
+          order_id?: string
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          unit_price_inr?: number
+          weight_kg?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          address_line1: string
+          address_line2: string | null
+          city: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          notes: string | null
+          payment_method: string
+          phone: string
+          pincode: string
+          shipping_inr: number
+          state: string
+          status: string
+          subtotal_inr: number
+          total_inr: number
+          user_id: string | null
+        }
+        Insert: {
+          address_line1: string
+          address_line2?: string | null
+          city: string
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          notes?: string | null
+          payment_method?: string
+          phone: string
+          pincode: string
+          shipping_inr?: number
+          state: string
+          status?: string
+          subtotal_inr: number
+          total_inr: number
+          user_id?: string | null
+        }
+        Update: {
+          address_line1?: string
+          address_line2?: string | null
+          city?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          notes?: string | null
+          payment_method?: string
+          phone?: string
+          pincode?: string
+          shipping_inr?: number
+          state?: string
+          status?: string
+          subtotal_inr?: number
+          total_inr?: number
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          featured: boolean
+          id: string
+          image_url: string
+          in_stock: boolean
+          name: string
+          price_inr: number
+          slug: string
+          sort_order: number
+          weight_kg: number
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          featured?: boolean
+          id?: string
+          image_url: string
+          in_stock?: boolean
+          name: string
+          price_inr: number
+          slug: string
+          sort_order?: number
+          weight_kg: number
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          featured?: boolean
+          id?: string
+          image_url?: string
+          in_stock?: boolean
+          name?: string
+          price_inr?: number
+          slug?: string
+          sort_order?: number
+          weight_kg?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
