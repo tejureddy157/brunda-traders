@@ -33,53 +33,54 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Nunito Sans", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 1rem;
 
-  /* Brand */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.22 0.02 145);
+  /* Forest & Moss palette */
+  --background: oklch(0.985 0.008 95);          /* warm cream #FBF9F3 */
+  --foreground: oklch(0.22 0.03 150);           /* deep forest ink */
 
-  --primary: oklch(0.45 0.12 145);          /* #2E7D32 natural green */
-  --primary-foreground: oklch(0.99 0.01 90);
-  --primary-glow: oklch(0.58 0.14 145);
+  --primary: oklch(0.32 0.06 152);              /* #1a3c2a deep forest */
+  --primary-foreground: oklch(0.985 0.012 95);
+  --primary-glow: oklch(0.45 0.08 150);         /* #2d5a3d */
 
-  --gold: oklch(0.78 0.14 80);              /* #F9A825 golden rice */
-  --gold-foreground: oklch(0.22 0.03 80);
+  --gold: oklch(0.78 0.11 95);                  /* warm sand-gold accent */
+  --gold-foreground: oklch(0.22 0.03 150);
 
-  --cream: oklch(0.98 0.02 90);             /* #FFF8E1 */
+  --cream: oklch(0.97 0.018 95);                /* soft cream tile */
 
-  --secondary: oklch(0.96 0.015 90);
-  --secondary-foreground: oklch(0.22 0.03 145);
-  --muted: oklch(0.97 0.005 100);
-  --muted-foreground: oklch(0.5 0.02 145);
-  --accent: oklch(0.96 0.04 90);
-  --accent-foreground: oklch(0.3 0.05 145);
+  --secondary: oklch(0.92 0.04 150);            /* moss soft #a0c49d */
+  --secondary-foreground: oklch(0.25 0.05 150);
+  --muted: oklch(0.95 0.012 95);
+  --muted-foreground: oklch(0.48 0.03 150);
+  --accent: oklch(0.72 0.09 148);               /* #5a8a5c sage */
+  --accent-foreground: oklch(0.99 0.01 95);
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 145);
+  --card-foreground: oklch(0.22 0.03 150);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.02 145);
+  --popover-foreground: oklch(0.22 0.03 150);
 
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.92 0.01 100);
-  --input: oklch(0.92 0.01 100);
-  --ring: oklch(0.45 0.12 145);
+  --border: oklch(0.9 0.015 100);
+  --input: oklch(0.92 0.012 100);
+  --ring: oklch(0.45 0.08 150);
 
   /* Gradients & shadows */
-  --gradient-hero: linear-gradient(135deg, oklch(0.45 0.12 145 / 0.85), oklch(0.3 0.06 145 / 0.6));
-  --gradient-gold: linear-gradient(135deg, var(--gold), oklch(0.85 0.16 80));
-  --gradient-cream: linear-gradient(180deg, var(--cream), oklch(1 0 0));
-  --shadow-elegant: 0 10px 40px -10px oklch(0.45 0.12 145 / 0.18);
-  --shadow-soft: 0 4px 20px -8px oklch(0.22 0.02 145 / 0.12);
-  --shadow-gold: 0 8px 30px -8px oklch(0.78 0.14 80 / 0.35);
-  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --gradient-hero: linear-gradient(110deg, oklch(0.22 0.05 150 / 0.9) 0%, oklch(0.32 0.06 152 / 0.55) 45%, transparent 90%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.11 95), oklch(0.7 0.12 75));
+  --gradient-cream: linear-gradient(180deg, var(--cream), oklch(0.99 0.008 95));
+  --gradient-forest: linear-gradient(135deg, oklch(0.32 0.06 152), oklch(0.22 0.05 150));
+  --shadow-elegant: 0 24px 60px -28px oklch(0.22 0.05 150 / 0.35);
+  --shadow-soft: 0 8px 30px -16px oklch(0.22 0.05 150 / 0.18);
+  --shadow-gold: 0 14px 40px -16px oklch(0.7 0.12 75 / 0.45);
+  --transition-smooth: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dark {
@@ -110,11 +111,13 @@
   .bg-gradient-hero { background-image: var(--gradient-hero); }
   .bg-gradient-gold { background-image: var(--gradient-gold); }
   .bg-gradient-cream { background-image: var(--gradient-cream); }
+  .bg-gradient-forest { background-image: var(--gradient-forest); }
   .shadow-elegant { box-shadow: var(--shadow-elegant); }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-gold { box-shadow: var(--shadow-gold); }
   .transition-smooth { transition: var(--transition-smooth); }
   .text-balance { text-wrap: balance; }
+  .font-display { font-family: var(--font-serif); font-style: italic; font-weight: 500; }
   .container-page { max-width: 1280px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
   @media (min-width: 768px) { .container-page { padding-left: 2rem; padding-right: 2rem; } }
 }
