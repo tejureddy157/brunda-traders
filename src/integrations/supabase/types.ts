@@ -113,7 +113,7 @@ export type Database = {
           status: string
           subtotal_inr: number
           total_inr: number
-          user_id: string | null
+          user_id: string
         }
         Insert: {
           address_line1: string
@@ -132,7 +132,7 @@ export type Database = {
           status?: string
           subtotal_inr: number
           total_inr: number
-          user_id?: string | null
+          user_id: string
         }
         Update: {
           address_line1?: string
@@ -151,7 +151,7 @@ export type Database = {
           status?: string
           subtotal_inr?: number
           total_inr?: number
-          user_id?: string | null
+          user_id?: string
         }
         Relationships: []
       }
