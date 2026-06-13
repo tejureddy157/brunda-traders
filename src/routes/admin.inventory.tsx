@@ -59,8 +59,8 @@ function InventoryPage() {
       await supabase.from("notifications").insert({
         type: "low_stock",
         title: `Low stock: ${row.name}`,
-        message: `Only ${newQty} units left (threshold ${row.min_stock_threshold})`,
-        severity: newQty === 0 ? "critical" : "warning",
+        body: `Only ${newQty} units left (threshold ${row.min_stock_threshold})`,
+        payload: { product_id: row.id, qty: newQty, severity: newQty === 0 ? "critical" : "warning" },
       }).then(() => {}, () => {});
     }
     refresh();
