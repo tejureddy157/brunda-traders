@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      addresses: {
+        Row: {
+          address_line1: string
+          address_line2: string | null
+          city: string
+          created_at: string
+          full_name: string
+          id: string
+          is_default: boolean
+          label: string | null
+          phone: string
+          pincode: string
+          state: string
+          user_id: string
+        }
+        Insert: {
+          address_line1: string
+          address_line2?: string | null
+          city: string
+          created_at?: string
+          full_name: string
+          id?: string
+          is_default?: boolean
+          label?: string | null
+          phone: string
+          pincode: string
+          state: string
+          user_id: string
+        }
+        Update: {
+          address_line1?: string
+          address_line2?: string | null
+          city?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          is_default?: boolean
+          label?: string | null
+          phone?: string
+          pincode?: string
+          state?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           business_type: string | null
@@ -44,6 +89,36 @@ export type Database = {
           phone?: string
           requirement?: string
           source?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          payload: Json | null
+          read: boolean
+          title: string
+          type: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          payload?: Json | null
+          read?: boolean
+          title: string
+          type: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          payload?: Json | null
+          read?: boolean
+          title?: string
+          type?: string
         }
         Relationships: []
       }
@@ -164,11 +239,17 @@ export type Database = {
           id: string
           image_url: string
           in_stock: boolean
+          min_stock_threshold: number
           name: string
           price_inr: number
+          sku: string | null
           slug: string
           sort_order: number
+          status: string
+          stock_qty: number
+          updated_at: string
           weight_kg: number
+          wholesale_price_inr: number | null
         }
         Insert: {
           category: string
@@ -178,11 +259,17 @@ export type Database = {
           id?: string
           image_url: string
           in_stock?: boolean
+          min_stock_threshold?: number
           name: string
           price_inr: number
+          sku?: string | null
           slug: string
           sort_order?: number
+          status?: string
+          stock_qty?: number
+          updated_at?: string
           weight_kg: number
+          wholesale_price_inr?: number | null
         }
         Update: {
           category?: string
@@ -192,11 +279,17 @@ export type Database = {
           id?: string
           image_url?: string
           in_stock?: boolean
+          min_stock_threshold?: number
           name?: string
           price_inr?: number
+          sku?: string | null
           slug?: string
           sort_order?: number
+          status?: string
+          stock_qty?: number
+          updated_at?: string
           weight_kg?: number
+          wholesale_price_inr?: number | null
         }
         Relationships: []
       }
@@ -227,15 +320,114 @@ export type Database = {
         }
         Relationships: []
       }
+      stock_history: {
+        Row: {
+          change_qty: number
+          changed_by: string | null
+          created_at: string
+          id: string
+          new_qty: number
+          product_id: string
+          reason: string
+        }
+        Insert: {
+          change_qty: number
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          new_qty: number
+          product_id: string
+          reason?: string
+        }
+        Update: {
+          change_qty?: number
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          new_qty?: number
+          product_id?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_history_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wishlist: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wishlist_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_admin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role:
+        | "super_admin"
+        | "inventory_manager"
+        | "sales_manager"
+        | "customer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -362,6 +554,13 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: [
+        "super_admin",
+        "inventory_manager",
+        "sales_manager",
+        "customer",
+      ],
+    },
   },
 } as const
