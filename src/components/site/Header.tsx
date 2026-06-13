@@ -32,7 +32,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/auth" className="hidden sm:inline-flex items-center gap-1 text-sm font-medium px-3 py-2 rounded-md hover:bg-accent transition-smooth">
+          <Link to="/login" className="hidden sm:inline-flex items-center gap-1 text-sm font-medium px-3 py-2 rounded-md hover:bg-accent transition-smooth">
             <User className="h-4 w-4" /> Account
           </Link>
           <Link to="/cart" className="relative inline-flex items-center gap-1 px-3 py-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-smooth shadow-soft">
@@ -51,7 +51,7 @@ export function Header() {
             {nav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 text-base font-medium">{n.label}</Link>
             ))}
-            <Link to="/auth" onClick={() => setOpen(false)} className="py-2 text-base font-medium">Account</Link>
+            <Link to="/login" onClick={() => setOpen(false)} className="py-2 text-base font-medium">Account</Link>
           </nav>
         </div>
       )}
