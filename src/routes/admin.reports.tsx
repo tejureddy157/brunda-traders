@@ -12,7 +12,7 @@ export const Route = createFileRoute("/admin/reports")({
 });
 
 type O = { id: string; created_at: string; total_inr: number; full_name: string; email: string; status: string };
-type I = { product_name: string; qty: number; line_total_inr: number };
+type I = { product_name: string; quantity: number; line_total_inr: number };
 
 function ReportsPage() {
   const { admin, loading } = useRequireAdmin();
@@ -25,7 +25,7 @@ function ReportsPage() {
     (async () => {
       const [{ data: o }, { data: it }] = await Promise.all([
         supabase.from("orders").select("id,created_at,total_inr,full_name,email,status").order("created_at", { ascending: false }),
-        supabase.from("order_items").select("product_name,qty,line_total_inr"),
+        supabase.from("order_items").select("product_name,quantity,line_total_inr"),
       ]);
       setOrders((o ?? []) as O[]);
       setItems((it ?? []) as I[]);
@@ -44,7 +44,7 @@ function ReportsPage() {
     const map = new Map<string, { qty: number; revenue: number }>();
     for (const it of items) {
       const cur = map.get(it.product_name) ?? { qty: 0, revenue: 0 };
-      cur.qty += it.qty; cur.revenue += Number(it.line_total_inr);
+      cur.qty += it.quantity; cur.revenue += Number(it.line_total_inr);
       map.set(it.product_name, cur);
     }
     return [...map.entries()].sort((a, b) => b[1].revenue - a[1].revenue).slice(0, 10);

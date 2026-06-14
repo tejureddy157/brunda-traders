@@ -18,7 +18,7 @@ type Order = {
   status: string; total_inr: number; subtotal_inr: number; shipping_inr: number;
   payment_method: string; notes: string | null; user_id: string;
 };
-type Item = { id: string; product_name: string; qty: number; line_total_inr: number; unit_price_inr: number };
+type Item = { id: string; product_name: string; quantity: number; line_total_inr: number; unit_price_inr: number };
 
 const STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];
 
@@ -63,8 +63,10 @@ function OrdersPage() {
       const o = orders.find((x) => x.id === id);
       if (o) {
         await supabase.from("notifications").insert({
-          user_id: o.user_id, type: "order_delivered",
-          title: "Order delivered", message: `Your order #${o.id.slice(0, 8).toUpperCase()} has been delivered.`,
+          type: "order_delivered",
+          title: "Order delivered",
+          body: `Order #${o.id.slice(0, 8).toUpperCase()} for ${o.full_name} has been delivered.`,
+          payload: { order_id: o.id, user_id: o.user_id },
         });
       }
     }
@@ -159,7 +161,7 @@ function OrdersPage() {
             <div className="space-y-2 mb-4">
               {items.map((it) => (
                 <div key={it.id} className="flex justify-between text-sm border-b border-slate-800 pb-2">
-                  <span className="text-slate-300">{it.product_name} × {it.qty}</span>
+                  <span className="text-slate-300">{it.product_name} × {it.quantity}</span>
                   <span className="text-white">{inr(Number(it.line_total_inr))}</span>
                 </div>
               ))}
