@@ -17,7 +17,9 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as BulkCalculatorRouteImport } from './routes/bulk-calculator'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AiRecommendRouteImport } from './routes/ai-recommend'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -70,9 +72,19 @@ const CartRoute = CartRouteImport.update({
   path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BulkCalculatorRoute = BulkCalculatorRouteImport.update({
+  id: '/bulk-calculator',
+  path: '/bulk-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiRecommendRoute = AiRecommendRouteImport.update({
+  id: '/ai-recommend',
+  path: '/ai-recommend',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountRoute = AccountRouteImport.update({
@@ -135,7 +147,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/ai-recommend': typeof AiRecommendRoute
   '/auth': typeof AuthRoute
+  '/bulk-calculator': typeof BulkCalculatorRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -157,7 +171,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/ai-recommend': typeof AiRecommendRoute
   '/auth': typeof AuthRoute
+  '/bulk-calculator': typeof BulkCalculatorRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -180,7 +196,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/ai-recommend': typeof AiRecommendRoute
   '/auth': typeof AuthRoute
+  '/bulk-calculator': typeof BulkCalculatorRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -204,7 +222,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/ai-recommend'
     | '/auth'
+    | '/bulk-calculator'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -226,7 +246,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/ai-recommend'
     | '/auth'
+    | '/bulk-calculator'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -248,7 +270,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/ai-recommend'
     | '/auth'
+    | '/bulk-calculator'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -271,7 +295,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
+  AiRecommendRoute: typeof AiRecommendRoute
   AuthRoute: typeof AuthRoute
+  BulkCalculatorRoute: typeof BulkCalculatorRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
@@ -348,11 +374,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bulk-calculator': {
+      id: '/bulk-calculator'
+      path: '/bulk-calculator'
+      fullPath: '/bulk-calculator'
+      preLoaderRoute: typeof BulkCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-recommend': {
+      id: '/ai-recommend'
+      path: '/ai-recommend'
+      fullPath: '/ai-recommend'
+      preLoaderRoute: typeof AiRecommendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account': {
@@ -439,7 +479,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
+  AiRecommendRoute: AiRecommendRoute,
   AuthRoute: AuthRoute,
+  BulkCalculatorRoute: BulkCalculatorRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
