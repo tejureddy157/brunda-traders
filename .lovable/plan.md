@@ -1,77 +1,52 @@
-## Admin Portal — Implementation Plan
 
-Building a complete admin portal alongside the existing customer site. This is a large scope; I'll break it into reviewable phases and confirm before starting.
+## Goal
+Rebuild the Home page and supporting pages of this project to match `brundatraders.bolt.host` — same content, same brands (Bullet Brand, Brunda Bullet, Life Line, Brunda Gold), same sections, same features (AI recommender, bulk calculator, wholesale form). Keep our existing admin portal, cart, auth, and Lovable Cloud backend intact.
 
----
+## Sections to build (single scrolling Home + dedicated pages)
 
-### Phase A — Auth Split & Role System (foundation)
+Home (`/`):
+1. Announcement bar (phone / email) + sticky header with nav (Home, Products, About Us, Bulk Calculator, AI Recommend, Contact) + Cart
+2. Hero — video/image background, "From Our Farmers to Your Family", CTAs, animated stats strip (Years, Farmers, Customers, Tons, Districts, Rating)
+3. Premium Rice Brands — 4 product cards (Bullet Brand, Brunda Bullet, Life Line, Brunda Gold) with badges, star ratings, feature chips, MRP/discount, Add to Cart
+4. Farm to Table — 9-step process grid with icons + images + stat under each
+5. Rice Comparison table — grain length, aroma, softness, best uses, nutrition, cooking time
+6. AI Recommendation — pick dish (Daily Meals, Idli/Dosa, Biryani, Pongal, Hotel, Pulao) → Lovable AI returns best variety + reasoning
+7. Bulk Order Calculator — establishment type × meals/day → monthly kg + estimated cost + WhatsApp CTA
+8. Wholesale Partner Program — benefits grid + application form (writes to `leads`)
+9. Live Activity — animated "orders today / this week / kg shipped" + rolling recent orders feed
+10. Trust / certifications — FSSAI, ISO, AGMARK, GST + brand list
+11. About / Our Story block
+12. Gallery strip
+13. Why Choose Us — 8 tiles
+14. Testimonials — 4 customer cards + rating stats
+15. Contact — info cards + enquiry form (writes to `leads`)
+16. Footer
 
-**Database (migration):**
-- `app_role` enum: `super_admin`, `inventory_manager`, `sales_manager`, `customer`
-- `user_roles` table (separate from profiles) + `has_role()` security-definer function
-- Add columns/tables needed for the rest: `products` extended (`wholesale_price_inr`, `sku`, `stock_qty`, `min_stock_threshold`, `status`), `stock_history`, `notifications`, `wishlist`, `addresses`
-- Update `orders` RLS so admins can read/update all orders
-- RLS policies using `has_role()` everywhere
+Dedicated pages (reuse Home sections but standalone):
+- `/products` — full grid of the 4 YPR brands (variants by weight)
+- `/about` — story, mill info, certifications
+- `/bulk-calculator` — full calculator page
+- `/ai-recommend` — full AI recommender
+- `/contact` — full contact + enquiry
+- Keep existing `/cart`, `/checkout`, `/login`, `/register`, `/admin/*`
 
-**Routes:**
-- `/login` and `/register` → customer-only (rename current `/auth`, keep `/auth` as redirect)
-- `/admin/login` → admin-only auth page with distinct dark UI
-- `/admin/_layout` → guard: must be signed in AND have an admin role; otherwise redirect to `/admin/login`
-- Customer `/account` becomes hub: profile, orders, wishlist, addresses, track order
+## Data / backend
+- Seed `products` table with the 4 YPR brands (Bullet Brand 26kg, Brunda Bullet 25kg, Life Line 26kg, Brunda Gold 26kg) via a new migration; keep admin CRUD working
+- Wholesale form + Enquiry form → insert into existing `leads` table
+- Live Activity feed = animated mock data (no real orders needed on public page)
+- AI Recommendation → `createServerFn` calling Lovable AI Gateway (`google/gemini-3-flash-preview`), returns JSON `{ brand, reason, cookingTip }`
 
----
+## Assets
+Generate 4 product pack images (Bullet Brand silver 4D, Brunda Bullet, Life Line, Brunda Gold), a hero background (paddy field), and reuse existing gallery images. All uploaded via `lovable-assets`.
 
-### Phase B — Admin Dashboard
+## Design
+Keep existing Forest & Moss palette (deep green + gold) — it already matches the reference site closely. Lora serif headings + Nunito Sans body stays. Add subtle count-up animations for stats and a marquee for the live orders feed.
 
-- `/admin/dashboard` with stat cards (Revenue, Orders, Customers, Products, Low Stock, Pending)
-- Weekly sales chart (Mon–Sun, revenue + orders) using `recharts`
-- Monthly sales chart (Jan–Dec, revenue + orders + growth %)
-- Server functions: `getAdminStats`, `getWeeklySales`, `getMonthlySales` (admin-gated)
-- Sidebar nav layout distinct from customer site (dark theme, compact)
+## Out of scope for this pass
+- Real-time WhatsApp/email notifications on order events (already scaffolded elsewhere; not part of the visual rebuild)
+- Re-implementing admin portal (kept as-is)
 
----
+## Delivery
+One large batch: new/updated route files, a `lib/ypr-products.ts` catalog, a `lib/ai-recommend.functions.ts` server function, one migration to seed products, generated product images, and a rebuilt `routes/index.tsx` composed of section components under `src/components/site/sections/`.
 
-### Phase C — Product & Inventory Management
-
-- `/admin/products` — table list + Add/Edit/Delete (dialog forms)
-- Add Product fields: name, category, images (URL list), description, price, wholesale price, stock, weight, SKU, status, featured
-- Image upload via Supabase Storage bucket `product-images`
-- `/admin/inventory` — stock table with green/yellow/red status; add/remove/update stock; bulk update
-- Stock changes write to `stock_history`
-- Low stock detection: when stock ≤ threshold, insert notification + (best-effort) email; WhatsApp alerts noted as requiring Twilio/Meta API setup later
-- All product mutations invalidate React Query → site updates without reload
-
----
-
-### Phase D — Order & Customer Management
-
-- `/admin/orders` — list with status filter (pending/confirmed/processing/delivered/cancelled); view details; update status
-- Status change to "delivered" triggers email to customer (using Lovable Emails if domain configured, else logged)
-- `/admin/customers` — list customers from `profiles` with order count + lifetime value + recent orders
-- New-order notification row inserted into `notifications` table on checkout; admin dashboard shows badge
-
----
-
-### Phase E — Reports & Analytics
-
-- `/admin/reports` — daily/weekly/monthly/yearly sales, best sellers, top customers, inventory report
-- CSV export (client-side); PDF/Excel noted as add-on if requested (avoid heavy deps unless asked)
-- `/admin/analytics` — charts for revenue, orders, customer growth, product performance, wholesale vs retail
-
----
-
-### Notes / Out of scope (will flag, not build silently)
-
-- **WhatsApp notifications** require a paid provider (Twilio/Meta Cloud API) + secrets. I'll wire the code path and document the secret to add, but actual sending won't work until you provide credentials. Same for SMS.
-- **Email alerts** — will use Lovable Emails. Requires email domain setup; I'll prompt for it when we reach Phase D.
-- **PDF/Excel exports** — CSV only by default to keep bundle lean. Confirm if you want PDF (jspdf) and Excel (xlsx).
-- **Real-time** — implemented via React Query invalidation + Supabase Realtime on `products`/`orders` for instant cross-tab updates.
-- **Seed an initial super admin** — I'll provide a one-time SQL snippet you run to grant your account `super_admin` after signing up (since exposing a public "make me admin" endpoint is unsafe).
-
----
-
-### Suggested execution order
-
-I'll ship **Phase A + B** in the first turn (foundation + dashboard shell so you can log in as admin and see real numbers), then **C**, then **D**, then **E** in follow-up turns. Each phase is independently usable.
-
-Reply **"go"** to start with Phase A+B, or tell me to reorder/trim.
+Reply **go** to build it, or tell me which sections to drop/prioritize.

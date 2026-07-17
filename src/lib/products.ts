@@ -1,30 +1,97 @@
-import sonaMasuri from "@/assets/product-sona-masuri.jpg";
-import basmati from "@/assets/product-basmati.jpg";
-import steam from "@/assets/product-steam.jpg";
-import raw from "@/assets/product-raw.jpg";
-import broken from "@/assets/product-broken.jpg";
-import idli from "@/assets/product-idli.jpg";
+import bulletBrand from "@/assets/pack-bullet-brand.jpg";
+import brundaBullet from "@/assets/pack-brunda-bullet.jpg";
+import lifeLine from "@/assets/pack-life-line.jpg";
+import brundaGold from "@/assets/pack-brunda-gold.jpg";
 
 export const productImages: Record<string, string> = {
-  "sona-masuri-25kg": sonaMasuri,
-  "sona-masuri-10kg": sonaMasuri,
-  "basmati-25kg": basmati,
-  "basmati-5kg": basmati,
-  "steam-25kg": steam,
-  "raw-25kg": raw,
-  "broken-25kg": broken,
-  "idli-25kg": idli,
+  "bullet-brand-26kg": bulletBrand,
+  "brunda-bullet-25kg": brundaBullet,
+  "life-line-26kg": lifeLine,
+  "brunda-gold-26kg": brundaGold,
 };
 
-export const fallbackProducts = [
-  { id: "p1", slug: "sona-masuri-25kg", name: "Premium Sona Masuri Rice", category: "Sona Masuri", description: "Aromatic medium-grain rice, soft and perfect for daily meals.", weight_kg: 25, price_inr: 1650, in_stock: true, featured: true },
-  { id: "p2", slug: "basmati-25kg", name: "Aged Basmati Long Grain Rice", category: "Basmati", description: "Premium aged long-grain basmati. Ideal for biryani and pulao.", weight_kg: 25, price_inr: 2950, in_stock: true, featured: true },
-  { id: "p3", slug: "steam-25kg", name: "Steam Rice (Parboiled)", category: "Steam Rice", description: "Traditional parboiled steam rice — a South Indian staple.", weight_kg: 25, price_inr: 1490, in_stock: true, featured: true },
-  { id: "p4", slug: "raw-25kg", name: "Raw Rice (Unboiled)", category: "Raw Rice", description: "Pure unboiled raw rice, clean and polished.", weight_kg: 25, price_inr: 1450, in_stock: true, featured: false },
-  { id: "p5", slug: "idli-25kg", name: "Idli Rice", category: "Sona Masuri", description: "Soft, fluffy idlis and crispy dosas.", weight_kg: 25, price_inr: 1550, in_stock: true, featured: true },
-  { id: "p6", slug: "broken-25kg", name: "Broken Rice", category: "Broken Rice", description: "Economical broken rice — daily cooking and kanji.", weight_kg: 25, price_inr: 1190, in_stock: true, featured: false },
-  { id: "p7", slug: "sona-masuri-10kg", name: "Sona Masuri Rice (10 kg)", category: "Sona Masuri", description: "Family pack of premium Sona Masuri.", weight_kg: 10, price_inr: 690, in_stock: true, featured: false },
-  { id: "p8", slug: "basmati-5kg", name: "Basmati Rice (5 kg)", category: "Basmati", description: "Convenient retail pack of aged basmati.", weight_kg: 5, price_inr: 650, in_stock: true, featured: false },
+export type YprProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  category: "Kolam Jeera Rice" | "Sona Masoori Rice";
+  description: string;
+  weight_kg: number;
+  price_inr: number;
+  mrp_inr: number;
+  rating: number;
+  badge: string;
+  features: string[];
+  featured: boolean;
+  in_stock: boolean;
+};
+
+export const fallbackProducts: YprProduct[] = [
+  {
+    id: "p1",
+    slug: "bullet-brand-26kg",
+    name: "Bullet Brand Premium",
+    tagline: "Jai Shree Ram Gold Lachkari Wada Kolam Jeera Rice",
+    category: "Kolam Jeera Rice",
+    description: "Extra-long grain aged Kolam Jeera rice in the flagship Silver 4D coated pack — the choice of premium households.",
+    weight_kg: 26,
+    price_inr: 1849,
+    mrp_inr: 2100,
+    rating: 4.8,
+    badge: "New Silver Coated 4D Pack",
+    features: ["Rich Aroma", "Fine Quality", "FSSAI Certified", "Silver 4D Pack"],
+    featured: true,
+    in_stock: true,
+  },
+  {
+    id: "p2",
+    slug: "brunda-bullet-25kg",
+    name: "Brunda Bullet",
+    tagline: "Lachkari Kolam Rice — Jeera Rice",
+    category: "Kolam Jeera Rice",
+    description: "Value-for-money Lachkari Kolam Jeera rice — perfect grain, everyday price, trusted quality.",
+    weight_kg: 25,
+    price_inr: 1749,
+    mrp_inr: 1999,
+    rating: 4.8,
+    badge: "Value For Money",
+    features: ["Value For Money", "Fine Quality", "Ready To Cook", "Healthy Choice"],
+    featured: true,
+    in_stock: true,
+  },
+  {
+    id: "p3",
+    slug: "life-line-26kg",
+    name: "Life Line",
+    tagline: "Sona Masoori Rice",
+    category: "Sona Masoori Rice",
+    description: "Our bestselling Sona Masoori — soft, aromatic, and consistent. A staple in 50,000+ homes across Karnataka.",
+    weight_kg: 26,
+    price_inr: 1649,
+    mrp_inr: 1850,
+    rating: 4.8,
+    badge: "Bestseller",
+    features: ["Rich Aroma", "Original Taste", "100% Pure", "FSSAI Certified"],
+    featured: true,
+    in_stock: true,
+  },
+  {
+    id: "p4",
+    slug: "brunda-gold-26kg",
+    name: "Brunda Gold",
+    tagline: "Sona Masoori Rice",
+    category: "Sona Masoori Rice",
+    description: "Premium Sona Masoori with a fine grain and delicate aroma — star-rated for daily meals and celebrations alike.",
+    weight_kg: 26,
+    price_inr: 1699,
+    mrp_inr: 1950,
+    rating: 4.8,
+    badge: "Premium Quality",
+    features: ["Value For Money", "Fine Quality", "Ready To Cook", "Star Rated"],
+    featured: true,
+    in_stock: true,
+  },
 ];
 
-export type Product = (typeof fallbackProducts)[number];
+export type Product = YprProduct;
