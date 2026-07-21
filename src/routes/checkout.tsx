@@ -1,8 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { inr, useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/checkout")({
@@ -11,60 +10,49 @@ export const Route = createFileRoute("/checkout")({
 });
 
 const schema = z.object({
-  full_name: z.string().trim().min(2).max(100),
-  phone: z.string().trim().min(6).max(20),
-  email: z.string().trim().email().max(255),
-  address_line1: z.string().trim().min(3).max(200),
-  address_line2: z.string().trim().max(200).optional(),
-  city: z.string().trim().min(2).max(80),
-  state: z.string().trim().min(2).max(80),
-  pincode: z.string().trim().min(4).max(10),
-  notes: z.string().trim().max(500).optional(),
+  full_name: z.string().trim().min(2, "Enter your full name").max(100),
+  phone: z.string().trim().min(6, "Enter a valid mobile number").max(20),
+  address: z.string().trim().min(3, "Enter your address").max(300),
+  city: z.string().trim().min(2, "Enter your city").max(80),
+  state: z.string().trim().min(2, "Enter your state").max(80),
 });
+
+const WHATSAPP_NUMBER = "918123273979";
 
 function Checkout() {
   const { items, subtotal, clear } = useCart();
   const navigate = useNavigate();
-  const [user, setUser] = useState<{ id: string; email?: string } | null>(null);
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({ full_name: "", phone: "", email: "", address_line1: "", address_line2: "", city: "", state: "Karnataka", pincode: "", notes: "" });
-
-  useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) {
-        setUser({ id: data.user.id, email: data.user.email });
-        setForm((f) => ({ ...f, email: data.user!.email ?? "" }));
-      }
-    });
-  }, []);
+  const [form, setForm] = useState({ full_name: "", phone: "", address: "", city: "", state: "Karnataka" });
 
   if (items.length === 0) {
     return <div className="container-page py-24 text-center"><h1 className="text-2xl font-bold">No items to checkout.</h1></div>;
   }
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) { toast.error("Please sign in to place your order"); navigate({ to: "/auth" }); return; }
     const parsed = schema.safeParse(form);
     if (!parsed.success) { toast.error(parsed.error.issues[0].message); return; }
     setLoading(true);
-    const total = subtotal;
-    const { data: order, error } = await supabase.from("orders").insert({
-      user_id: user.id, ...parsed.data,
-      subtotal_inr: subtotal, shipping_inr: 0, total_inr: total,
-      status: "pending", payment_method: "cod",
-    }).select().single();
-    if (error || !order) { setLoading(false); toast.error("Order failed: " + (error?.message ?? "")); return; }
-    const lines = items.map((i) => ({
-      order_id: order.id, product_name: i.name, weight_kg: i.weight_kg,
-      quantity: i.qty, unit_price_inr: i.price_inr, line_total_inr: i.price_inr * i.qty,
-    }));
-    const { error: liErr } = await supabase.from("order_items").insert(lines);
-    setLoading(false);
-    if (liErr) { toast.error("Could not save items: " + liErr.message); return; }
-    toast.success("Order placed! We'll contact you shortly.");
+
+    const d = parsed.data;
+    const lines = items.map((i) => `• ${i.name} × ${i.qty} — ${inr(i.price_inr * i.qty)}`).join("%0A");
+    const msg =
+      `*New Order — Brunda Traders*%0A%0A` +
+      `*Name:* ${encodeURIComponent(d.full_name)}%0A` +
+      `*Mobile:* ${encodeURIComponent(d.phone)}%0A` +
+      `*Address:* ${encodeURIComponent(d.address)}%0A` +
+      `*City:* ${encodeURIComponent(d.city)}%0A` +
+      `*State:* ${encodeURIComponent(d.state)}%0A%0A` +
+      `*Items:*%0A${lines}%0A%0A` +
+      `*Total:* ${encodeURIComponent(inr(subtotal))}%0A` +
+      `*Payment:* Cash on Delivery`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    toast.success("Order sent! We'll contact you shortly on WhatsApp.");
     clear();
-    navigate({ to: "/account" });
+    setLoading(false);
+    navigate({ to: "/" });
   };
 
   return (
@@ -72,22 +60,15 @@ function Checkout() {
       <h1 className="text-4xl font-bold mb-8">Checkout</h1>
       <div className="grid lg:grid-cols-[1fr_380px] gap-10">
         <form onSubmit={submit} className="space-y-4">
-          {!user && <div className="p-4 rounded-lg bg-accent text-accent-foreground text-sm">Please <a href="/auth" className="underline font-semibold">sign in</a> to place your order.</div>}
+          <Input placeholder="Full Name *" value={form.full_name} onChange={(v) => setForm({ ...form, full_name: v })} />
+          <Input placeholder="Mobile Number *" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
+          <Input placeholder="Address *" value={form.address} onChange={(v) => setForm({ ...form, address: v })} />
           <div className="grid sm:grid-cols-2 gap-4">
-            <Input placeholder="Full Name *" value={form.full_name} onChange={(v) => setForm({ ...form, full_name: v })} />
-            <Input placeholder="Phone *" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
-          </div>
-          <Input placeholder="Email *" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
-          <Input placeholder="Address Line 1 *" value={form.address_line1} onChange={(v) => setForm({ ...form, address_line1: v })} />
-          <Input placeholder="Address Line 2" value={form.address_line2} onChange={(v) => setForm({ ...form, address_line2: v })} />
-          <div className="grid sm:grid-cols-3 gap-4">
             <Input placeholder="City *" value={form.city} onChange={(v) => setForm({ ...form, city: v })} />
             <Input placeholder="State *" value={form.state} onChange={(v) => setForm({ ...form, state: v })} />
-            <Input placeholder="Pincode *" value={form.pincode} onChange={(v) => setForm({ ...form, pincode: v })} />
           </div>
-          <textarea placeholder="Order notes (optional)" rows={3} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full px-4 py-3 rounded-md border border-input bg-background text-sm" />
-          <div className="p-4 bg-cream rounded-lg text-sm">Payment: <strong>Cash on Delivery</strong> (online payment coming soon)</div>
-          <button disabled={loading || !user} className="w-full bg-primary text-primary-foreground font-semibold py-3 rounded-md hover:bg-primary/90 disabled:opacity-50">{loading ? "Placing order..." : `Place Order — ${inr(subtotal)}`}</button>
+          <div className="p-4 bg-cream rounded-lg text-sm">Payment: <strong>Cash on Delivery</strong>. On submit, your order is sent to us on WhatsApp for confirmation.</div>
+          <button disabled={loading} className="w-full bg-primary text-primary-foreground font-semibold py-3 rounded-md hover:bg-primary/90 disabled:opacity-50">{loading ? "Sending..." : `Place Order — ${inr(subtotal)}`}</button>
         </form>
         <aside className="bg-gradient-cream rounded-2xl p-6 h-fit space-y-3">
           <h3 className="font-semibold text-lg mb-4">Order Summary</h3>

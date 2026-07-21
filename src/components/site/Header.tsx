@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingCart, Menu, X, User, Phone, Mail } from "lucide-react";
+import { ShoppingCart, Menu, X, Phone, Mail } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 
@@ -55,9 +55,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link to="/login" className="hidden md:inline-flex items-center gap-1 text-sm font-medium px-3 py-2 rounded-md hover:bg-accent hover:text-accent-foreground transition-smooth">
-              <User className="h-4 w-4" /> Account
-            </Link>
             <Link to="/cart" className="relative inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-glow transition-smooth shadow-soft">
               <ShoppingCart className="h-4 w-4" />
               <span className="text-sm font-semibold">Cart</span>
@@ -74,7 +71,7 @@ export function Header() {
               {nav.map((n) => (
                 <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2.5 text-base font-medium">{n.label}</Link>
               ))}
-              <Link to="/login" onClick={() => setOpen(false)} className="py-2.5 text-base font-medium">Account</Link>
+              
             </nav>
           </div>
         )}
