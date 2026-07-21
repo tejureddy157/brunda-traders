@@ -71,7 +71,7 @@ export function Header() {
               {nav.map((n) => (
                 <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2.5 text-base font-medium">{n.label}</Link>
               ))}
-              <Link to="/login" onClick={() => setOpen(false)} className="py-2.5 text-base font-medium">Account</Link>
+              
             </nav>
           </div>
         )}
