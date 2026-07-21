@@ -469,7 +469,7 @@ function WholesaleSection() {
     if (!form.name.trim() || !form.phone.trim() || !form.city.trim()) return toast.error("Please fill required fields.");
     setLoading(true);
     const { error } = await supabase.from("leads").insert({
-      name: form.name, phone: form.phone, ...(form.email ? { email: form.email } : {}),
+      name: form.name, phone: form.phone, email: form.email || "not-provided@brunda.local",
       business_type: form.business_type,
       requirement: `City: ${form.city} | Volume: ${form.volume} | ${form.message}`,
     });
@@ -778,7 +778,7 @@ function ContactSection() {
     if (!form.name.trim() || !form.phone.trim()) return toast.error("Name and phone required.");
     setLoading(true);
     const { error } = await supabase.from("leads").insert({
-      name: form.name, phone: form.phone, ...(form.email ? { email: form.email } : {}),
+      name: form.name, phone: form.phone, email: form.email || "not-provided@brunda.local",
       business_type: "Enquiry",
       requirement: `Product: ${form.product} | Qty: ${form.qty} bags | ${form.message}`,
     });
