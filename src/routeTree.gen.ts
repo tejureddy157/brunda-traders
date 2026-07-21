@@ -9,18 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ProcessingRouteImport } from './routes/processing'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as BulkCalculatorRouteImport } from './routes/bulk-calculator'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AiRecommendRouteImport } from './routes/ai-recommend'
-import { Route as AccountRouteImport } from './routes/account'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
@@ -32,11 +28,6 @@ import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -45,11 +36,6 @@ const ProductsRoute = ProductsRouteImport.update({
 const ProcessingRoute = ProcessingRouteImport.update({
   id: '/processing',
   path: '/processing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -77,19 +63,9 @@ const BulkCalculatorRoute = BulkCalculatorRouteImport.update({
   path: '/bulk-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AiRecommendRoute = AiRecommendRouteImport.update({
   id: '/ai-recommend',
   path: '/ai-recommend',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -146,18 +122,14 @@ const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/ai-recommend': typeof AiRecommendRoute
-  '/auth': typeof AuthRoute
   '/bulk-calculator': typeof BulkCalculatorRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
-  '/login': typeof LoginRoute
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
-  '/register': typeof RegisterRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
@@ -170,18 +142,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/ai-recommend': typeof AiRecommendRoute
-  '/auth': typeof AuthRoute
   '/bulk-calculator': typeof BulkCalculatorRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
-  '/login': typeof LoginRoute
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
-  '/register': typeof RegisterRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
@@ -195,18 +163,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/ai-recommend': typeof AiRecommendRoute
-  '/auth': typeof AuthRoute
   '/bulk-calculator': typeof BulkCalculatorRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
-  '/login': typeof LoginRoute
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
-  '/register': typeof RegisterRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
@@ -221,18 +185,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/account'
     | '/ai-recommend'
-    | '/auth'
     | '/bulk-calculator'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/gallery'
-    | '/login'
     | '/processing'
     | '/products'
-    | '/register'
     | '/admin/analytics'
     | '/admin/customers'
     | '/admin/dashboard'
@@ -245,18 +205,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/account'
     | '/ai-recommend'
-    | '/auth'
     | '/bulk-calculator'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/gallery'
-    | '/login'
     | '/processing'
     | '/products'
-    | '/register'
     | '/admin/analytics'
     | '/admin/customers'
     | '/admin/dashboard'
@@ -269,18 +225,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/account'
     | '/ai-recommend'
-    | '/auth'
     | '/bulk-calculator'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/gallery'
-    | '/login'
     | '/processing'
     | '/products'
-    | '/register'
     | '/admin/analytics'
     | '/admin/customers'
     | '/admin/dashboard'
@@ -294,18 +246,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AccountRoute: typeof AccountRoute
   AiRecommendRoute: typeof AiRecommendRoute
-  AuthRoute: typeof AuthRoute
   BulkCalculatorRoute: typeof BulkCalculatorRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   GalleryRoute: typeof GalleryRoute
-  LoginRoute: typeof LoginRoute
   ProcessingRoute: typeof ProcessingRoute
   ProductsRoute: typeof ProductsRoute
-  RegisterRoute: typeof RegisterRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
@@ -318,13 +266,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/products': {
       id: '/products'
       path: '/products'
@@ -337,13 +278,6 @@ declare module '@tanstack/react-router' {
       path: '/processing'
       fullPath: '/processing'
       preLoaderRoute: typeof ProcessingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -381,25 +315,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BulkCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ai-recommend': {
       id: '/ai-recommend'
       path: '/ai-recommend'
       fullPath: '/ai-recommend'
       preLoaderRoute: typeof AiRecommendRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -478,18 +398,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AccountRoute: AccountRoute,
   AiRecommendRoute: AiRecommendRoute,
-  AuthRoute: AuthRoute,
   BulkCalculatorRoute: BulkCalculatorRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   GalleryRoute: GalleryRoute,
-  LoginRoute: LoginRoute,
   ProcessingRoute: ProcessingRoute,
   ProductsRoute: ProductsRoute,
-  RegisterRoute: RegisterRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminDashboardRoute: AdminDashboardRoute,
