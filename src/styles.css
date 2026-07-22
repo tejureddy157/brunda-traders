@@ -136,3 +136,42 @@
 
 .hover-lift { transition: var(--transition-smooth); }
 .hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-elegant); }
+
+/* Futuristic accents */
+@keyframes shimmer-slide {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--gold)) 50%, hsl(var(--primary)) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-slide 4s linear infinite;
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+
+.glass-card {
+  background: color-mix(in oklab, hsl(var(--background)) 70%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in oklab, hsl(var(--primary)) 18%, transparent);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, hsl(var(--primary)) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, hsl(var(--primary)) 8%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.glow-ring {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, hsl(var(--gold)) 30%, transparent),
+    0 10px 40px -10px color-mix(in oklab, hsl(var(--primary)) 45%, transparent),
+    0 0 60px -20px color-mix(in oklab, hsl(var(--gold)) 40%, transparent);
+}
+
