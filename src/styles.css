@@ -40,47 +40,49 @@
 :root {
   --radius: 1rem;
 
-  /* Forest & Moss palette */
-  --background: oklch(0.985 0.008 95);          /* warm cream #FBF9F3 */
-  --foreground: oklch(0.22 0.03 150);           /* deep forest ink */
+  /* Emerald · Harvest Gold · Terracotta — vivid farm-fresh palette */
+  --background: oklch(0.985 0.012 92);           /* warm cream */
+  --foreground: oklch(0.20 0.04 155);            /* deep forest ink */
 
-  --primary: oklch(0.32 0.06 152);              /* #1a3c2a deep forest */
-  --primary-foreground: oklch(0.985 0.012 95);
-  --primary-glow: oklch(0.45 0.08 150);         /* #2d5a3d */
+  --primary: oklch(0.42 0.14 150);               /* vivid emerald */
+  --primary-foreground: oklch(0.985 0.012 92);
+  --primary-glow: oklch(0.58 0.16 148);          /* fresh emerald glow */
 
-  --gold: oklch(0.78 0.11 95);                  /* warm sand-gold accent */
-  --gold-foreground: oklch(0.22 0.03 150);
+  --gold: oklch(0.82 0.15 82);                   /* rich harvest gold */
+  --gold-foreground: oklch(0.20 0.04 155);
 
-  --cream: oklch(0.97 0.018 95);                /* soft cream tile */
+  --cream: oklch(0.97 0.02 88);
 
-  --secondary: oklch(0.92 0.04 150);            /* moss soft #a0c49d */
-  --secondary-foreground: oklch(0.25 0.05 150);
-  --muted: oklch(0.95 0.012 95);
-  --muted-foreground: oklch(0.48 0.03 150);
-  --accent: oklch(0.72 0.09 148);               /* #5a8a5c sage */
-  --accent-foreground: oklch(0.99 0.01 95);
+  --secondary: oklch(0.93 0.05 148);
+  --secondary-foreground: oklch(0.24 0.05 152);
+  --muted: oklch(0.955 0.015 92);
+  --muted-foreground: oklch(0.46 0.04 150);
+  --accent: oklch(0.68 0.19 45);                 /* terracotta pop */
+  --accent-foreground: oklch(0.99 0.01 92);
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 150);
+  --card-foreground: oklch(0.20 0.04 155);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 150);
+  --popover-foreground: oklch(0.20 0.04 155);
 
-  --destructive: oklch(0.55 0.22 27);
+  --destructive: oklch(0.60 0.24 27);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.9 0.015 100);
-  --input: oklch(0.92 0.012 100);
-  --ring: oklch(0.45 0.08 150);
+  --border: oklch(0.9 0.02 100);
+  --input: oklch(0.92 0.015 100);
+  --ring: oklch(0.58 0.16 148);
 
   /* Gradients & shadows */
-  --gradient-hero: linear-gradient(110deg, oklch(0.22 0.05 150 / 0.9) 0%, oklch(0.32 0.06 152 / 0.55) 45%, transparent 90%);
-  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.11 95), oklch(0.7 0.12 75));
-  --gradient-cream: linear-gradient(180deg, var(--cream), oklch(0.99 0.008 95));
-  --gradient-forest: linear-gradient(135deg, oklch(0.32 0.06 152), oklch(0.22 0.05 150));
-  --shadow-elegant: 0 24px 60px -28px oklch(0.22 0.05 150 / 0.35);
-  --shadow-soft: 0 8px 30px -16px oklch(0.22 0.05 150 / 0.18);
-  --shadow-gold: 0 14px 40px -16px oklch(0.7 0.12 75 / 0.45);
+  --gradient-hero: linear-gradient(115deg, oklch(0.22 0.05 152 / 0.92) 0%, oklch(0.36 0.10 150 / 0.55) 45%, transparent 90%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.16 90), oklch(0.72 0.18 55));
+  --gradient-cream: linear-gradient(180deg, var(--cream), oklch(0.99 0.01 92));
+  --gradient-forest: linear-gradient(135deg, oklch(0.42 0.14 150), oklch(0.24 0.06 152));
+  --gradient-sunset: linear-gradient(135deg, oklch(0.72 0.18 55) 0%, oklch(0.68 0.19 45) 55%, oklch(0.55 0.20 30) 100%);
+  --shadow-elegant: 0 26px 60px -28px oklch(0.24 0.08 150 / 0.40);
+  --shadow-soft: 0 8px 30px -16px oklch(0.24 0.08 150 / 0.22);
+  --shadow-gold: 0 16px 44px -14px oklch(0.72 0.18 55 / 0.55);
   --transition-smooth: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+
 }
 
 .dark {

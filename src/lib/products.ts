@@ -95,3 +95,19 @@ export const fallbackProducts: YprProduct[] = [
 ];
 
 export type Product = YprProduct;
+
+export const WEIGHT_OPTIONS = [5, 10, 26] as const;
+export type WeightOption = (typeof WEIGHT_OPTIONS)[number];
+
+// Bulk gets cheaper per kg — smaller packs carry a small premium.
+const WEIGHT_MULTIPLIER: Record<WeightOption, number> = { 5: 1.10, 10: 1.04, 26: 1.00 };
+
+export function getVariantPrice(p: YprProduct, kg: WeightOption) {
+  const perKg = p.price_inr / p.weight_kg;
+  const mrpPerKg = p.mrp_inr / p.weight_kg;
+  const mult = WEIGHT_MULTIPLIER[kg];
+  const price = Math.round((perKg * kg * mult) / 5) * 5;
+  const mrp = Math.round((mrpPerKg * kg * mult) / 5) * 5;
+  return { kg, price, mrp, perKg: Math.round(perKg * mult) };
+}
+
