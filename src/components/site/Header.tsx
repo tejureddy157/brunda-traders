@@ -23,8 +23,8 @@ export function Header() {
         <div className="container-page py-2 flex flex-wrap items-center justify-between gap-2">
           <span className="font-medium">M/s. Brunda Traders — A Quality Product from YPR Products</span>
           <div className="flex items-center gap-4 text-gold">
-            <a href="tel:+918123273979" className="inline-flex items-center gap-1.5 hover:text-background transition-smooth">
-              <Phone className="h-3.5 w-3.5" /> +91 81232 73979
+            <a href="tel:+919071108591" className="inline-flex items-center gap-1.5 hover:text-background transition-smooth">
+              <Phone className="h-3.5 w-3.5" /> +91 90711 08591
             </a>
             <a href="mailto:tejaswinireddy157@gmail.com" className="hidden sm:inline-flex items-center gap-1.5 hover:text-background transition-smooth">
               <Mail className="h-3.5 w-3.5" /> tejaswinireddy157@gmail.com

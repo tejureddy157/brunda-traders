@@ -74,8 +74,8 @@ function Contact() {
           <div className="p-6 bg-card border border-border rounded-2xl">
             <h3 className="font-semibold text-lg mb-4">Reach us directly</h3>
             <ul className="space-y-4">
-              <li className="flex gap-3"><Phone className="h-5 w-5 text-primary mt-0.5" /><div><div className="font-medium">Call</div><a href="tel:+918123273979" className="text-muted-foreground hover:text-primary">+91 81232 73979</a></div></li>
-              <li className="flex gap-3"><MessageCircle className="h-5 w-5 text-primary mt-0.5" /><div><div className="font-medium">WhatsApp</div><a href="https://wa.me/918123273979" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary">+91 81232 73979</a></div></li>
+              <li className="flex gap-3"><Phone className="h-5 w-5 text-primary mt-0.5" /><div><div className="font-medium">Call</div><a href="tel:+919071108591" className="text-muted-foreground hover:text-primary">+91 90711 08591</a></div></li>
+              <li className="flex gap-3"><MessageCircle className="h-5 w-5 text-primary mt-0.5" /><div><div className="font-medium">WhatsApp</div><a href="https://wa.me/919071108591" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary">+91 90711 08591</a></div></li>
               <li className="flex gap-3"><Mail className="h-5 w-5 text-primary mt-0.5" /><div><div className="font-medium">Email</div><a href="mailto:tejaswinireddy157@gmail.com" className="text-muted-foreground hover:text-primary break-all">tejaswinireddy157@gmail.com</a></div></li>
               <li className="flex gap-3"><MapPin className="h-5 w-5 text-primary mt-0.5" /><div><div className="font-medium">Address</div><p className="text-muted-foreground">M/s Brunda Traders, Reddy Street, B.D. Halli, Bellary, Karnataka, India</p></div></li>
             </ul>

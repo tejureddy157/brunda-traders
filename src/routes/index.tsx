@@ -385,7 +385,7 @@ function BulkCalculatorSection() {
   const gramsPerMeal = 150; // dry rice per meal
   const monthlyKg = Math.round((type.meals * gramsPerMeal * days) / 1000);
   const estCost = monthlyKg * 65; // wholesale ~₹65/kg avg
-  const waHref = `https://wa.me/918123273979?text=${encodeURIComponent(`Hello, I need bulk rice for a ${type.label} (~${type.meals} meals/day). Estimated monthly requirement: ${monthlyKg} kg. Please share wholesale pricing.`)}`;
+  const waHref = `https://wa.me/919071108591?text=${encodeURIComponent(`Hello, I need bulk rice for a ${type.label} (~${type.meals} meals/day). Estimated monthly requirement: ${monthlyKg} kg. Please share wholesale pricing.`)}`;
 
   return (
     <section id="bulk" className="container-page py-24">
@@ -700,7 +700,7 @@ const why = [
   { icon: Truck, t: "Pan-India Delivery", d: "We ship across Karnataka and pan-India. Bulk orders welcome — call us for customized logistics." },
   { icon: Package, t: "Silver 4D Packaging", d: "Our flagship Bullet Brand uses New Silver Coated 4D packs to preserve freshness for longer shelf life." },
   { icon: Users, t: "Trusted by 50,000+", d: "Over 50,000 happy families and hundreds of retailers across Karnataka trust our brands daily." },
-  { icon: Phone, t: "24hr Customer Support", d: "Reach us anytime at +91 81232 73979. We respond within hours." },
+  { icon: Phone, t: "24hr Customer Support", d: "Reach us anytime at +91 90711 08591. We respond within hours." },
 ];
 
 function WhySection() {
@@ -797,7 +797,7 @@ function ContactSection() {
 
           <div className="space-y-5">
             {[
-              { icon: Phone, t: "Customer Care", d: "+91 81232 73979", sub: "WhatsApp available", href: "tel:+918123273979" },
+              { icon: Phone, t: "Customer Care", d: "+91 90711 08591", sub: "WhatsApp available", href: "tel:+919071108591" },
               { icon: Mail, t: "Email Us", d: "tejaswinireddy157@gmail.com", sub: "Quick response guaranteed", href: "mailto:tejaswinireddy157@gmail.com" },
               { icon: MapPin, t: "Marketed By", d: "M/s. Brunda Traders", sub: "Reddy Street, B.D. Halli – 583 117, Ballari (Tq.) & (Dist)" },
               { icon: Building2, t: "Processed By", d: "Padmavathi Rice Industries", sub: "Kunchan Road, Ballari – 583 102" },
