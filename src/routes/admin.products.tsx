@@ -48,8 +48,17 @@ function ProductsPage() {
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products").select("*").order("sort_order").order("created_at", { ascending: false });
-    if (error) toast.error(error.message); else setItems((data ?? []) as Product[]);
+    if (error) { toast.error(error.message); return; }
+    const products = (data ?? []) as Omit<Product, "wholesale_price_inr">[];
+    const ids = products.map((p) => p.id);
+    let wholesaleMap: Record<string, number | null> = {};
+    if (ids.length) {
+      const { data: ws } = await supabase.from("product_wholesale").select("product_id, wholesale_price_inr").in("product_id", ids);
+      wholesaleMap = Object.fromEntries((ws ?? []).map((r: { product_id: string; wholesale_price_inr: number | null }) => [r.product_id, r.wholesale_price_inr]));
+    }
+    setItems(products.map((p) => ({ ...p, wholesale_price_inr: wholesaleMap[p.id] ?? null })));
   };
+
 
   useEffect(() => { if (admin) refresh(); }, [admin]);
 
