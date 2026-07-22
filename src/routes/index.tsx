@@ -7,7 +7,7 @@ import {
   Briefcase, Play, ChevronDown,
 } from "lucide-react";
 import hero from "@/assets/hero-paddy.jpg";
-import { fallbackProducts, productImages } from "@/lib/products";
+import { fallbackProducts, productImages, WEIGHT_OPTIONS, getVariantPrice, type WeightOption, type YprProduct } from "@/lib/products";
 import { inr, useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -127,45 +127,9 @@ function ProductsSection() {
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {fallbackProducts.map((p) => {
-          const save = p.mrp_inr - p.price_inr;
-          const off = Math.round((save / p.mrp_inr) * 100);
-          return (
-            <article key={p.slug} className="bg-card rounded-3xl overflow-hidden border border-border shadow-soft hover:shadow-elegant transition-smooth flex flex-col group">
-              <div className="relative aspect-square bg-cream overflow-hidden">
-                <img src={productImages[p.slug]} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-smooth" />
-                <span className="absolute top-3 left-3 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
-                <span className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-serif text-xl font-bold leading-snug">{p.name}</h3>
-                <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{p.tagline}</p>
-                <div className="flex items-center gap-1 mt-2 text-gold">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
-                  <span className="text-xs text-muted-foreground ml-1">({p.rating})</span>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {p.features.slice(0, 3).map((f) => (
-                    <span key={f} className="text-[10px] font-medium px-2 py-1 rounded-full bg-secondary/50 text-primary">{f}</span>
-                  ))}
-                </div>
-                <div className="mt-4 text-xs text-muted-foreground">Net Weight: <b className="text-foreground">{p.weight_kg} kg</b></div>
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-serif text-2xl font-bold text-primary">{inr(p.price_inr)}</span>
-                  <span className="text-sm text-muted-foreground line-through">{inr(p.mrp_inr)}</span>
-                  <span className="text-xs font-bold text-accent">Save {inr(save)}</span>
-                </div>
-                <button
-                  onClick={() => { add({ slug: p.slug, name: p.name, weight_kg: p.weight_kg, price_inr: p.price_inr, image: productImages[p.slug] }); toast.success(`${p.name} added to cart`); }}
-                  className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold py-3 rounded-full hover:bg-primary-glow transition-smooth"
-                >
-                  <ShoppingCart className="h-4 w-4" /> Add to Cart
-                </button>
-              </div>
-            </article>
-          );
-        })}
+        {fallbackProducts.map((p) => <FeaturedCard key={p.slug} p={p} />)}
       </div>
+
 
       <div className="mt-12 text-center">
         <Link to="/products" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
