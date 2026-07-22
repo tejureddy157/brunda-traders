@@ -230,6 +230,32 @@ export type Database = {
         }
         Relationships: []
       }
+      product_wholesale: {
+        Row: {
+          product_id: string
+          updated_at: string
+          wholesale_price_inr: number | null
+        }
+        Insert: {
+          product_id: string
+          updated_at?: string
+          wholesale_price_inr?: number | null
+        }
+        Update: {
+          product_id?: string
+          updated_at?: string
+          wholesale_price_inr?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_wholesale_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           category: string
@@ -249,7 +275,6 @@ export type Database = {
           stock_qty: number
           updated_at: string
           weight_kg: number
-          wholesale_price_inr: number | null
         }
         Insert: {
           category: string
@@ -269,7 +294,6 @@ export type Database = {
           stock_qty?: number
           updated_at?: string
           weight_kg: number
-          wholesale_price_inr?: number | null
         }
         Update: {
           category?: string
@@ -289,7 +313,6 @@ export type Database = {
           stock_qty?: number
           updated_at?: string
           weight_kg?: number
-          wholesale_price_inr?: number | null
         }
         Relationships: []
       }
