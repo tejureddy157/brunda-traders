@@ -48,8 +48,17 @@ function ProductsPage() {
   const refresh = async () => {
     const { data, error } = await supabase
       .from("products").select("*").order("sort_order").order("created_at", { ascending: false });
-    if (error) toast.error(error.message); else setItems((data ?? []) as Product[]);
+    if (error) { toast.error(error.message); return; }
+    const products = (data ?? []) as Omit<Product, "wholesale_price_inr">[];
+    const ids = products.map((p) => p.id);
+    let wholesaleMap: Record<string, number | null> = {};
+    if (ids.length) {
+      const { data: ws } = await supabase.from("product_wholesale").select("product_id, wholesale_price_inr").in("product_id", ids);
+      wholesaleMap = Object.fromEntries((ws ?? []).map((r: { product_id: string; wholesale_price_inr: number | null }) => [r.product_id, r.wholesale_price_inr]));
+    }
+    setItems(products.map((p) => ({ ...p, wholesale_price_inr: wholesaleMap[p.id] ?? null })));
   };
+
 
   useEffect(() => { if (admin) refresh(); }, [admin]);
 
@@ -62,6 +71,7 @@ function ProductsPage() {
   const onSave = async () => {
     if (!editing) return;
     setSaving(true);
+    const wholesaleVal = editing.wholesale_price_inr === null || editing.wholesale_price_inr === undefined || editing.wholesale_price_inr === ("" as unknown as number) ? null : Number(editing.wholesale_price_inr);
     const payload = {
       slug: (editing.slug || editing.name || "").toString().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
       name: editing.name ?? "",
@@ -70,7 +80,6 @@ function ProductsPage() {
       image_url: editing.image_url ?? "",
       weight_kg: Number(editing.weight_kg ?? 0),
       price_inr: Number(editing.price_inr ?? 0),
-      wholesale_price_inr: editing.wholesale_price_inr === null || editing.wholesale_price_inr === undefined || editing.wholesale_price_inr === ("" as unknown as number) ? null : Number(editing.wholesale_price_inr),
       sku: editing.sku || null,
       stock_qty: Number(editing.stock_qty ?? 0),
       min_stock_threshold: Number(editing.min_stock_threshold ?? 10),
@@ -84,10 +93,19 @@ function ProductsPage() {
       setSaving(false); return;
     }
     let error;
+    let productId = editing.id;
     if (editing.id) {
       ({ error } = await supabase.from("products").update(payload).eq("id", editing.id));
     } else {
-      ({ error } = await supabase.from("products").insert(payload));
+      const { data: inserted, error: insErr } = await supabase.from("products").insert(payload).select("id").single();
+      error = insErr;
+      productId = inserted?.id;
+    }
+    if (!error && productId) {
+      const { error: wsErr } = await supabase
+        .from("product_wholesale")
+        .upsert({ product_id: productId, wholesale_price_inr: wholesaleVal, updated_at: new Date().toISOString() }, { onConflict: "product_id" });
+      if (wsErr) error = wsErr;
     }
     setSaving(false);
     if (error) { toast.error(error.message); return; }
@@ -95,6 +113,7 @@ function ProductsPage() {
     setEditing(null);
     refresh();
   };
+
 
   const onDelete = async (id: string, name: string) => {
     if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
