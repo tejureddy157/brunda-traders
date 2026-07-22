@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         "@type": "Organization",
         name: "M/s Brunda Traders",
         description: "Wholesale and retail rice supplier with own rice mill",
-        telephone: "+91-81232-73979",
+        telephone: "+91-90711-08591",
         email: "tejaswinireddy157@gmail.com",
         address: { "@type": "PostalAddress", streetAddress: "Reddy Street, B.D. Halli", addressLocality: "Bellary", addressRegion: "Karnataka", addressCountry: "IN" },
       }),

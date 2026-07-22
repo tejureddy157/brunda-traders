@@ -72,8 +72,11 @@ function Hero() {
     <section className="relative min-h-[100vh] flex items-center overflow-hidden">
       <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1280} />
       <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/70 to-primary/95" />
+      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
+      <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
+      <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-glow/40 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
       <div className="relative container-page py-20 md:py-28 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full bg-gold/15 border border-gold/40 text-gold text-sm font-medium animate-fade-in-up">
+        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-card text-gold text-sm font-medium animate-fade-in-up glow-ring">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka
         </div>
@@ -81,6 +84,7 @@ function Hero() {
           From Our <span className="italic text-gold underline decoration-gold/40 underline-offset-8">Farmers</span>
           <br />to Your Family
         </h1>
+
         <p className="mt-8 text-lg md:text-xl text-background/85 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
           Premium rice brands — naturally grown, stone-milled, and packed with care.
           Trusted by <span className="text-gold font-semibold">50,000+ families</span> and{" "}
@@ -385,7 +389,7 @@ function BulkCalculatorSection() {
   const gramsPerMeal = 150; // dry rice per meal
   const monthlyKg = Math.round((type.meals * gramsPerMeal * days) / 1000);
   const estCost = monthlyKg * 65; // wholesale ~₹65/kg avg
-  const waHref = `https://wa.me/918123273979?text=${encodeURIComponent(`Hello, I need bulk rice for a ${type.label} (~${type.meals} meals/day). Estimated monthly requirement: ${monthlyKg} kg. Please share wholesale pricing.`)}`;
+  const waHref = `https://wa.me/919071108591?text=${encodeURIComponent(`Hello, I need bulk rice for a ${type.label} (~${type.meals} meals/day). Estimated monthly requirement: ${monthlyKg} kg. Please share wholesale pricing.`)}`;
 
   return (
     <section id="bulk" className="container-page py-24">
@@ -700,7 +704,7 @@ const why = [
   { icon: Truck, t: "Pan-India Delivery", d: "We ship across Karnataka and pan-India. Bulk orders welcome — call us for customized logistics." },
   { icon: Package, t: "Silver 4D Packaging", d: "Our flagship Bullet Brand uses New Silver Coated 4D packs to preserve freshness for longer shelf life." },
   { icon: Users, t: "Trusted by 50,000+", d: "Over 50,000 happy families and hundreds of retailers across Karnataka trust our brands daily." },
-  { icon: Phone, t: "24hr Customer Support", d: "Reach us anytime at +91 81232 73979. We respond within hours." },
+  { icon: Phone, t: "24hr Customer Support", d: "Reach us anytime at +91 90711 08591. We respond within hours." },
 ];
 
 function WhySection() {
@@ -797,7 +801,7 @@ function ContactSection() {
 
           <div className="space-y-5">
             {[
-              { icon: Phone, t: "Customer Care", d: "+91 81232 73979", sub: "WhatsApp available", href: "tel:+918123273979" },
+              { icon: Phone, t: "Customer Care", d: "+91 90711 08591", sub: "WhatsApp available", href: "tel:+919071108591" },
               { icon: Mail, t: "Email Us", d: "tejaswinireddy157@gmail.com", sub: "Quick response guaranteed", href: "mailto:tejaswinireddy157@gmail.com" },
               { icon: MapPin, t: "Marketed By", d: "M/s. Brunda Traders", sub: "Reddy Street, B.D. Halli – 583 117, Ballari (Tq.) & (Dist)" },
               { icon: Building2, t: "Processed By", d: "Padmavathi Rice Industries", sub: "Kunchan Road, Ballari – 583 102" },
@@ -843,11 +847,10 @@ function Home() {
       <Hero />
       <ProductsSection />
       <ProcessSection />
-      <ComparisonSection />
       <AiRecommendSection />
       <BulkCalculatorSection />
       <WholesaleSection />
-      <LiveActivitySection />
+
       <TrustSection />
       <StorySection />
       <WhySection />

@@ -29,7 +29,7 @@ function Page() {
   const [gramsPerMeal, setGpm] = useState(150);
   const monthlyKg = Math.round((type.meals * gramsPerMeal * days) / 1000);
   const estCost = monthlyKg * 65;
-  const waHref = `https://wa.me/918123273979?text=${encodeURIComponent(`Hello, I need bulk rice for a ${type.label} (~${type.meals} meals/day, ${gramsPerMeal}g per meal, ${days} days). Estimated monthly requirement: ${monthlyKg} kg. Please share wholesale pricing.`)}`;
+  const waHref = `https://wa.me/919071108591?text=${encodeURIComponent(`Hello, I need bulk rice for a ${type.label} (~${type.meals} meals/day, ${gramsPerMeal}g per meal, ${days} days). Estimated monthly requirement: ${monthlyKg} kg. Please share wholesale pricing.`)}`;
 
   return (
     <div>

@@ -22,7 +22,7 @@ const schema = z.object({
   notes: z.string().trim().max(500).optional().or(z.literal("")),
 });
 
-const WHATSAPP_NUMBER = "918123273979";
+const WHATSAPP_NUMBER = "919071108591";
 
 function Checkout() {
   const { items, subtotal, clear } = useCart();
