@@ -1,16 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background mt-24">
-      <div className="container-page py-16 grid gap-10 md:grid-cols-4">
+    <footer className="relative bg-foreground text-background mt-24 overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, hsl(var(--gold, 45 90% 55%)) 0, transparent 40%), radial-gradient(circle at 80% 80%, hsl(var(--primary)) 0, transparent 45%)" }} />
+      <div className="container-page py-16 grid gap-10 md:grid-cols-4 relative">
         <div className="md:col-span-2">
-          <h3 className="font-serif text-2xl mb-3 text-gold">M/s Brunda Traders</h3>
+          <div className="flex items-center gap-3 mb-4">
+            <Logo className="h-12 w-12" />
+            <h3 className="font-serif text-2xl text-gold">M/s Brunda Traders</h3>
+          </div>
           <p className="text-sm text-background/70 max-w-md leading-relaxed">
             Farm-fresh rice directly from our fields, milled in our own facility, and delivered to wholesalers and families across India.
           </p>
         </div>
+
         <div>
           <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-gold">Quick Links</h4>
           <ul className="space-y-2 text-sm text-background/80">
