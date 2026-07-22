@@ -72,8 +72,11 @@ function Hero() {
     <section className="relative min-h-[100vh] flex items-center overflow-hidden">
       <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1280} />
       <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/70 to-primary/95" />
+      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
+      <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
+      <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-glow/40 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
       <div className="relative container-page py-20 md:py-28 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full bg-gold/15 border border-gold/40 text-gold text-sm font-medium animate-fade-in-up">
+        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-card text-gold text-sm font-medium animate-fade-in-up glow-ring">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka
         </div>
@@ -81,6 +84,7 @@ function Hero() {
           From Our <span className="italic text-gold underline decoration-gold/40 underline-offset-8">Farmers</span>
           <br />to Your Family
         </h1>
+
         <p className="mt-8 text-lg md:text-xl text-background/85 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
           Premium rice brands — naturally grown, stone-milled, and packed with care.
           Trusted by <span className="text-gold font-semibold">50,000+ families</span> and{" "}
