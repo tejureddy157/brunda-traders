@@ -843,11 +843,10 @@ function Home() {
       <Hero />
       <ProductsSection />
       <ProcessSection />
-      <ComparisonSection />
       <AiRecommendSection />
       <BulkCalculatorSection />
       <WholesaleSection />
-      <LiveActivitySection />
+
       <TrustSection />
       <StorySection />
       <WhySection />
