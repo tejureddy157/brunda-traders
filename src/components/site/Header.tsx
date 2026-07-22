@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ShoppingCart, Menu, X, Phone, Mail } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
+import { Logo } from "./Logo";
+
 
 const nav = [
   { to: "/", label: "Home" },
@@ -36,14 +38,13 @@ export function Header() {
       <div className="bg-background/90 backdrop-blur-md border-b border-border">
         <div className="container-page flex h-20 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 shrink-0">
-            <div className="h-11 w-11 rounded-full bg-primary text-gold font-serif font-bold flex items-center justify-center border-2 border-gold">
-              YPR
-            </div>
+            <Logo className="h-12 w-12 drop-shadow-[0_2px_8px_rgba(46,125,50,0.35)]" />
             <div className="leading-tight">
-              <div className="font-serif font-bold text-lg">Brunda Traders</div>
-              <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-muted-foreground">Premium Rice Products</div>
+              <div className="font-serif font-bold text-lg tracking-tight bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">Brunda Traders</div>
+              <div className="text-[10px] font-bold tracking-[0.28em] uppercase text-muted-foreground">Premium YPR Rice</div>
             </div>
           </Link>
+
 
           <nav className="hidden xl:flex items-center gap-7">
             {nav.map((n) => (
