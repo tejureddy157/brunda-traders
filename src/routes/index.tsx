@@ -7,7 +7,9 @@ import {
   Briefcase, Play, ChevronDown,
 } from "lucide-react";
 import hero from "@/assets/hero-paddy.jpg";
-import { fallbackProducts, productImages, WEIGHT_OPTIONS, getVariantPrice, type WeightOption, type YprProduct } from "@/lib/products";
+import storyVideo from "@/assets/brunda-story.mp4.asset.json";
+import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
+import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
