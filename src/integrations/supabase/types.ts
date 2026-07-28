@@ -59,6 +59,98 @@ export type Database = {
         }
         Relationships: []
       }
+      counter_sale_items: {
+        Row: {
+          cost_price_inr: number
+          created_at: string
+          id: string
+          line_total_inr: number
+          product_name: string
+          quantity: number
+          sale_id: string
+          unit_price_inr: number
+          weight_kg: number
+        }
+        Insert: {
+          cost_price_inr?: number
+          created_at?: string
+          id?: string
+          line_total_inr?: number
+          product_name: string
+          quantity?: number
+          sale_id: string
+          unit_price_inr?: number
+          weight_kg?: number
+        }
+        Update: {
+          cost_price_inr?: number
+          created_at?: string
+          id?: string
+          line_total_inr?: number
+          product_name?: string
+          quantity?: number
+          sale_id?: string
+          unit_price_inr?: number
+          weight_kg?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "counter_sale_items_sale_id_fkey"
+            columns: ["sale_id"]
+            isOneToOne: false
+            referencedRelation: "counter_sales"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      counter_sales: {
+        Row: {
+          cost_total_inr: number
+          created_at: string
+          created_by: string | null
+          customer_name: string
+          customer_phone: string | null
+          discount_inr: number
+          id: string
+          invoice_no: number
+          notes: string | null
+          payment_mode: string
+          profit_inr: number
+          subtotal_inr: number
+          total_inr: number
+        }
+        Insert: {
+          cost_total_inr?: number
+          created_at?: string
+          created_by?: string | null
+          customer_name?: string
+          customer_phone?: string | null
+          discount_inr?: number
+          id?: string
+          invoice_no?: number
+          notes?: string | null
+          payment_mode?: string
+          profit_inr?: number
+          subtotal_inr?: number
+          total_inr?: number
+        }
+        Update: {
+          cost_total_inr?: number
+          created_at?: string
+          created_by?: string | null
+          customer_name?: string
+          customer_phone?: string | null
+          discount_inr?: number
+          id?: string
+          invoice_no?: number
+          notes?: string | null
+          payment_mode?: string
+          profit_inr?: number
+          subtotal_inr?: number
+          total_inr?: number
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           business_type: string | null
@@ -227,6 +319,45 @@ export type Database = {
           subtotal_inr?: number
           total_inr?: number
           user_id?: string
+        }
+        Relationships: []
+      }
+      product_variants: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          label: string | null
+          mrp_inr: number
+          price_inr: number
+          product_slug: string
+          sort_order: number
+          updated_at: string
+          weight_kg: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          label?: string | null
+          mrp_inr: number
+          price_inr: number
+          product_slug: string
+          sort_order?: number
+          updated_at?: string
+          weight_kg: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          label?: string | null
+          mrp_inr?: number
+          price_inr?: number
+          product_slug?: string
+          sort_order?: number
+          updated_at?: string
+          weight_kg?: number
         }
         Relationships: []
       }
