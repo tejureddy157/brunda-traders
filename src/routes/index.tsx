@@ -7,7 +7,9 @@ import {
   Briefcase, Play, ChevronDown,
 } from "lucide-react";
 import hero from "@/assets/hero-paddy.jpg";
-import { fallbackProducts, productImages, WEIGHT_OPTIONS, getVariantPrice, type WeightOption, type YprProduct } from "@/lib/products";
+import storyVideo from "@/assets/brunda-story.mp4.asset.json";
+import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
+import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -116,11 +118,13 @@ function Hero() {
 
 function FeaturedCard({ p }: { p: YprProduct }) {
   const { add } = useCart();
-  const [kg, setKg] = useState<WeightOption>(26);
-  const variant = getVariantPrice(p, kg);
-  const save = variant.mrp - variant.price;
-  const off = Math.round((save / variant.mrp) * 100);
-  const cartSlug = `${p.slug}-${kg}kg`;
+  const map = useVariantMap();
+  const options = variantsFor(map, p);
+  const [kg, setKg] = useState<number>(26);
+  const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
+  const save = variant.mrp_inr - variant.price_inr;
+  const off = Math.round((save / variant.mrp_inr) * 100);
+  const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
     <article className="bg-card rounded-3xl overflow-hidden border border-border shadow-soft hover:shadow-elegant transition-smooth flex flex-col group">
       <div className="relative aspect-square bg-cream overflow-hidden">
@@ -143,27 +147,27 @@ function FeaturedCard({ p }: { p: YprProduct }) {
         <div className="mt-4">
           <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Choose Pack Size</div>
           <div className="grid grid-cols-3 gap-1.5">
-            {WEIGHT_OPTIONS.map((w) => (
+            {options.map((o) => (
               <button
-                key={w}
-                onClick={() => setKg(w)}
-                className={`py-2 rounded-xl text-xs font-bold border transition-smooth ${kg === w ? "bg-primary text-primary-foreground border-primary shadow-soft" : "bg-background border-border hover:border-primary/60 text-foreground"}`}
+                key={o.weight_kg}
+                onClick={() => setKg(o.weight_kg)}
+                className={`py-2 rounded-xl text-xs font-bold border transition-smooth ${variant.weight_kg === o.weight_kg ? "bg-primary text-primary-foreground border-primary shadow-soft" : "bg-background border-border hover:border-primary/60 text-foreground"}`}
               >
-                {w} kg
+                {o.weight_kg} kg
               </button>
             ))}
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="font-serif text-2xl font-bold text-primary">{inr(variant.price)}</span>
-          <span className="text-sm text-muted-foreground line-through">{inr(variant.mrp)}</span>
+        <div className="mt-3 flex items-baseline gap-2 flex-wrap">
+          <span className="font-serif text-2xl font-bold text-primary">{inr(variant.price_inr)}</span>
+          <span className="text-sm text-muted-foreground line-through">{inr(variant.mrp_inr)}</span>
           <span className="text-xs font-bold text-accent">Save {inr(save)}</span>
         </div>
-        <div className="text-[11px] text-muted-foreground">≈ ₹{variant.perKg}/kg</div>
+        <div className="text-[11px] text-muted-foreground">≈ ₹{perKg(variant)}/kg</div>
         <button
           onClick={() => {
-            add({ slug: cartSlug, name: `${p.name} (${kg} kg)`, weight_kg: kg, price_inr: variant.price, image: productImages[p.slug] });
-            toast.success(`${p.name} ${kg}kg added to cart`);
+            add({ slug: cartSlug, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: productImages[p.slug] });
+            toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
           }}
           className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold py-3 rounded-full hover:bg-primary-glow transition-smooth"
         >
@@ -710,7 +714,19 @@ function StorySection() {
       </div>
 
       <div className="relative">
-        <img src={hero} alt="Rice fields of Karnataka" loading="lazy" className="rounded-3xl shadow-elegant aspect-[4/5] object-cover" width={800} height={1000} />
+        <video
+          src={storyVideo.url}
+          className="w-full rounded-3xl shadow-elegant aspect-[9/16] sm:aspect-[4/5] object-cover bg-cream"
+          controls
+          playsInline
+          muted
+          loop
+          autoPlay
+          preload="metadata"
+          poster={hero}
+        >
+          Your browser does not support video playback.
+        </video>
         <div className="absolute bottom-6 -left-6 bg-gradient-gold text-gold-foreground rounded-2xl p-6 shadow-gold max-w-[220px]">
           <div className="font-serif text-4xl font-bold">20+</div>
           <div className="text-xs font-bold uppercase tracking-widest">Years of Excellence in Rice Trading</div>

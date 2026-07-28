@@ -21,11 +21,13 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
+import { Route as AdminPacksRouteImport } from './routes/admin.packs'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminInventoryRouteImport } from './routes/admin.inventory'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
+import { Route as AdminBillingRouteImport } from './routes/admin.billing'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 
 const ProductsRoute = ProductsRouteImport.update({
@@ -88,6 +90,11 @@ const AdminProductsRoute = AdminProductsRouteImport.update({
   path: '/admin/products',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminPacksRoute = AdminPacksRouteImport.update({
+  id: '/admin/packs',
+  path: '/admin/packs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminOrdersRoute = AdminOrdersRouteImport.update({
   id: '/admin/orders',
   path: '/admin/orders',
@@ -113,6 +120,11 @@ const AdminCustomersRoute = AdminCustomersRouteImport.update({
   path: '/admin/customers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminBillingRoute = AdminBillingRouteImport.update({
+  id: '/admin/billing',
+  path: '/admin/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   id: '/admin/analytics',
   path: '/admin/analytics',
@@ -131,11 +143,13 @@ export interface FileRoutesByFullPath {
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/inventory': typeof AdminInventoryRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/packs': typeof AdminPacksRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
 }
@@ -151,11 +165,13 @@ export interface FileRoutesByTo {
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/inventory': typeof AdminInventoryRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/packs': typeof AdminPacksRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
 }
@@ -172,11 +188,13 @@ export interface FileRoutesById {
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/inventory': typeof AdminInventoryRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/packs': typeof AdminPacksRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
 }
@@ -194,11 +212,13 @@ export interface FileRouteTypes {
     | '/processing'
     | '/products'
     | '/admin/analytics'
+    | '/admin/billing'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/inventory'
     | '/admin/login'
     | '/admin/orders'
+    | '/admin/packs'
     | '/admin/products'
     | '/admin/reports'
   fileRoutesByTo: FileRoutesByTo
@@ -214,11 +234,13 @@ export interface FileRouteTypes {
     | '/processing'
     | '/products'
     | '/admin/analytics'
+    | '/admin/billing'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/inventory'
     | '/admin/login'
     | '/admin/orders'
+    | '/admin/packs'
     | '/admin/products'
     | '/admin/reports'
   id:
@@ -234,11 +256,13 @@ export interface FileRouteTypes {
     | '/processing'
     | '/products'
     | '/admin/analytics'
+    | '/admin/billing'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/inventory'
     | '/admin/login'
     | '/admin/orders'
+    | '/admin/packs'
     | '/admin/products'
     | '/admin/reports'
   fileRoutesById: FileRoutesById
@@ -255,11 +279,13 @@ export interface RootRouteChildren {
   ProcessingRoute: typeof ProcessingRoute
   ProductsRoute: typeof ProductsRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminBillingRoute: typeof AdminBillingRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminInventoryRoute: typeof AdminInventoryRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminPacksRoute: typeof AdminPacksRoute
   AdminProductsRoute: typeof AdminProductsRoute
   AdminReportsRoute: typeof AdminReportsRoute
 }
@@ -350,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/packs': {
+      id: '/admin/packs'
+      path: '/admin/packs'
+      fullPath: '/admin/packs'
+      preLoaderRoute: typeof AdminPacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/orders': {
       id: '/admin/orders'
       path: '/admin/orders'
@@ -385,6 +418,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCustomersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/billing': {
+      id: '/admin/billing'
+      path: '/admin/billing'
+      fullPath: '/admin/billing'
+      preLoaderRoute: typeof AdminBillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/analytics': {
       id: '/admin/analytics'
       path: '/admin/analytics'
@@ -407,11 +447,13 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessingRoute: ProcessingRoute,
   ProductsRoute: ProductsRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminBillingRoute: AdminBillingRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminDashboardRoute: AdminDashboardRoute,
   AdminInventoryRoute: AdminInventoryRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminOrdersRoute: AdminOrdersRoute,
+  AdminPacksRoute: AdminPacksRoute,
   AdminProductsRoute: AdminProductsRoute,
   AdminReportsRoute: AdminReportsRoute,
 }
