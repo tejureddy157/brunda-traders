@@ -27,6 +27,7 @@ import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminInventoryRouteImport } from './routes/admin.inventory'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
+import { Route as AdminBillingRouteImport } from './routes/admin.billing'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 
 const ProductsRoute = ProductsRouteImport.update({
@@ -119,6 +120,11 @@ const AdminCustomersRoute = AdminCustomersRouteImport.update({
   path: '/admin/customers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminBillingRoute = AdminBillingRouteImport.update({
+  id: '/admin/billing',
+  path: '/admin/billing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   id: '/admin/analytics',
   path: '/admin/analytics',
@@ -137,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/inventory': typeof AdminInventoryRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/inventory': typeof AdminInventoryRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/inventory': typeof AdminInventoryRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/processing'
     | '/products'
     | '/admin/analytics'
+    | '/admin/billing'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/inventory'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/processing'
     | '/products'
     | '/admin/analytics'
+    | '/admin/billing'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/inventory'
@@ -245,6 +256,7 @@ export interface FileRouteTypes {
     | '/processing'
     | '/products'
     | '/admin/analytics'
+    | '/admin/billing'
     | '/admin/customers'
     | '/admin/dashboard'
     | '/admin/inventory'
@@ -267,6 +279,7 @@ export interface RootRouteChildren {
   ProcessingRoute: typeof ProcessingRoute
   ProductsRoute: typeof ProductsRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminBillingRoute: typeof AdminBillingRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminInventoryRoute: typeof AdminInventoryRoute
@@ -405,6 +418,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCustomersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/billing': {
+      id: '/admin/billing'
+      path: '/admin/billing'
+      fullPath: '/admin/billing'
+      preLoaderRoute: typeof AdminBillingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/analytics': {
       id: '/admin/analytics'
       path: '/admin/analytics'
@@ -427,6 +447,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessingRoute: ProcessingRoute,
   ProductsRoute: ProductsRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminBillingRoute: AdminBillingRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminDashboardRoute: AdminDashboardRoute,
   AdminInventoryRoute: AdminInventoryRoute,
