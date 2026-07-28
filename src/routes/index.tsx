@@ -116,11 +116,13 @@ function Hero() {
 
 function FeaturedCard({ p }: { p: YprProduct }) {
   const { add } = useCart();
-  const [kg, setKg] = useState<WeightOption>(26);
-  const variant = getVariantPrice(p, kg);
-  const save = variant.mrp - variant.price;
-  const off = Math.round((save / variant.mrp) * 100);
-  const cartSlug = `${p.slug}-${kg}kg`;
+  const map = useVariantMap();
+  const options = variantsFor(map, p);
+  const [kg, setKg] = useState<number>(26);
+  const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
+  const save = variant.mrp_inr - variant.price_inr;
+  const off = Math.round((save / variant.mrp_inr) * 100);
+  const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
     <article className="bg-card rounded-3xl overflow-hidden border border-border shadow-soft hover:shadow-elegant transition-smooth flex flex-col group">
       <div className="relative aspect-square bg-cream overflow-hidden">
