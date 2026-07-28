@@ -714,7 +714,19 @@ function StorySection() {
       </div>
 
       <div className="relative">
-        <img src={hero} alt="Rice fields of Karnataka" loading="lazy" className="rounded-3xl shadow-elegant aspect-[4/5] object-cover" width={800} height={1000} />
+        <video
+          src={storyVideo.url}
+          className="w-full rounded-3xl shadow-elegant aspect-[9/16] sm:aspect-[4/5] object-cover bg-cream"
+          controls
+          playsInline
+          muted
+          loop
+          autoPlay
+          preload="metadata"
+          poster={hero}
+        >
+          Your browser does not support video playback.
+        </video>
         <div className="absolute bottom-6 -left-6 bg-gradient-gold text-gold-foreground rounded-2xl p-6 shadow-gold max-w-[220px]">
           <div className="font-serif text-4xl font-bold">20+</div>
           <div className="text-xs font-bold uppercase tracking-widest">Years of Excellence in Rice Trading</div>
