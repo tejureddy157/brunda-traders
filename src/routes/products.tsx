@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, ShoppingCart, Star } from "lucide-react";
-import { fallbackProducts, productImages, WEIGHT_OPTIONS, getVariantPrice, type WeightOption } from "@/lib/products";
+import { fallbackProducts, productImages } from "@/lib/products";
+import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
 import { toast } from "sonner";
 
