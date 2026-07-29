@@ -1,6 +1,62 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, ShieldCheck, Lock } from "lucide-react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "./Logo";
+
+/**
+ * Discreet owner entry point. The link is only a convenience — the real gate is
+ * the admin role check in the database (RLS + is_admin()), so exposing it never
+ * grants access to a customer.
+ */
+function OwnerLink() {
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data: ures } = await supabase.auth.getUser();
+      if (!ures.user) {
+        if (!cancelled) setIsAdmin(false);
+        return;
+      }
+      const { data } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", ures.user.id)
+        .in("role", ["super_admin", "inventory_manager", "sales_manager"])
+        .limit(1)
+        .maybeSingle();
+      if (!cancelled) setIsAdmin(!!data);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (isAdmin) {
+    return (
+      <Link
+        to="/admin/dashboard"
+        className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-3 py-1 text-gold hover:bg-gold/10 transition"
+      >
+        <ShieldCheck className="h-3.5 w-3.5" /> Admin Portal
+      </Link>
+    );
+  }
+
+  return (
+    <Link
+      to="/admin/login"
+      rel="nofollow"
+      aria-label="Owner and staff login"
+      className="inline-flex items-center gap-1.5 text-background/30 hover:text-gold transition"
+    >
+      <Lock className="h-3 w-3" /> Owner Login
+    </Link>
+  );
+}
+
 
 export function Footer() {
   return (
