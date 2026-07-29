@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ProcessingRouteImport } from './routes/processing'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -30,6 +31,11 @@ import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
 import { Route as AdminBillingRouteImport } from './routes/admin.billing'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/processing': typeof ProcessingRoute
   '/products': typeof ProductsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/billing': typeof AdminBillingRoute
   '/admin/customers': typeof AdminCustomersRoute
@@ -211,6 +220,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/processing'
     | '/products'
+    | '/reset-password'
     | '/admin/analytics'
     | '/admin/billing'
     | '/admin/customers'
@@ -233,6 +243,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/processing'
     | '/products'
+    | '/reset-password'
     | '/admin/analytics'
     | '/admin/billing'
     | '/admin/customers'
@@ -255,6 +266,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/processing'
     | '/products'
+    | '/reset-password'
     | '/admin/analytics'
     | '/admin/billing'
     | '/admin/customers'
@@ -278,6 +290,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   ProcessingRoute: typeof ProcessingRoute
   ProductsRoute: typeof ProductsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminBillingRoute: typeof AdminBillingRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
@@ -292,6 +305,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products': {
       id: '/products'
       path: '/products'
@@ -446,6 +466,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   ProcessingRoute: ProcessingRoute,
   ProductsRoute: ProductsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminBillingRoute: AdminBillingRoute,
   AdminCustomersRoute: AdminCustomersRoute,

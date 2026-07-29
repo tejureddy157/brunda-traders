@@ -42,6 +42,11 @@ function AdminLogin() {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error || !data.user) {
       setLoading(false);
+      if (error?.message?.toLowerCase().includes("invalid login credentials")) {
+        return toast.error(
+          "Wrong password — or this account was created with Google and has no password yet. Use “Continue with Google”, or tap “Set / forgot password”.",
+        );
+      }
       return toast.error(error?.message ?? "Sign-in failed");
     }
     const isAdmin = await checkAdmin(data.user.id);
@@ -54,6 +59,16 @@ function AdminLogin() {
     toast.success("Welcome, admin.");
     navigate({ to: "/admin/dashboard" });
   };
+
+  const sendReset = async () => {
+    if (!email) return toast.error("Enter your admin email first.");
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (error) return toast.error(error.message);
+    toast.success("Password link sent — check your email inbox.");
+  };
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
@@ -100,9 +115,14 @@ function AdminLogin() {
             </button>
           </form>
 
+          <button type="button" onClick={sendReset} className="w-full text-xs text-amber-500 hover:underline">
+            Set / forgot password?
+          </button>
+
           <p className="text-xs text-slate-500 text-center pt-2">
             Not an admin? <a href="/" className="text-amber-500 hover:underline">Back to the store</a>
           </p>
+
 
         </div>
       </div>
