@@ -101,8 +101,9 @@ function AdminLogin() {
           </form>
 
           <p className="text-xs text-slate-500 text-center pt-2">
-            Customer? <a href="/login" className="text-amber-500 hover:underline">Use the customer login</a>
+            Not an admin? <a href="/" className="text-amber-500 hover:underline">Back to the store</a>
           </p>
+
         </div>
       </div>
     </div>
