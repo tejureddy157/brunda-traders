@@ -115,9 +115,14 @@ function AdminLogin() {
             </button>
           </form>
 
+          <button type="button" onClick={sendReset} className="w-full text-xs text-amber-500 hover:underline">
+            Set / forgot password?
+          </button>
+
           <p className="text-xs text-slate-500 text-center pt-2">
             Not an admin? <a href="/" className="text-amber-500 hover:underline">Back to the store</a>
           </p>
+
 
         </div>
       </div>
