@@ -91,9 +91,11 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-background/10 py-6 text-center text-xs text-background/60">
-        © {new Date().getFullYear()} M/s Brunda Traders. All rights reserved.
+      <div className="border-t border-background/10 py-6 text-xs text-background/60 container-page flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 text-center">
+        <span>© {new Date().getFullYear()} M/s Brunda Traders. All rights reserved.</span>
+        <OwnerLink />
       </div>
+
     </footer>
   );
 }
