@@ -1,7 +1,7 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard, Package, Boxes, ShoppingBag, Users,
-  BarChart3, Bell, LogOut, Shield, FileText, Layers, Receipt,
+  BarChart3, Bell, LogOut, Shield, FileText, Layers, Receipt, KeyRound,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,7 +17,9 @@ const nav = [
   { to: "/admin/customers", label: "Customers", icon: Users },
   { to: "/admin/reports", label: "Reports", icon: FileText },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/admin/security", label: "Account Security", icon: KeyRound },
 ];
+
 
 export function AdminShell({ admin, children }: { admin: AdminUser; children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
