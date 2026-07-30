@@ -38,16 +38,17 @@ function AdminLogin() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
+      return toast.error("This email is not authorised for the admin portal.");
+    }
     setLoading(true);
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: ADMIN_EMAIL,
+      password,
+    });
     if (error || !data.user) {
       setLoading(false);
-      if (error?.message?.toLowerCase().includes("invalid login credentials")) {
-        return toast.error(
-          "Wrong password — or this account was created with Google and has no password yet. Use “Continue with Google”, or tap “Set / forgot password”.",
-        );
-      }
-      return toast.error(error?.message ?? "Sign-in failed");
+      return toast.error("Incorrect email or password.");
     }
     const isAdmin = await checkAdmin(data.user.id);
     if (!isAdmin) {
