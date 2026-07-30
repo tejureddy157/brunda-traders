@@ -31,11 +31,19 @@ function ResetPassword() {
       if (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN") setReady(true);
     });
     (async () => {
+      // Newer Supabase links use ?code=...; older ones use a #access_token hash.
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get("code");
+      if (code) {
+        const { error } = await supabase.auth.exchangeCodeForSession(code);
+        if (error) toast.error("This reset link has expired. Request a new one.");
+      }
       const { data } = await supabase.auth.getSession();
       if (data.session) setReady(true);
     })();
     return () => sub.subscription.unsubscribe();
   }, []);
+
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
