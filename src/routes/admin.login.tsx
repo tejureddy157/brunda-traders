@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
+import { ADMIN_EMAIL } from "@/lib/admin";
 import { toast } from "sonner";
 import { Shield, Lock } from "lucide-react";
 
