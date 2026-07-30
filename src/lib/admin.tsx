@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
+export const ADMIN_EMAIL = "admin@brundatraders.com";
+
 export type AdminRole = "super_admin" | "inventory_manager" | "sales_manager";
 
 export type AdminUser = { id: string; email: string; roles: AdminRole[] };
