@@ -82,21 +82,7 @@ function AdminLogin() {
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 space-y-4 shadow-2xl">
-          <button
-            type="button"
-            onClick={async () => {
-              const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/admin/login" });
-              if (r.error) toast.error("Google sign-in failed");
-            }}
-            className="w-full flex items-center justify-center gap-3 bg-white text-slate-900 font-semibold py-3 rounded-lg hover:bg-slate-100 transition"
-          >
-            <svg className="h-5 w-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.3h5.9c-.3 1.4-1.1 2.6-2.3 3.4v2.8h3.7c2.2-2 3.4-4.9 3.4-8.3z"/><path fill="#34A853" d="M12 23c3.1 0 5.7-1 7.6-2.8l-3.7-2.8c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v2.9C3.7 20.4 7.5 23 12 23z"/><path fill="#FBBC05" d="M5.6 13.8c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.5H1.8C1 8.1.5 9.9.5 11.6s.5 3.5 1.3 5.1l3.8-2.9z"/><path fill="#EA4335" d="M12 4.7c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.5 0 3.7 2.6 1.8 6.5l3.8 2.9C6.5 6.7 9 4.7 12 4.7z"/></svg>
-            Continue with Google
-          </button>
 
-          <div className="flex items-center gap-3 text-xs text-slate-600">
-            <div className="flex-1 h-px bg-slate-800" /> OR <div className="flex-1 h-px bg-slate-800" />
-          </div>
 
           <form onSubmit={submit} className="space-y-4">
             <div>
