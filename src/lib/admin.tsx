@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
+export const ADMIN_EMAIL = "admin@brundatraders.com";
+
 export type AdminRole = "super_admin" | "inventory_manager" | "sales_manager";
 
 export type AdminUser = { id: string; email: string; roles: AdminRole[] };
@@ -27,7 +29,7 @@ export function useRequireAdmin() {
         .filter((r): r is AdminRole =>
           r === "super_admin" || r === "inventory_manager" || r === "sales_manager",
         );
-      if (adminRoles.length === 0) {
+      if (adminRoles.length === 0 || (ures.user.email ?? "").toLowerCase() !== ADMIN_EMAIL) {
         await supabase.auth.signOut();
         navigate({ to: "/admin/login" });
         return;
