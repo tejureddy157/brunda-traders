@@ -29,7 +29,7 @@ export function useRequireAdmin() {
         .filter((r): r is AdminRole =>
           r === "super_admin" || r === "inventory_manager" || r === "sales_manager",
         );
-      if (adminRoles.length === 0) {
+      if (adminRoles.length === 0 || (ures.user.email ?? "").toLowerCase() !== ADMIN_EMAIL) {
         await supabase.auth.signOut();
         navigate({ to: "/admin/login" });
         return;
