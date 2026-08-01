@@ -15,6 +15,10 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { recommendRice } from "@/lib/ai-recommend.functions";
+import { NatureScene } from "@/components/site/NatureScene";
+import { Hero3D } from "@/components/site/Hero3D";
+import { Products3D } from "@/components/site/Products3D";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
