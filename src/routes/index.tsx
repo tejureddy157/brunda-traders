@@ -15,10 +15,6 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { recommendRice } from "@/lib/ai-recommend.functions";
-import { NatureScene } from "@/components/site/NatureScene";
-import { Hero3D } from "@/components/site/Hero3D";
-import { Products3D } from "@/components/site/Products3D";
-
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -887,10 +883,9 @@ function ContactSection() {
 
 function Home() {
   return (
-    <div className="bg-transparent">
-      <NatureScene />
-      <Hero3D />
-      <Products3D />
+    <div className="bg-background">
+      <Hero />
+      <ProductsSection />
       <ProcessSection />
       <AiRecommendSection />
       <BulkCalculatorSection />
@@ -904,4 +899,3 @@ function Home() {
     </div>
   );
 }
-
