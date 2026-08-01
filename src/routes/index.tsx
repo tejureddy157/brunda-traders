@@ -883,9 +883,10 @@ function ContactSection() {
 
 function Home() {
   return (
-    <div className="bg-background">
-      <Hero />
-      <ProductsSection />
+    <div className="bg-transparent">
+      <NatureScene />
+      <Hero3D />
+      <Products3D />
       <ProcessSection />
       <AiRecommendSection />
       <BulkCalculatorSection />
@@ -899,3 +900,4 @@ function Home() {
     </div>
   );
 }
+
