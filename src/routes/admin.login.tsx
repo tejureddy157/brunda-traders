@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { ADMIN_EMAIL } from "@/lib/admin";
+import { fetchAdminRoles } from "@/lib/admin";
 import { toast } from "sonner";
 import { Shield, Lock } from "lucide-react";
 
@@ -11,14 +11,7 @@ export const Route = createFileRoute("/admin/login")({
 });
 
 async function checkAdmin(userId: string): Promise<boolean> {
-  const { data } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .in("role", ["super_admin", "inventory_manager", "sales_manager"])
-    .limit(1)
-    .maybeSingle();
-  return !!data;
+  return (await fetchAdminRoles(userId)).length > 0;
 }
 
 function AdminLogin() {
@@ -38,12 +31,9 @@ function AdminLogin() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
-      return toast.error("This email is not authorised for the admin portal.");
-    }
     setLoading(true);
     const { data, error } = await supabase.auth.signInWithPassword({
-      email: ADMIN_EMAIL,
+      email: email.trim().toLowerCase(),
       password,
     });
     if (error || !data.user) {
@@ -60,6 +50,7 @@ function AdminLogin() {
     toast.success("Welcome, admin.");
     navigate({ to: "/admin/dashboard" });
   };
+
 
   const sendReset = async () => {
     if (!email) return toast.error("Enter your admin email first.");
