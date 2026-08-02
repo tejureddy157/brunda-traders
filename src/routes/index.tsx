@@ -78,7 +78,7 @@ function Hero() {
       <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-glow/40 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
       <div className="relative container-page py-20 md:py-28 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-card text-gold text-sm font-medium animate-fade-in-up glow-ring">
+        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-dark text-gold text-sm font-medium tracking-[0.14em] uppercase animate-fade-in-up">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka
         </div>
