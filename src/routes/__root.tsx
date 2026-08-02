@@ -16,6 +16,9 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { Toaster } from "@/components/ui/sonner";
+import { LuxeCursor } from "@/components/site/LuxeCursor";
+import { BrandLoader } from "@/components/site/BrandLoader";
+import { AmbientField } from "@/components/site/AmbientField";
 
 function NotFoundComponent() {
   return (
@@ -105,6 +108,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
+        <BrandLoader />
+        <AmbientField />
+        <LuxeCursor />
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1"><Outlet /></main>

@@ -59,9 +59,38 @@ function OwnerLink() {
 
 
 export function Footer() {
+  const stars = Array.from({ length: 26 }).map((_, i) => ({
+    left: (i * 41 + 7) % 100,
+    top: (i * 23 + 5) % 55,
+    d: (i % 5) * 0.8,
+    s: 1 + (i % 3),
+  }));
+
   return (
-    <footer className="relative bg-foreground text-background mt-24 overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, hsl(var(--gold, 45 90% 55%)) 0, transparent 40%), radial-gradient(circle at 80% 80%, hsl(var(--primary)) 0, transparent 45%)" }} />
+    <footer className="relative bg-gradient-forest text-background mt-24 overflow-hidden">
+      {/* Night sky: moon, stars, soft glow */}
+      <div aria-hidden className="absolute inset-0 pointer-events-none">
+        <div className="absolute right-[8%] top-10 h-16 w-16 rounded-full bg-[color:var(--gold)]/80 blur-[1px] shadow-gold animate-float" />
+        <div className="absolute right-[8%] top-10 h-16 w-16 rounded-full bg-[color:var(--gold)]/25 blur-2xl" />
+        {stars.map((s, i) => (
+          <span
+            key={i}
+            className="absolute rounded-full bg-background animate-twinkle"
+            style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }}
+          />
+        ))}
+        {/* Animated paddy silhouette */}
+        <div className="absolute bottom-0 left-0 right-0 h-24 flex items-end justify-between px-2 opacity-40">
+          {Array.from({ length: 48 }).map((_, i) => (
+            <svg key={i} viewBox="0 0 12 60" className="h-16 w-3 animate-sway" style={{ animationDelay: `${(i % 7) * 0.5}s` }}>
+              <path d="M6 60 Q5 32 3 8" fill="none" stroke="var(--gold)" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+              <ellipse cx="2" cy="12" rx="1.6" ry="4" fill="var(--gold)" opacity="0.6" />
+              <ellipse cx="5" cy="20" rx="1.6" ry="4" fill="var(--gold)" opacity="0.5" />
+            </svg>
+          ))}
+        </div>
+      </div>
+
       <div className="container-page py-16 grid gap-10 md:grid-cols-4 relative">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3 mb-4">
@@ -74,16 +103,16 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-gold">Quick Links</h4>
+          <h4 className="font-semibold mb-3 text-xs tracking-luxe text-gold">Quick Links</h4>
           <ul className="space-y-2 text-sm text-background/80">
-            <li><Link to="/products" className="hover:text-gold">Products</Link></li>
-            <li><Link to="/about" className="hover:text-gold">About Us</Link></li>
-            <li><Link to="/processing" className="hover:text-gold">Our Process</Link></li>
-            <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>
+            <li><Link to="/products" className="hover:text-gold transition-smooth">Products</Link></li>
+            <li><Link to="/about" className="hover:text-gold transition-smooth">About Us</Link></li>
+            <li><Link to="/processing" className="hover:text-gold transition-smooth">Our Process</Link></li>
+            <li><Link to="/contact" className="hover:text-gold transition-smooth">Contact</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-gold">Contact</h4>
+          <h4 className="font-semibold mb-3 text-xs tracking-luxe text-gold">Contact</h4>
           <ul className="space-y-3 text-sm text-background/80">
             <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 mt-0.5" /><a href="tel:+919071108591">+91 90711 08591</a></li>
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 mt-0.5" /><a href="mailto:tejaswinireddy157@gmail.com" className="break-all">tejaswinireddy157@gmail.com</a></li>
@@ -91,7 +120,8 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-background/10 py-6 text-xs text-background/60 container-page flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 text-center">
+      <div className="rule-gold relative" />
+      <div className="relative py-6 text-xs text-background/60 container-page flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 text-center">
         <span>© {new Date().getFullYear()} M/s Brunda Traders. All rights reserved.</span>
         <OwnerLink />
       </div>

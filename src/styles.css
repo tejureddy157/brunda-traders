@@ -38,75 +38,90 @@
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 1.1rem;
 
-  /* Emerald · Harvest Gold · Terracotta — vivid farm-fresh palette */
-  --background: oklch(0.985 0.012 92);           /* warm cream */
-  --foreground: oklch(0.20 0.04 155);            /* deep forest ink */
+  /* Luxury agricultural palette — Deep Paddy Green · Gold · Cream */
+  --background: oklch(0.982 0.019 95);           /* #FFF8E8 cream */
+  --foreground: oklch(0.22 0.045 158);           /* deep paddy ink */
 
-  --primary: oklch(0.42 0.14 150);               /* vivid emerald */
-  --primary-foreground: oklch(0.985 0.012 92);
-  --primary-glow: oklch(0.58 0.16 148);          /* fresh emerald glow */
+  --primary: oklch(0.38 0.098 156);              /* #0E5A36 deep paddy green */
+  --primary-foreground: oklch(0.985 0.015 95);
+  --primary-glow: oklch(0.52 0.115 152);
 
-  --gold: oklch(0.82 0.15 82);                   /* rich harvest gold */
-  --gold-foreground: oklch(0.20 0.04 155);
+  --gold: oklch(0.765 0.128 87);                 /* #D4AF37 */
+  --gold-foreground: oklch(0.20 0.04 158);
 
-  --cream: oklch(0.97 0.02 88);
+  --cream: oklch(0.975 0.024 93);
 
-  --secondary: oklch(0.93 0.05 148);
-  --secondary-foreground: oklch(0.24 0.05 152);
-  --muted: oklch(0.955 0.015 92);
-  --muted-foreground: oklch(0.46 0.04 150);
-  --accent: oklch(0.68 0.19 45);                 /* terracotta pop */
-  --accent-foreground: oklch(0.99 0.01 92);
+  --secondary: oklch(0.945 0.031 120);
+  --secondary-foreground: oklch(0.26 0.05 156);
+  --muted: oklch(0.962 0.017 95);
+  --muted-foreground: oklch(0.47 0.032 152);
+  --accent: oklch(0.52 0.07 62);                 /* natural brown */
+  --accent-foreground: oklch(0.985 0.012 95);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.20 0.04 155);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.20 0.04 155);
+  --card: oklch(0.997 0.006 95);
+  --card-foreground: oklch(0.22 0.045 158);
+  --popover: oklch(0.997 0.006 95);
+  --popover-foreground: oklch(0.22 0.045 158);
 
-  --destructive: oklch(0.60 0.24 27);
+  --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.9 0.02 100);
-  --input: oklch(0.92 0.015 100);
-  --ring: oklch(0.58 0.16 148);
+  --border: oklch(0.905 0.022 95);
+  --input: oklch(0.925 0.018 95);
+  --ring: oklch(0.765 0.128 87);
 
-  /* Gradients & shadows */
-  --gradient-hero: linear-gradient(115deg, oklch(0.22 0.05 152 / 0.92) 0%, oklch(0.36 0.10 150 / 0.55) 45%, transparent 90%);
-  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.16 90), oklch(0.72 0.18 55));
-  --gradient-cream: linear-gradient(180deg, var(--cream), oklch(0.99 0.01 92));
-  --gradient-forest: linear-gradient(135deg, oklch(0.42 0.14 150), oklch(0.24 0.06 152));
-  --gradient-sunset: linear-gradient(135deg, oklch(0.72 0.18 55) 0%, oklch(0.68 0.19 45) 55%, oklch(0.55 0.20 30) 100%);
-  --shadow-elegant: 0 26px 60px -28px oklch(0.24 0.08 150 / 0.40);
-  --shadow-soft: 0 8px 30px -16px oklch(0.24 0.08 150 / 0.22);
-  --shadow-gold: 0 16px 44px -14px oklch(0.72 0.18 55 / 0.55);
-  --transition-smooth: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-
+  /* Gradients & shadows — luxury register */
+  --gradient-hero: linear-gradient(112deg, oklch(0.20 0.05 158 / 0.94) 0%, oklch(0.32 0.08 156 / 0.62) 46%, oklch(0.38 0.09 156 / 0.12) 92%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.90 0.09 95), oklch(0.765 0.128 87) 45%, oklch(0.63 0.11 78));
+  --gradient-cream: linear-gradient(180deg, var(--cream), oklch(0.995 0.008 95));
+  --gradient-forest: linear-gradient(140deg, oklch(0.44 0.10 154), oklch(0.20 0.045 158));
+  --gradient-sunset: linear-gradient(135deg, oklch(0.82 0.13 88) 0%, oklch(0.66 0.12 66) 55%, oklch(0.44 0.09 50) 100%);
+  --shadow-elegant: 0 40px 90px -44px oklch(0.22 0.06 156 / 0.45), 0 4px 14px -6px oklch(0.22 0.06 156 / 0.14);
+  --shadow-soft: 0 14px 44px -22px oklch(0.22 0.06 156 / 0.26);
+  --shadow-gold: 0 22px 60px -18px oklch(0.765 0.128 87 / 0.55);
+  --transition-smooth: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --background: oklch(0.16 0.02 145);
-  --foreground: oklch(0.97 0.01 90);
-  --primary: oklch(0.65 0.14 145);
-  --primary-foreground: oklch(0.15 0.02 145);
-  --card: oklch(0.2 0.02 145);
-  --card-foreground: oklch(0.97 0.01 90);
-  --border: oklch(0.3 0.02 145);
-  --muted: oklch(0.22 0.02 145);
-  --muted-foreground: oklch(0.7 0.02 100);
+  --background: oklch(0.17 0.025 158);
+  --foreground: oklch(0.975 0.015 95);
+  --primary: oklch(0.60 0.12 152);
+  --primary-foreground: oklch(0.15 0.02 158);
+  --card: oklch(0.215 0.028 158);
+  --card-foreground: oklch(0.975 0.015 95);
+  --border: oklch(0.31 0.025 158);
+  --muted: oklch(0.235 0.025 158);
+  --muted-foreground: oklch(0.74 0.02 95);
+  --popover: oklch(0.215 0.028 158);
+  --popover-foreground: oklch(0.975 0.015 95);
 }
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.025em; }
+  ::selection { background: var(--gold); color: var(--gold-foreground); }
+  /* Premium scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--muted); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary), var(--gold));
+    border-radius: 99px;
+    border: 2px solid var(--muted);
+  }
 }
 
 @layer utilities {
@@ -122,58 +137,229 @@
   .font-display { font-family: var(--font-serif); font-style: italic; font-weight: 500; }
   .container-page { max-width: 1280px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
   @media (min-width: 768px) { .container-page { padding-left: 2rem; padding-right: 2rem; } }
+  .tracking-luxe { letter-spacing: 0.32em; text-transform: uppercase; }
 }
 
+/* ---------- Motion primitives ---------- */
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-in-up { animation: fade-in-up 0.7s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-fade-in-up { animation: fade-in-up 0.9s var(--ease-luxe) both; }
 
 @keyframes kenburns {
-  0% { transform: scale(1.05); }
-  100% { transform: scale(1.18); }
+  0% { transform: scale(1.06) translate3d(0,0,0); }
+  100% { transform: scale(1.2) translate3d(-1.5%, -1%, 0); }
 }
-.animate-kenburns { animation: kenburns 14s ease-out both; }
+.animate-kenburns { animation: kenburns 22s ease-out both; }
 
 .hover-lift { transition: var(--transition-smooth); }
-.hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-elegant); }
+.hover-lift:hover { transform: translateY(-8px); box-shadow: var(--shadow-elegant); }
 
-/* Futuristic accents */
+/* Scroll reveal — pure CSS scroll-driven, no DOM mutation */
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(34px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  main section {
+    animation: reveal-rise 1s var(--ease-luxe) both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 22%;
+  }
+  main > section:first-of-type,
+  main > div > section:first-of-type {
+    animation: none;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  main section { animation: none !important; }
+  .animate-kenburns, .animate-float, .animate-grain-drift, .animate-sway { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Luxury surfaces ---------- */
+.text-shimmer {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 45%, oklch(0.90 0.09 95) 55%, var(--primary) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-slide 6s linear infinite;
+}
 @keyframes shimmer-slide {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
-.text-shimmer {
-  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--gold)) 50%, hsl(var(--primary)) 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer-slide 4s linear infinite;
-}
+
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-12px); }
 }
-.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-float { animation: float-y 7s ease-in-out infinite; }
 
 .glass-card {
-  background: color-mix(in oklab, hsl(var(--background)) 70%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid color-mix(in oklab, hsl(var(--primary)) 18%, transparent);
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid color-mix(in oklab, var(--gold) 26%, transparent);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 color-mix(in oklab, white 45%, transparent);
+}
+.glass-dark {
+  background: color-mix(in oklab, oklch(0.20 0.045 158) 58%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--gold) 22%, transparent);
 }
 .grid-bg {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, hsl(var(--primary)) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, hsl(var(--primary)) 8%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 .glow-ring {
   box-shadow:
-    0 0 0 1px color-mix(in oklab, hsl(var(--gold)) 30%, transparent),
-    0 10px 40px -10px color-mix(in oklab, hsl(var(--primary)) 45%, transparent),
-    0 0 60px -20px color-mix(in oklab, hsl(var(--gold)) 40%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--gold) 34%, transparent),
+    0 18px 60px -18px color-mix(in oklab, var(--primary) 45%, transparent),
+    0 0 90px -26px color-mix(in oklab, var(--gold) 45%, transparent);
 }
 
+/* Gold hairline divider */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold) 70%, transparent), transparent);
+}
+
+/* Luxury card border sheen on hover */
+.card-luxe {
+  position: relative;
+  isolation: isolate;
+  transition: var(--transition-smooth);
+}
+.card-luxe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-gold);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-luxe);
+  pointer-events: none;
+}
+.card-luxe:hover::after { opacity: 1; }
+.card-luxe:hover { transform: translateY(-10px); box-shadow: var(--shadow-elegant); }
+
+/* Magnetic / glowing buttons & links */
+.btn-luxe {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-luxe), box-shadow 0.4s var(--ease-luxe);
+}
+.btn-luxe::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(100deg, transparent, color-mix(in oklab, white 55%, transparent), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.75s var(--ease-luxe);
+}
+.btn-luxe:hover::before { left: 130%; }
+.btn-luxe:hover { transform: translateY(-2px) scale(1.02); box-shadow: var(--shadow-gold); }
+.btn-luxe:active { transform: translateY(0) scale(0.99); }
+
+/* ---------- Ambient field effects ---------- */
+@keyframes grain-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.75; }
+  90% { opacity: 0.5; }
+  100% { transform: translate3d(var(--dx, 40px), -110vh, 0) rotate(320deg); opacity: 0; }
+}
+.animate-grain-drift { animation: grain-drift linear infinite; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg) translateX(-4px); }
+  50% { transform: rotate(2.5deg) translateX(4px); }
+}
+.animate-sway { animation: sway 9s ease-in-out infinite; transform-origin: bottom center; }
+
+@keyframes cloud-drift {
+  0% { transform: translateX(-12%); }
+  100% { transform: translateX(112%); }
+}
+.animate-cloud { animation: cloud-drift linear infinite; }
+
+@keyframes ray-pulse {
+  0%, 100% { opacity: 0.18; transform: translateY(0) scaleY(1); }
+  50% { opacity: 0.36; transform: translateY(-2%) scaleY(1.06); }
+}
+.animate-rays { animation: ray-pulse 9s ease-in-out infinite; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.animate-twinkle { animation: twinkle 4s ease-in-out infinite; }
+
+/* ---------- Loader: growing rice plant ---------- */
+@keyframes stalk-grow {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes grain-pop {
+  0% { opacity: 0; transform: scale(0.2); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes loader-out {
+  to { opacity: 0; visibility: hidden; }
+}
+.loader-veil { animation: loader-out 0.7s var(--ease-luxe) forwards; }
+
+/* ---------- Luxury cursor ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .luxe-cursor-on, .luxe-cursor-on * { cursor: none !important; }
+}
+.luxe-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px; height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in oklab, var(--gold) 85%, transparent);
+  box-shadow: 0 0 22px color-mix(in oklab, var(--gold) 45%, transparent), inset 0 0 12px color-mix(in oklab, var(--gold) 22%, transparent);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.28s var(--ease-luxe), height 0.28s var(--ease-luxe), margin 0.28s var(--ease-luxe), opacity 0.3s, background 0.3s;
+}
+.luxe-ring[data-active="true"] {
+  width: 62px; height: 62px; margin: -31px 0 0 -31px;
+  background: color-mix(in oklab, var(--gold) 14%, transparent);
+}
+.luxe-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--gold) 80%, transparent);
+  pointer-events: none;
+  z-index: 9999;
+}
+.luxe-trail {
+  position: fixed;
+  top: 0; left: 0;
+  width: 9px; height: 4px;
+  margin: -2px 0 0 -4.5px;
+  border-radius: 999px;
+  background: var(--gradient-gold);
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.7;
+}

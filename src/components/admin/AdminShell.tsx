@@ -33,16 +33,18 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
 
   return (
     <div className="min-h-screen flex bg-slate-950 text-slate-100">
+      {/* Ambient glow */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 opacity-70" style={{ background: "radial-gradient(60% 45% at 12% 0%, rgba(212,175,55,0.10) 0%, transparent 60%), radial-gradient(55% 45% at 95% 100%, rgba(14,90,54,0.28) 0%, transparent 60%)" }} />
       {/* Sidebar */}
-      <aside className={`${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-64 bg-slate-900 border-r border-slate-800 transition-transform`}>
-        <div className="p-6 border-b border-slate-800">
+      <aside className={`${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-64 bg-slate-900/80 backdrop-blur-xl border-r border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}>
+        <div className="p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center">
+            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center shadow-[0_10px_30px_-10px_rgba(212,175,55,0.7)]">
               <Shield className="h-5 w-5 text-slate-950" />
             </div>
             <div>
               <div className="font-bold text-white">Brunda Admin</div>
-              <div className="text-xs text-slate-400">Control Panel</div>
+              <div className="text-[10px] uppercase tracking-[0.28em] text-slate-400">Control Panel</div>
             </div>
           </div>
         </div>
@@ -52,10 +54,13 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
             const Icon = n.icon;
             return (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
-                  active ? "bg-amber-500/10 text-amber-400 border border-amber-500/20" : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
+                  active
+                    ? "bg-amber-500/10 text-amber-300 border border-amber-500/25 shadow-[0_10px_30px_-16px_rgba(212,175,55,0.8)]"
+                    : "text-slate-400 border border-transparent hover:bg-white/5 hover:text-white hover:translate-x-0.5"
                 }`}>
-                <Icon className="h-4 w-4" />
+                <span className={`absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[3px] rounded-r-full bg-gradient-to-b from-amber-300 to-amber-600 transition-all duration-300 ${active ? "opacity-100" : "opacity-0 group-hover:opacity-60"}`} />
+                <Icon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                 {n.label}
               </Link>
             );

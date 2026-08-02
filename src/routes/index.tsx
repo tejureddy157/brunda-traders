@@ -78,7 +78,7 @@ function Hero() {
       <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-glow/40 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
       <div className="relative container-page py-20 md:py-28 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-card text-gold text-sm font-medium animate-fade-in-up glow-ring">
+        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-dark text-gold text-sm font-medium tracking-[0.14em] uppercase animate-fade-in-up">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka
         </div>
@@ -93,10 +93,10 @@ function Hero() {
           <span className="text-gold font-semibold">500+ businesses</span> across Karnataka.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-          <a href="#products" className="group inline-flex items-center gap-2 bg-gradient-gold text-gold-foreground font-bold px-8 py-4 rounded-full shadow-gold hover:scale-105 transition-smooth">
+          <a href="#products" className="btn-luxe group inline-flex items-center gap-2 bg-gradient-gold text-gold-foreground font-bold px-8 py-4 rounded-full shadow-gold">
             Shop Premium Rice <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-smooth" />
           </a>
-          <a href="#story" className="inline-flex items-center gap-2 bg-background/10 backdrop-blur border border-background/40 text-background font-semibold px-8 py-4 rounded-full hover:bg-background/20 transition-smooth">
+          <a href="#story" className="btn-luxe inline-flex items-center gap-2 glass-dark text-background font-semibold px-8 py-4 rounded-full">
             <Play className="h-4 w-4" /> Watch Our Story
           </a>
         </div>
@@ -126,7 +126,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   const off = Math.round((save / variant.mrp_inr) * 100);
   const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
-    <article className="bg-card rounded-3xl overflow-hidden border border-border shadow-soft hover:shadow-elegant transition-smooth flex flex-col group">
+    <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border shadow-soft flex flex-col group">
       <div className="relative aspect-square bg-cream overflow-hidden">
         <img src={productImages[p.slug]} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-smooth" />
         <span className="absolute top-3 left-3 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
