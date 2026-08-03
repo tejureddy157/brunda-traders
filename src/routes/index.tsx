@@ -638,7 +638,8 @@ const testimonials = [
 
 function TestimonialsSection() {
   return (
-    <section className="container-page py-24">
+    <section className="container-page py-24 rice-pattern">
+
       <div className="text-center max-w-3xl mx-auto mb-12">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Customer Reviews</p>
         <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">What Our Customers Say</h2>
