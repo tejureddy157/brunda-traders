@@ -4,7 +4,9 @@ import { Search, ShoppingCart, Star } from "lucide-react";
 import { fallbackProducts, productImages } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
+import { Product360 } from "@/components/site/Product360";
 import { toast } from "sonner";
+
 
 
 export const Route = createFileRoute("/products")({
@@ -32,7 +34,9 @@ function Products() {
 
   return (
     <div>
-      <section className="bg-gradient-forest text-primary-foreground py-20">
+      <section className="relative bg-gradient-forest text-primary-foreground py-20 overflow-hidden">
+        <div aria-hidden className="absolute inset-0 rice-pattern opacity-60 pointer-events-none" />
+
         <div className="container-page">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-3">Our Catalog</p>
           <h1 className="font-serif text-4xl md:text-6xl font-bold">Premium Rice Brands</h1>
