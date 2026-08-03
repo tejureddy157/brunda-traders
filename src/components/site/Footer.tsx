@@ -81,7 +81,7 @@ export function Footer() {
         ))}
       </div>
 
-      </div>
+
 
       <div className="container-page py-16 grid gap-10 md:grid-cols-4 relative">
         <div className="md:col-span-2">
