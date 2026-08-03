@@ -606,7 +606,7 @@ const why = [
 
 function WhySection() {
   return (
-    <section className="bg-cream/60 border-y border-border py-24">
+    <section className="relative bg-cream/60 border-y border-border py-24 rice-pattern paddy-wash">
       <div className="container-page">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Why Choose Us</p>
