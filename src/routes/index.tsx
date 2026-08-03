@@ -719,8 +719,6 @@ function Home() {
       <Hero />
       <ProductsSection />
       <ProcessSection />
-      <AiRecommendSection />
-      <BulkCalculatorSection />
       <WholesaleSection />
 
       <TrustSection />
@@ -731,3 +729,4 @@ function Home() {
     </div>
   );
 }
+
