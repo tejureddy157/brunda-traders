@@ -138,7 +138,35 @@
   .container-page { max-width: 1280px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
   @media (min-width: 768px) { .container-page { padding-left: 2rem; padding-right: 2rem; } }
   .tracking-luxe { letter-spacing: 0.32em; text-transform: uppercase; }
+  /* Scattered rice-grain texture for otherwise empty surfaces */
+  .rice-pattern {
+    position: relative;
+  }
+  .rice-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(6px 3px at 12% 22%, color-mix(in oklab, var(--gold) 55%, transparent) 60%, transparent 62%),
+      radial-gradient(5px 2.5px at 38% 68%, color-mix(in oklab, var(--primary) 30%, transparent) 60%, transparent 62%),
+      radial-gradient(7px 3px at 68% 18%, color-mix(in oklab, var(--gold) 40%, transparent) 60%, transparent 62%),
+      radial-gradient(5px 2.5px at 88% 58%, color-mix(in oklab, var(--primary) 24%, transparent) 60%, transparent 62%),
+      radial-gradient(6px 3px at 55% 88%, color-mix(in oklab, var(--gold) 34%, transparent) 60%, transparent 62%);
+    background-size: 240px 210px;
+    mask-image: radial-gradient(120% 90% at 50% 50%, #000 20%, transparent 85%);
+    -webkit-mask-image: radial-gradient(120% 90% at 50% 50%, #000 20%, transparent 85%);
+  }
+  .rice-pattern > * { position: relative; }
+  /* Soft paddy field wash behind empty sections */
+  .paddy-wash {
+    background-image:
+      radial-gradient(80% 60% at 8% 0%, color-mix(in oklab, var(--gold) 14%, transparent), transparent 70%),
+      radial-gradient(70% 60% at 100% 100%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%);
+  }
 }
+
 
 /* ---------- Motion primitives ---------- */
 @keyframes fade-in-up {
