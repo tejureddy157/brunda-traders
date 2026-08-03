@@ -4,7 +4,9 @@ import { Search, ShoppingCart, Star } from "lucide-react";
 import { fallbackProducts, productImages } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
+import { Product360 } from "@/components/site/Product360";
 import { toast } from "sonner";
+
 
 
 export const Route = createFileRoute("/products")({
@@ -32,7 +34,9 @@ function Products() {
 
   return (
     <div>
-      <section className="bg-gradient-forest text-primary-foreground py-20">
+      <section className="relative bg-gradient-forest text-primary-foreground py-20 overflow-hidden">
+        <div aria-hidden className="absolute inset-0 rice-pattern opacity-60 pointer-events-none" />
+
         <div className="container-page">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-3">Our Catalog</p>
           <h1 className="font-serif text-4xl md:text-6xl font-bold">Premium Rice Brands</h1>
@@ -73,12 +77,13 @@ function ProductCard({ p }: { p: typeof fallbackProducts[number] }) {
   const off = Math.round((save / variant.mrp_inr) * 100);
   const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
-    <article className="bg-card rounded-3xl overflow-hidden border border-border hover-lift flex flex-col group">
-      <div className="relative aspect-square bg-cream overflow-hidden">
-        <img src={productImages[p.slug]} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-smooth" />
-        <span className="absolute top-3 left-3 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">{p.badge}</span>
-        <span className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
+    <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border flex flex-col group">
+      <div className="relative aspect-square bg-gradient-cream overflow-hidden">
+        <Product360 src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
+        <span className="absolute top-3 left-3 z-10 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">{p.badge}</span>
+        <span className="absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
       </div>
+
       <div className="p-5 flex flex-col flex-1">
         <h3 className="font-serif text-xl font-bold">{p.name}</h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{p.tagline}</p>

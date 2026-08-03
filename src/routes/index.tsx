@@ -1,20 +1,28 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ArrowRight, Star, Sparkles, ShoppingCart, Truck, Award, Leaf,
+  ArrowRight, Star, ShoppingCart, Truck, Award, Leaf,
   CheckCircle2, TrendingUp, Users, Package, MapPin, Phone, Mail,
-  Wheat, Utensils, Calculator, ChefHat, Building2, Store, School,
-  Briefcase, Play, ChevronDown,
+  Wheat, ChefHat, Building2, Play, ChevronDown,
 } from "lucide-react";
-import hero from "@/assets/hero-paddy.jpg";
+import hero from "@/assets/hero-paddy-hd.jpg";
+import stepFarmer from "@/assets/step-farmer.jpg";
+import stepProcurement from "@/assets/step-procurement.jpg";
+import stepCleaning from "@/assets/process-cleaning.jpg";
+import stepDrying from "@/assets/process-drying.jpg";
+import stepMilling from "@/assets/step-milling.jpg";
+import stepPolishing from "@/assets/step-polishing.jpg";
+import stepQuality from "@/assets/process-quality.jpg";
+import stepPackaging from "@/assets/step-packaging.jpg";
+import stepDelivery from "@/assets/step-delivery.jpg";
 import storyVideo from "@/assets/brunda-story.mp4.asset.json";
 import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
+import { Product360 } from "@/components/site/Product360";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { useServerFn } from "@tanstack/react-start";
-import { recommendRice } from "@/lib/ai-recommend.functions";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,8 +80,8 @@ function StatCounter({ n, suffix, icon, l }: { n: number; suffix: string; icon: 
 function Hero() {
   return (
     <section className="relative min-h-[100vh] flex items-center overflow-hidden">
-      <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1280} />
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/70 to-primary/95" />
+      <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1088} fetchPriority="high" decoding="async" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.20_0.05_158)]/55 via-[oklch(0.20_0.05_158)]/35 to-[oklch(0.20_0.05_158)]/85" />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
       <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-glow/40 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
@@ -127,11 +135,12 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
     <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border shadow-soft flex flex-col group">
-      <div className="relative aspect-square bg-cream overflow-hidden">
-        <img src={productImages[p.slug]} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-smooth" />
-        <span className="absolute top-3 left-3 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
-        <span className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
+      <div className="relative aspect-square bg-gradient-cream overflow-hidden">
+        <Product360 src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
+        <span className="absolute top-3 left-3 z-10 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
+        <span className="absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
       </div>
+
       <div className="p-5 flex flex-col flex-1">
         <h3 className="font-serif text-xl font-bold leading-snug">{p.name}</h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{p.tagline}</p>
@@ -181,7 +190,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
 function ProductsSection() {
 
   return (
-    <section id="products" className="container-page py-24 md:py-32">
+    <section id="products" className="container-page py-24 md:py-32 rice-pattern paddy-wash rounded-[2.5rem]">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Our Collection</p>
         <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Premium Rice Brands</h2>
@@ -210,21 +219,22 @@ function ProductsSection() {
 /* ================= FARM TO TABLE ================= */
 
 const steps = [
-  { icon: "👨‍🌾", title: "Farmer Selection", sub: "Trusted Partnerships", text: "We partner with 1,000+ verified paddy farmers across Karnataka — ensuring fair prices and premium paddy varieties.", stat: "1,000+ Farmers" },
-  { icon: "🌾", title: "Paddy Procurement", sub: "Direct from Fields", text: "Fresh-harvested paddy is procured directly from farms, cutting out middlemen to ensure quality and cost efficiency.", stat: "5,000+ Tons/Year" },
-  { icon: "🧹", title: "Cleaning & Sorting", sub: "Zero Impurities", text: "Multi-stage cleaning removes dust, stones and foreign particles using advanced vibratory separators and destoners.", stat: "99.9% Pure" },
-  { icon: "☀️", title: "Drying", sub: "Perfect Moisture", text: "Paddy is carefully sun-dried and mechanically dried to achieve optimal 12–14% moisture content for milling.", stat: "12-14% Moisture" },
-  { icon: "⚙️", title: "Rice Milling", sub: "Modern Mill", text: "Our Padmavathi Rice Industries mill uses modern hullers and whiteners to produce perfectly milled rice grains.", stat: "Modern 2-Stage Mill" },
-  { icon: "✨", title: "Polishing", sub: "Premium Shine", text: "Rice is polished to remove bran layers, giving it that clean white look. Our Bullet Brand uses silver 4D coating.", stat: "Silver 4D Coating" },
-  { icon: "🔬", title: "Quality Testing", sub: "FSSAI Certified", text: "Every batch undergoes rigorous quality testing for moisture, aroma, grain length, and purity before packaging.", stat: "FSSAI Certified" },
-  { icon: "📦", title: "Premium Packaging", sub: "Fresh-Locked", text: "Packed in tamper-proof, moisture-resistant bags ranging from 1 kg to 50 kg. Bulk 4D silver packs for premium brands.", stat: "1 kg – 50 kg Packs" },
-  { icon: "🚚", title: "Delivered to You", sub: "Across Karnataka", text: "From Ballari to your doorstep — we supply retail stores, wholesalers, hotels, and families across 12+ districts.", stat: "12+ Districts" },
+  { img: stepFarmer, icon: "👨‍🌾", title: "Farmer Selection", sub: "Trusted Partnerships", text: "We partner with 1,000+ verified paddy farmers across Karnataka — ensuring fair prices and premium paddy varieties.", stat: "1,000+ Farmers" },
+  { img: stepProcurement, icon: "🌾", title: "Paddy Procurement", sub: "Direct from Fields", text: "Fresh-harvested paddy is procured directly from farms, cutting out middlemen to ensure quality and cost efficiency.", stat: "5,000+ Tons/Year" },
+  { img: stepCleaning, icon: "🧹", title: "Cleaning & Sorting", sub: "Zero Impurities", text: "Multi-stage cleaning removes dust, stones and foreign particles using advanced vibratory separators and destoners.", stat: "99.9% Pure" },
+  { img: stepDrying, icon: "☀️", title: "Drying", sub: "Perfect Moisture", text: "Paddy is carefully sun-dried and mechanically dried to achieve optimal 12–14% moisture content for milling.", stat: "12-14% Moisture" },
+  { img: stepMilling, icon: "⚙️", title: "Rice Milling", sub: "Modern Mill", text: "Our Padmavathi Rice Industries mill uses modern hullers and whiteners to produce perfectly milled rice grains.", stat: "Modern 2-Stage Mill" },
+  { img: stepPolishing, icon: "✨", title: "Polishing", sub: "Premium Shine", text: "Rice is polished to remove bran layers, giving it that clean white look. Our Bullet Brand uses silver 4D coating.", stat: "Silver 4D Coating" },
+  { img: stepQuality, icon: "🔬", title: "Quality Testing", sub: "FSSAI Certified", text: "Every batch undergoes rigorous quality testing for moisture, aroma, grain length, and purity before packaging.", stat: "FSSAI Certified" },
+  { img: stepPackaging, icon: "📦", title: "Premium Packaging", sub: "Fresh-Locked", text: "Packed in tamper-proof, moisture-resistant bags ranging from 1 kg to 50 kg. Bulk 4D silver packs for premium brands.", stat: "1 kg – 50 kg Packs" },
+  { img: stepDelivery, icon: "🚚", title: "Delivered to You", sub: "Across Karnataka", text: "From Ballari to your doorstep — we supply retail stores, wholesalers, hotels, and families across 12+ districts.", stat: "12+ Districts" },
 ];
 
 function ProcessSection() {
   return (
-    <section className="bg-gradient-forest text-primary-foreground py-24 md:py-32">
-      <div className="container-page">
+    <section className="relative bg-gradient-forest text-primary-foreground py-24 md:py-32 overflow-hidden">
+      <div aria-hidden className="absolute inset-0 rice-pattern opacity-60 pointer-events-none" />
+      <div className="container-page relative">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">Our Process</p>
           <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Farm to Table — Step by Step</h2>
@@ -235,18 +245,32 @@ function ProcessSection() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => (
-            <div key={s.title} className="bg-background/5 backdrop-blur border border-background/10 rounded-2xl p-6 hover-lift relative overflow-hidden">
-              <div className="absolute top-4 right-5 font-serif text-6xl font-bold text-gold/20">{i + 1}</div>
-              <div className="text-4xl mb-4">{s.icon}</div>
-              <h3 className="font-serif text-xl font-bold text-background mb-1">{s.title}</h3>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-3">{s.sub}</p>
-              <p className="text-sm text-background/75 leading-relaxed">{s.text}</p>
-              <div className="mt-4 inline-block text-xs font-bold px-3 py-1.5 rounded-full bg-gold/15 text-gold border border-gold/30">
-                {s.stat}
+            <div key={s.title} className="group card-luxe bg-background/5 backdrop-blur border border-background/10 rounded-3xl overflow-hidden relative">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={s.img}
+                  alt={s.title}
+                  loading="lazy"
+                  width={1024}
+                  height={768}
+                  className="h-full w-full object-cover scale-105 group-hover:scale-115 transition-smooth"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.20_0.045_158)] via-[oklch(0.20_0.045_158)]/30 to-transparent" />
+                <div className="absolute top-3 left-4 font-serif text-5xl font-bold text-gold/70 drop-shadow">{String(i + 1).padStart(2, "0")}</div>
+                <div className="absolute bottom-3 right-4 text-3xl">{s.icon}</div>
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-xl font-bold text-background mb-1">{s.title}</h3>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-3">{s.sub}</p>
+                <p className="text-sm text-background/75 leading-relaxed">{s.text}</p>
+                <div className="mt-4 inline-block text-xs font-bold px-3 py-1.5 rounded-full bg-gold/15 text-gold border border-gold/30">
+                  {s.stat}
+                </div>
               </div>
             </div>
           ))}
         </div>
+
 
         <p className="mt-12 text-center text-sm text-background/60">
           🏭 Processed at Padmavathi Rice Industries, Kunchan Road, Ballari
@@ -312,176 +336,8 @@ function ComparisonSection() {
   );
 }
 
-/* ================= AI RECOMMEND ================= */
-
-const dishes = [
-  { icon: "🍚", label: "Daily Meals", sub: "Everyday steamed rice" },
-  { icon: "🥢", label: "Idli / Dosa", sub: "Breakfast specialties" },
-  { icon: "🍛", label: "Biryani", sub: "Aromatic one-pot dish" },
-  { icon: "🥣", label: "Pongal / Khichdi", sub: "Comfort food" },
-  { icon: "🏨", label: "Hotel / Restaurant", sub: "Commercial kitchen" },
-  { icon: "🍳", label: "Pulao / Fried Rice", sub: "Flavorful rice dishes" },
-];
-
-function AiRecommendSection() {
-  const call = useServerFn(recommendRice);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<Awaited<ReturnType<typeof recommendRice>> | null>(null);
-
-  const pick = async (dish: string) => {
-    setSelected(dish);
-    setLoading(true);
-    setResult(null);
-    try {
-      const r = await call({ data: { dish } });
-      setResult(r);
-    } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "AI unavailable — please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <section id="ai" className="bg-cream/60 border-y border-border py-24">
-      <div className="container-page">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">AI Recommendation</p>
-          <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight flex items-center justify-center gap-3">
-            <Sparkles className="h-8 w-8 text-gold" /> What Are You Cooking Today?
-          </h2>
-          <p className="mt-5 text-lg text-muted-foreground">
-            Tell us your dish and we'll recommend the perfect rice variety for the best results.
-          </p>
-        </div>
-
-        <div className="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-6 max-w-5xl mx-auto">
-          {dishes.map((d) => (
-            <button key={d.label} onClick={() => pick(d.label)}
-              className={`p-5 rounded-2xl border-2 text-center transition-smooth ${selected === d.label ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary/50"}`}
-            >
-              <div className="text-3xl mb-2">{d.icon}</div>
-              <div className="font-serif font-bold text-sm">{d.label}</div>
-              <div className={`text-[10px] mt-1 ${selected === d.label ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{d.sub}</div>
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-10 max-w-3xl mx-auto">
-          {!selected && (
-            <p className="text-center text-muted-foreground">Select a dish type above to get your personalized recommendation.</p>
-          )}
-          {loading && (
-            <div className="text-center p-8 rounded-3xl bg-card border border-border animate-pulse">
-              <Sparkles className="h-8 w-8 text-gold mx-auto mb-3" />
-              <p className="text-muted-foreground">Consulting our rice sommelier…</p>
-            </div>
-          )}
-          {result && !loading && (
-            <div className="p-8 rounded-3xl bg-gradient-forest text-primary-foreground shadow-elegant">
-              <div className="flex items-center gap-2 text-gold text-xs font-bold uppercase tracking-widest mb-3">
-                <Sparkles className="h-4 w-4" /> Recommended for you
-              </div>
-              <h3 className="font-serif text-3xl font-bold mb-3">{result.brand}</h3>
-              <p className="text-background/85 leading-relaxed mb-4">{result.why}</p>
-              {result.cookingTip && (
-                <div className="p-4 rounded-2xl bg-background/10 border border-background/15">
-                  <div className="text-xs font-bold text-gold uppercase tracking-wider mb-1">Cooking Tip</div>
-                  <p className="text-sm text-background/85">{result.cookingTip}</p>
-                </div>
-              )}
-              <a href="#products" className="mt-6 inline-flex items-center gap-2 bg-gold text-gold-foreground font-bold px-6 py-3 rounded-full hover:scale-105 transition-smooth">
-                Shop {result.brand} <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ================= BULK CALCULATOR ================= */
-
-const establishments = [
-  { icon: "🍽️", label: "Small Eatery", meals: 50 },
-  { icon: "🍴", label: "Restaurant", meals: 125 },
-  { icon: "🏨", label: "Banquet Hall", meals: 400 },
-  { icon: "🥘", label: "Catering", meals: 200 },
-];
-
-function BulkCalculatorSection() {
-  const [type, setType] = useState(establishments[1]);
-  const [days, setDays] = useState(30);
-  const gramsPerMeal = 150; // dry rice per meal
-  const monthlyKg = Math.round((type.meals * gramsPerMeal * days) / 1000);
-  const estCost = monthlyKg * 65; // wholesale ~₹65/kg avg
-  const waHref = `https://wa.me/919071108591?text=${encodeURIComponent(`Hello, I need bulk rice for a ${type.label} (~${type.meals} meals/day). Estimated monthly requirement: ${monthlyKg} kg. Please share wholesale pricing.`)}`;
-
-  return (
-    <section id="bulk" className="container-page py-24">
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Bulk Order Calculator</p>
-        <h2 className="font-serif text-4xl md:text-6xl font-bold flex items-center justify-center gap-3 leading-tight">
-          <Calculator className="h-8 w-8 text-primary" /> Wholesale Made Simple
-        </h2>
-        <p className="mt-5 text-lg text-muted-foreground">
-          Calculate your monthly rice requirements and get instant bulk pricing for your business.
-        </p>
-      </div>
-
-      <div className="grid lg:grid-cols-2 gap-8 items-start max-w-5xl mx-auto">
-        <div className="bg-card border border-border rounded-3xl p-8 shadow-soft">
-          <h3 className="font-serif text-xl font-bold mb-6">What type of establishment?</h3>
-          <div className="grid grid-cols-2 gap-3">
-            {establishments.map((e) => (
-              <button key={e.label} onClick={() => setType(e)}
-                className={`p-4 rounded-2xl border-2 text-left transition-smooth ${type.label === e.label ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
-              >
-                <div className="text-2xl">{e.icon}</div>
-                <div className="font-bold mt-1">{e.label}</div>
-                <div className="text-xs text-muted-foreground">~{e.meals} meals/day</div>
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <label className="text-sm font-semibold flex items-center justify-between">
-              <span>Days per month</span>
-              <span className="text-primary">{days} days</span>
-            </label>
-            <input type="range" min={20} max={31} value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-full mt-2 accent-primary" />
-          </div>
-        </div>
-
-        <div className="bg-gradient-forest text-primary-foreground rounded-3xl p-8 shadow-elegant">
-          <div className="text-xs font-bold text-gold uppercase tracking-widest mb-2">Your Monthly Estimate</div>
-          <div className="font-serif text-6xl font-bold mb-1">{monthlyKg.toLocaleString("en-IN")} kg</div>
-          <div className="text-background/70">of rice per month</div>
-
-          <div className="mt-6 p-5 rounded-2xl bg-background/10 border border-background/15">
-            <div className="text-sm text-background/70">Estimated wholesale cost</div>
-            <div className="font-serif text-3xl font-bold text-gold mt-1">₹{estCost.toLocaleString("en-IN")}</div>
-            <div className="text-xs text-background/60 mt-1">*Indicative — final quote depends on brand & volume.</div>
-          </div>
-
-          <ul className="mt-6 space-y-2 text-sm">
-            <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" /> 500+ businesses served</li>
-            <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" /> Free delivery across Karnataka</li>
-            <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" /> Credit available for regular customers</li>
-          </ul>
-
-          <a href={waHref} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 w-full bg-gold text-gold-foreground font-bold py-3.5 rounded-full hover:scale-[1.02] transition-smooth">
-            Get Wholesale Quote on WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ================= WHOLESALE PROGRAM ================= */
+
 
 const wholesaleBenefits = [
   { icon: "💰", title: "Wholesale Pricing", text: "Up to 20% off on bulk orders. The more you buy, the more you save." },
@@ -512,7 +368,8 @@ function WholesaleSection() {
   };
 
   return (
-    <section className="bg-cream/60 border-y border-border py-24">
+    <section className="relative bg-cream/60 border-y border-border py-24 rice-pattern paddy-wash">
+
       <div className="container-page">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Wholesale Partner Program</p>
@@ -749,7 +606,7 @@ const why = [
 
 function WhySection() {
   return (
-    <section className="bg-cream/60 border-y border-border py-24">
+    <section className="relative bg-cream/60 border-y border-border py-24 rice-pattern paddy-wash">
       <div className="container-page">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Why Choose Us</p>
@@ -781,7 +638,8 @@ const testimonials = [
 
 function TestimonialsSection() {
   return (
-    <section className="container-page py-24">
+    <section className="container-page py-24 rice-pattern">
+
       <div className="text-center max-w-3xl mx-auto mb-12">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Customer Reviews</p>
         <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">What Our Customers Say</h2>
@@ -887,8 +745,6 @@ function Home() {
       <Hero />
       <ProductsSection />
       <ProcessSection />
-      <AiRecommendSection />
-      <BulkCalculatorSection />
       <WholesaleSection />
 
       <TrustSection />
@@ -899,3 +755,4 @@ function Home() {
     </div>
   );
 }
+

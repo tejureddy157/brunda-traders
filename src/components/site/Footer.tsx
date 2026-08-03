@@ -79,17 +79,9 @@ export function Footer() {
             style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }}
           />
         ))}
-        {/* Animated paddy silhouette */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 flex items-end justify-between px-2 opacity-40">
-          {Array.from({ length: 48 }).map((_, i) => (
-            <svg key={i} viewBox="0 0 12 60" className="h-16 w-3 animate-sway" style={{ animationDelay: `${(i % 7) * 0.5}s` }}>
-              <path d="M6 60 Q5 32 3 8" fill="none" stroke="var(--gold)" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
-              <ellipse cx="2" cy="12" rx="1.6" ry="4" fill="var(--gold)" opacity="0.6" />
-              <ellipse cx="5" cy="20" rx="1.6" ry="4" fill="var(--gold)" opacity="0.5" />
-            </svg>
-          ))}
-        </div>
       </div>
+
+
 
       <div className="container-page py-16 grid gap-10 md:grid-cols-4 relative">
         <div className="md:col-span-2">
