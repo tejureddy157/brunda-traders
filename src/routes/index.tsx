@@ -81,7 +81,7 @@ function Hero() {
   return (
     <section className="relative min-h-[100vh] flex items-center overflow-hidden">
       <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1088} fetchPriority="high" decoding="async" />
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/70 to-primary/95" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.20_0.05_158)]/55 via-[oklch(0.20_0.05_158)]/35 to-[oklch(0.20_0.05_158)]/85" />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
       <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-glow/40 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
