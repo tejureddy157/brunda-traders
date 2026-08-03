@@ -1,14 +1,15 @@
-import bulletBrand from "@/assets/pack-bullet-brand.png.asset.json";
-import brundaBullet from "@/assets/pack-brunda-bullet.png.asset.json";
-import lifeLine from "@/assets/pack-life-line.png.asset.json";
-import brundaGold from "@/assets/pack-brunda-gold.png.asset.json";
+import bulletBrand from "@/assets/bag-bullet-brand.png";
+import brundaBullet from "@/assets/bag-brunda-bullet.png";
+import lifeLine from "@/assets/bag-life-line.png";
+import brundaGold from "@/assets/bag-brunda-gold.png";
 
 export const productImages: Record<string, string> = {
-  "bullet-brand-26kg": bulletBrand.url,
-  "brunda-bullet-25kg": brundaBullet.url,
-  "life-line-26kg": lifeLine.url,
-  "brunda-gold-26kg": brundaGold.url,
+  "bullet-brand-26kg": bulletBrand,
+  "brunda-bullet-25kg": brundaBullet,
+  "life-line-26kg": lifeLine,
+  "brunda-gold-26kg": brundaGold,
 };
+
 
 export type YprProduct = {
   id: string;
