@@ -56,13 +56,14 @@ export function Header() {
               <span className="text-sm font-semibold">Cart</span>
               {count > 0 && <span className="absolute -top-1 -right-1 bg-gradient-gold text-gold-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow-gold">{count}</span>}
             </Link>
-            <button onClick={() => setOpen(!open)} className="xl:hidden p-2 rounded-full hover:bg-secondary transition-smooth" aria-label="Menu">
+            <button onClick={() => setOpen(!open)} className="lg:hidden p-2 rounded-full hover:bg-secondary transition-smooth" aria-label="Menu">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
         {open && (
-          <div className="xl:hidden border-t border-border/60 glass-card rounded-none">
+          <div className="lg:hidden border-t border-border/60 glass-card rounded-none">
+
             <nav className="container-page py-4 flex flex-col gap-1">
               {nav.map((n, i) => (
                 <Link key={n.to} to={n.to} onClick={() => setOpen(false)}
