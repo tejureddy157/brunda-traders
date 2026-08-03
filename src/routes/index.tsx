@@ -190,7 +190,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
 function ProductsSection() {
 
   return (
-    <section id="products" className="container-page py-24 md:py-32">
+    <section id="products" className="container-page py-24 md:py-32 rice-pattern paddy-wash rounded-[2.5rem]">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Our Collection</p>
         <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Premium Rice Brands</h2>
