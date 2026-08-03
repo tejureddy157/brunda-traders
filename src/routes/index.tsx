@@ -80,7 +80,7 @@ function StatCounter({ n, suffix, icon, l }: { n: number; suffix: string; icon: 
 function Hero() {
   return (
     <section className="relative min-h-[100vh] flex items-center overflow-hidden">
-      <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1280} />
+      <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1088} fetchPriority="high" decoding="async" />
       <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/70 to-primary/95" />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
       <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
