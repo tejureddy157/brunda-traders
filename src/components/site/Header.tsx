@@ -29,28 +29,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Announcement bar */}
-      <div className="bg-gradient-forest text-primary-foreground text-xs md:text-sm">
-        <div className="container-page py-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-medium tracking-wide">M/s. Brunda Traders — A Quality Product from YPR Products</span>
-          <div className="flex items-center gap-4 text-gold">
-            <a href="tel:+919071108591" className="inline-flex items-center gap-1.5 hover:text-background transition-smooth">
-              <Phone className="h-3.5 w-3.5" /> +91 90711 08591
-            </a>
-            <a href="mailto:tejaswinireddy157@gmail.com" className="hidden sm:inline-flex items-center gap-1.5 hover:text-background transition-smooth">
-              <Mail className="h-3.5 w-3.5" /> tejaswinireddy157@gmail.com
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div
-        className={`transition-smooth ${
-          scrolled
-            ? "glass-card rounded-none border-x-0 border-t-0 shadow-soft"
-            : "bg-transparent border-b border-border/40"
-        }`}
-      >
+      <div className="glass-card rounded-none border-x-0 border-t-0 shadow-soft transition-smooth">
         <div className={`container-page flex items-center justify-between gap-4 transition-smooth ${scrolled ? "h-16" : "h-20"}`}>
           <Link to="/" className="group flex items-center gap-3 shrink-0">
             <Logo className={`transition-smooth drop-shadow-[0_4px_16px_color-mix(in_oklab,var(--primary)_35%,transparent)] group-hover:rotate-[8deg] ${scrolled ? "h-10 w-10" : "h-12 w-12"}`} />
@@ -61,7 +40,8 @@ export function Header() {
           </Link>
 
 
-          <nav className="hidden xl:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className="relative text-sm font-medium text-foreground/75 hover:text-primary transition-smooth after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-full after:origin-right after:scale-x-0 after:bg-gradient-gold after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100"
                 activeProps={{ className: "text-primary after:scale-x-100 after:origin-left" }} activeOptions={{ exact: n.to === "/" }}>
