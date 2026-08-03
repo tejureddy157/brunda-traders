@@ -9,7 +9,7 @@ import { RotateCw } from "lucide-react";
 export function Product360({
   src,
   alt,
-  className = "",
+  className = "relative h-full w-full",
 }: {
   src: string;
   alt: string;
@@ -56,7 +56,7 @@ export function Product360({
 
   return (
     <div
-      className={`relative select-none ${className}`}
+      className={`select-none ${className}`}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
