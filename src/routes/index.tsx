@@ -1,20 +1,28 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ArrowRight, Star, Sparkles, ShoppingCart, Truck, Award, Leaf,
+  ArrowRight, Star, ShoppingCart, Truck, Award, Leaf,
   CheckCircle2, TrendingUp, Users, Package, MapPin, Phone, Mail,
-  Wheat, Utensils, Calculator, ChefHat, Building2, Store, School,
-  Briefcase, Play, ChevronDown,
+  Wheat, ChefHat, Building2, Play, ChevronDown,
 } from "lucide-react";
-import hero from "@/assets/hero-paddy.jpg";
+import hero from "@/assets/hero-paddy-hd.jpg";
+import stepFarmer from "@/assets/step-farmer.jpg";
+import stepProcurement from "@/assets/step-procurement.jpg";
+import stepCleaning from "@/assets/process-cleaning.jpg";
+import stepDrying from "@/assets/process-drying.jpg";
+import stepMilling from "@/assets/step-milling.jpg";
+import stepPolishing from "@/assets/step-polishing.jpg";
+import stepQuality from "@/assets/process-quality.jpg";
+import stepPackaging from "@/assets/step-packaging.jpg";
+import stepDelivery from "@/assets/step-delivery.jpg";
 import storyVideo from "@/assets/brunda-story.mp4.asset.json";
 import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
+import { Product360 } from "@/components/site/Product360";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { useServerFn } from "@tanstack/react-start";
-import { recommendRice } from "@/lib/ai-recommend.functions";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
