@@ -219,21 +219,22 @@ function ProductsSection() {
 /* ================= FARM TO TABLE ================= */
 
 const steps = [
-  { icon: "👨‍🌾", title: "Farmer Selection", sub: "Trusted Partnerships", text: "We partner with 1,000+ verified paddy farmers across Karnataka — ensuring fair prices and premium paddy varieties.", stat: "1,000+ Farmers" },
-  { icon: "🌾", title: "Paddy Procurement", sub: "Direct from Fields", text: "Fresh-harvested paddy is procured directly from farms, cutting out middlemen to ensure quality and cost efficiency.", stat: "5,000+ Tons/Year" },
-  { icon: "🧹", title: "Cleaning & Sorting", sub: "Zero Impurities", text: "Multi-stage cleaning removes dust, stones and foreign particles using advanced vibratory separators and destoners.", stat: "99.9% Pure" },
-  { icon: "☀️", title: "Drying", sub: "Perfect Moisture", text: "Paddy is carefully sun-dried and mechanically dried to achieve optimal 12–14% moisture content for milling.", stat: "12-14% Moisture" },
-  { icon: "⚙️", title: "Rice Milling", sub: "Modern Mill", text: "Our Padmavathi Rice Industries mill uses modern hullers and whiteners to produce perfectly milled rice grains.", stat: "Modern 2-Stage Mill" },
-  { icon: "✨", title: "Polishing", sub: "Premium Shine", text: "Rice is polished to remove bran layers, giving it that clean white look. Our Bullet Brand uses silver 4D coating.", stat: "Silver 4D Coating" },
-  { icon: "🔬", title: "Quality Testing", sub: "FSSAI Certified", text: "Every batch undergoes rigorous quality testing for moisture, aroma, grain length, and purity before packaging.", stat: "FSSAI Certified" },
-  { icon: "📦", title: "Premium Packaging", sub: "Fresh-Locked", text: "Packed in tamper-proof, moisture-resistant bags ranging from 1 kg to 50 kg. Bulk 4D silver packs for premium brands.", stat: "1 kg – 50 kg Packs" },
-  { icon: "🚚", title: "Delivered to You", sub: "Across Karnataka", text: "From Ballari to your doorstep — we supply retail stores, wholesalers, hotels, and families across 12+ districts.", stat: "12+ Districts" },
+  { img: stepFarmer, icon: "👨‍🌾", title: "Farmer Selection", sub: "Trusted Partnerships", text: "We partner with 1,000+ verified paddy farmers across Karnataka — ensuring fair prices and premium paddy varieties.", stat: "1,000+ Farmers" },
+  { img: stepProcurement, icon: "🌾", title: "Paddy Procurement", sub: "Direct from Fields", text: "Fresh-harvested paddy is procured directly from farms, cutting out middlemen to ensure quality and cost efficiency.", stat: "5,000+ Tons/Year" },
+  { img: stepCleaning, icon: "🧹", title: "Cleaning & Sorting", sub: "Zero Impurities", text: "Multi-stage cleaning removes dust, stones and foreign particles using advanced vibratory separators and destoners.", stat: "99.9% Pure" },
+  { img: stepDrying, icon: "☀️", title: "Drying", sub: "Perfect Moisture", text: "Paddy is carefully sun-dried and mechanically dried to achieve optimal 12–14% moisture content for milling.", stat: "12-14% Moisture" },
+  { img: stepMilling, icon: "⚙️", title: "Rice Milling", sub: "Modern Mill", text: "Our Padmavathi Rice Industries mill uses modern hullers and whiteners to produce perfectly milled rice grains.", stat: "Modern 2-Stage Mill" },
+  { img: stepPolishing, icon: "✨", title: "Polishing", sub: "Premium Shine", text: "Rice is polished to remove bran layers, giving it that clean white look. Our Bullet Brand uses silver 4D coating.", stat: "Silver 4D Coating" },
+  { img: stepQuality, icon: "🔬", title: "Quality Testing", sub: "FSSAI Certified", text: "Every batch undergoes rigorous quality testing for moisture, aroma, grain length, and purity before packaging.", stat: "FSSAI Certified" },
+  { img: stepPackaging, icon: "📦", title: "Premium Packaging", sub: "Fresh-Locked", text: "Packed in tamper-proof, moisture-resistant bags ranging from 1 kg to 50 kg. Bulk 4D silver packs for premium brands.", stat: "1 kg – 50 kg Packs" },
+  { img: stepDelivery, icon: "🚚", title: "Delivered to You", sub: "Across Karnataka", text: "From Ballari to your doorstep — we supply retail stores, wholesalers, hotels, and families across 12+ districts.", stat: "12+ Districts" },
 ];
 
 function ProcessSection() {
   return (
-    <section className="bg-gradient-forest text-primary-foreground py-24 md:py-32">
-      <div className="container-page">
+    <section className="relative bg-gradient-forest text-primary-foreground py-24 md:py-32 overflow-hidden">
+      <div aria-hidden className="absolute inset-0 rice-pattern opacity-60 pointer-events-none" />
+      <div className="container-page relative">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">Our Process</p>
           <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Farm to Table — Step by Step</h2>
@@ -244,18 +245,32 @@ function ProcessSection() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => (
-            <div key={s.title} className="bg-background/5 backdrop-blur border border-background/10 rounded-2xl p-6 hover-lift relative overflow-hidden">
-              <div className="absolute top-4 right-5 font-serif text-6xl font-bold text-gold/20">{i + 1}</div>
-              <div className="text-4xl mb-4">{s.icon}</div>
-              <h3 className="font-serif text-xl font-bold text-background mb-1">{s.title}</h3>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-3">{s.sub}</p>
-              <p className="text-sm text-background/75 leading-relaxed">{s.text}</p>
-              <div className="mt-4 inline-block text-xs font-bold px-3 py-1.5 rounded-full bg-gold/15 text-gold border border-gold/30">
-                {s.stat}
+            <div key={s.title} className="group card-luxe bg-background/5 backdrop-blur border border-background/10 rounded-3xl overflow-hidden relative">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={s.img}
+                  alt={s.title}
+                  loading="lazy"
+                  width={1024}
+                  height={768}
+                  className="h-full w-full object-cover scale-105 group-hover:scale-115 transition-smooth"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.20_0.045_158)] via-[oklch(0.20_0.045_158)]/30 to-transparent" />
+                <div className="absolute top-3 left-4 font-serif text-5xl font-bold text-gold/70 drop-shadow">{String(i + 1).padStart(2, "0")}</div>
+                <div className="absolute bottom-3 right-4 text-3xl">{s.icon}</div>
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-xl font-bold text-background mb-1">{s.title}</h3>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-3">{s.sub}</p>
+                <p className="text-sm text-background/75 leading-relaxed">{s.text}</p>
+                <div className="mt-4 inline-block text-xs font-bold px-3 py-1.5 rounded-full bg-gold/15 text-gold border border-gold/30">
+                  {s.stat}
+                </div>
               </div>
             </div>
           ))}
         </div>
+
 
         <p className="mt-12 text-center text-sm text-background/60">
           🏭 Processed at Padmavathi Rice Industries, Kunchan Road, Ballari
