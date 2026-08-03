@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingCart, Menu, X, Phone, Mail } from "lucide-react";
+import { ShoppingCart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Logo } from "./Logo";
+
 
 
 const nav = [
