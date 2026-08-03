@@ -135,11 +135,12 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
     <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border shadow-soft flex flex-col group">
-      <div className="relative aspect-square bg-cream overflow-hidden">
-        <img src={productImages[p.slug]} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-smooth" />
-        <span className="absolute top-3 left-3 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
-        <span className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
+      <div className="relative aspect-square bg-gradient-cream overflow-hidden">
+        <Product360 src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
+        <span className="absolute top-3 left-3 z-10 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
+        <span className="absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
       </div>
+
       <div className="p-5 flex flex-col flex-1">
         <h3 className="font-serif text-xl font-bold leading-snug">{p.name}</h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{p.tagline}</p>
