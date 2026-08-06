@@ -724,50 +724,74 @@ function ContactSection() {
     setForm({ name: "", phone: "", email: "", product: "Bullet Brand - Jeera Rice 26kg", qty: "1", message: "" });
   };
   return (
-    <section id="contact" className="bg-gradient-forest text-primary-foreground py-24">
-      <div className="container-page grid lg:grid-cols-2 gap-12">
+    <section id="contact" className="relative py-24 md:py-32 overflow-hidden">
+      <img src={storyPhoto} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+      <div aria-hidden className="absolute inset-0 bg-[var(--background)]/88" />
+
+      <div className="relative container-page grid lg:grid-cols-2 gap-12 items-start">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">Get In Touch</p>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold leading-tight mb-4">Request a Quote or Enquiry</h2>
-          <p className="text-background/80 mb-8">Whether you need a single bag or a truckload — we're here to help. Fill out the form and our team will respond within 24 hours.</p>
+          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-primary mb-5">Get In Touch</p>
+          <h2 className="font-serif text-4xl md:text-6xl font-bold leading-[1.06]">
+            Let's fill your kitchen<br />with <span className="italic text-primary">better rice</span>.
+          </h2>
+          <p className="mt-6 text-lg text-muted-foreground max-w-md leading-relaxed">
+            Retail, wholesale or a one-off bulk order for an event — message us and we'll quote within the hour.
+          </p>
+          <a
+            href="https://wa.me/919071108591?text=Hello%20Brunda%20Traders%2C%20I%27d%20like%20a%20quote."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-luxe mt-9 inline-flex items-center gap-3 rounded-full bg-primary px-9 py-4 text-lg font-bold text-primary-foreground shadow-soft"
+          >
+            <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
+          </a>
 
-          <div className="space-y-5">
-            {[
-              { icon: Phone, t: "Customer Care", d: "+91 90711 08591", sub: "WhatsApp available", href: "tel:+919071108591" },
-              { icon: Mail, t: "Email Us", d: "tejaswinireddy157@gmail.com", sub: "Quick response guaranteed", href: "mailto:tejaswinireddy157@gmail.com" },
-              { icon: MapPin, t: "Marketed By", d: "M/s. Brunda Traders", sub: "Reddy Street, B.D. Halli – 583 117, Ballari (Tq.) & (Dist)" },
-              { icon: Building2, t: "Processed By", d: "Padmavathi Rice Industries", sub: "Kunchan Road, Ballari – 583 102" },
-            ].map((c) => (
-              <a key={c.t} href={c.href ?? "#"} className="flex gap-4 p-4 rounded-2xl bg-background/5 border border-background/10 hover:bg-background/10 transition-smooth">
-                <div className="h-11 w-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
-                  <c.icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-gold">{c.t}</div>
-                  <div className="font-bold">{c.d}</div>
-                  <div className="text-xs text-background/70">{c.sub}</div>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <p className="mt-8 text-xs text-background/60">FSSAI Lic. No. 11220305000031 · Jai Jawan Jai Kissan — We support Indian farmers.</p>
+          <form onSubmit={submit} className="mt-10 rounded-[2rem] bg-card/85 backdrop-blur border border-border/60 shadow-soft p-7 space-y-3.5 max-w-md">
+            <p className="font-serif text-xl font-bold">Or send an enquiry</p>
+            <input required placeholder="Full Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <input required placeholder="Phone Number *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <input type="email" placeholder="Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <select value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm">
+              {["Bullet Brand - Jeera Rice 26kg", "Brunda Bullet - Jeera Rice 25kg", "Life Line - Sona Masoori 26kg", "Brunda Gold - Sona Masoori 26kg", "Mixed / Multiple Varieties"].map((o) => <option key={o}>{o}</option>)}
+            </select>
+            <input required type="number" min={1} placeholder="Quantity (bags) *" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <textarea rows={3} placeholder="Additional Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm resize-none" />
+            <button disabled={loading} className="w-full bg-primary text-primary-foreground font-bold py-3.5 rounded-full hover:bg-primary-glow disabled:opacity-60 transition-smooth">
+              {loading ? "Sending…" : "Send Enquiry"}
+            </button>
+          </form>
         </div>
 
-        <form onSubmit={submit} className="bg-background text-foreground rounded-3xl p-8 space-y-4 shadow-elegant">
-          <input required placeholder="Full Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <input required placeholder="Phone Number *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <input type="email" placeholder="Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <select value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm">
-            {["Bullet Brand - Jeera Rice 26kg", "Brunda Bullet - Jeera Rice 25kg", "Life Line - Sona Masoori 26kg", "Brunda Gold - Sona Masoori 26kg", "Mixed / Multiple Varieties"].map((o) => <option key={o}>{o}</option>)}
-          </select>
-          <input required type="number" min={1} placeholder="Quantity (bags) *" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <textarea rows={3} placeholder="Additional Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm resize-none" />
-          <button disabled={loading} className="w-full bg-primary text-primary-foreground font-bold py-3.5 rounded-full hover:bg-primary-glow disabled:opacity-60 transition-smooth">
-            {loading ? "Sending…" : "Send Enquiry"}
-          </button>
-          <p className="text-[11px] text-muted-foreground text-center">By submitting, you agree to be contacted by M/s. Brunda Traders representatives.</p>
-        </form>
+        <div className="rounded-[2rem] bg-card/85 backdrop-blur border border-border/60 shadow-soft p-7 md:p-9 space-y-6">
+          {[
+            { icon: Phone, t: "Call Us", d: "+91 90711 08591", href: "tel:+919071108591" },
+            { icon: Mail, t: "Email", d: "tejaswinireddy157@gmail.com", href: "mailto:tejaswinireddy157@gmail.com" },
+            { icon: MapPin, t: "Visit", d: "Reddy Street, B.D. Halli – 583 117, Ballari, Karnataka" },
+            { icon: Building2, t: "Processed By", d: "Padmavathi Rice Industries, Kunchan Road, Ballari" },
+            { icon: Clock, t: "Hours", d: "Mon–Sat · 8:00 AM – 8:00 PM" },
+          ].map((c) => (
+            <a key={c.t} href={c.href ?? "#"} className="flex gap-4 items-start group">
+              <div className="h-11 w-11 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 transition-smooth group-hover:bg-primary group-hover:text-primary-foreground">
+                <c.icon className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary/80">{c.t}</div>
+                <div className="text-[17px] mt-0.5">{c.d}</div>
+              </div>
+            </a>
+          ))}
+
+          <div className="rounded-2xl overflow-hidden border border-border/60">
+            <iframe
+              title="Brunda Traders location map"
+              src="https://www.google.com/maps?q=Ballari,+Karnataka&output=embed"
+              loading="lazy"
+              className="w-full h-[260px] border-0"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <p className="text-xs text-muted-foreground">FSSAI Lic. No. 11220305000031 · Jai Jawan Jai Kissan — We support Indian farmers.</p>
+        </div>
       </div>
     </section>
   );
