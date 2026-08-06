@@ -26,7 +26,7 @@ const timeline = [
 function About() {
   return (
     <div>
-      <section className="bg-gradient-cream border-b border-border">
+      <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-20 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Our Story</p>
           <h1 className="text-4xl md:text-6xl font-bold text-balance">Two decades of trust, one grain at a time</h1>
@@ -46,7 +46,7 @@ function About() {
         </div>
       </section>
 
-      <section className="bg-gradient-cream">
+      <section className="bg-cream/35">
         <div className="container-page py-20 grid md:grid-cols-3 gap-8">
           {[
             { title: "Mission", text: "To deliver pure, farm-fresh rice with complete transparency from field to family." },
