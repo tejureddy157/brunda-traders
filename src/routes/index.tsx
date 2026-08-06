@@ -130,58 +130,45 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   const options = variantsFor(map, p);
   const [kg, setKg] = useState<number>(26);
   const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
-  const save = variant.mrp_inr - variant.price_inr;
-  const off = Math.round((save / variant.mrp_inr) * 100);
-  const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
-    <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border shadow-soft flex flex-col group">
-      <div className="relative aspect-square bg-gradient-cream overflow-hidden">
+    <article className="group relative flex flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
+      <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[2rem]">
         <Product360 src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
-        <span className="absolute top-3 left-3 z-10 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
-        <span className="absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
       </div>
 
-      <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-serif text-xl font-bold leading-snug">{p.name}</h3>
-        <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{p.tagline}</p>
-        <div className="flex items-center gap-1 mt-2 text-gold">
-          {[...Array(5)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
-          <span className="text-xs text-muted-foreground ml-1">({p.rating})</span>
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {p.features.slice(0, 3).map((f) => (
-            <span key={f} className="text-[10px] font-medium px-2 py-1 rounded-full bg-secondary/50 text-primary">{f}</span>
+      <div className="px-7 pb-7 pt-1 flex flex-col flex-1">
+        <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary/80">{p.badge}</p>
+        <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-bold">{p.name}</h3>
+        <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed line-clamp-3">{p.tagline}</p>
+
+        <div className="mt-5 flex gap-1.5">
+          {options.map((o) => (
+            <button
+              key={o.weight_kg}
+              onClick={() => setKg(o.weight_kg)}
+              className={`px-3 py-1.5 rounded-full text-[11px] font-bold border transition-smooth ${variant.weight_kg === o.weight_kg ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:border-primary/50"}`}
+            >
+              {o.weight_kg} kg
+            </button>
           ))}
         </div>
-        <div className="mt-4">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Choose Pack Size</div>
-          <div className="grid grid-cols-3 gap-1.5">
-            {options.map((o) => (
-              <button
-                key={o.weight_kg}
-                onClick={() => setKg(o.weight_kg)}
-                className={`py-2 rounded-xl text-xs font-bold border transition-smooth ${variant.weight_kg === o.weight_kg ? "bg-primary text-primary-foreground border-primary shadow-soft" : "bg-background border-border hover:border-primary/60 text-foreground"}`}
-              >
-                {o.weight_kg} kg
-              </button>
-            ))}
+
+        <div className="mt-5 pt-5 border-t border-border/70 flex items-end justify-between gap-3">
+          <div>
+            <div className="text-sm text-muted-foreground">{variant.weight_kg} kg</div>
+            <div className="font-serif text-xl font-bold text-primary">{inr(variant.price_inr)}</div>
+            <div className="text-[11px] text-muted-foreground">≈ ₹{perKg(variant)}/kg</div>
           </div>
+          <button
+            onClick={() => {
+              add({ slug: `${p.slug}-${variant.weight_kg}kg`, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: productImages[p.slug] });
+              toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
+            }}
+            className="btn-luxe inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
+          >
+            <ShoppingCart className="h-4 w-4" /> Add
+          </button>
         </div>
-        <div className="mt-3 flex items-baseline gap-2 flex-wrap">
-          <span className="font-serif text-2xl font-bold text-primary">{inr(variant.price_inr)}</span>
-          <span className="text-sm text-muted-foreground line-through">{inr(variant.mrp_inr)}</span>
-          <span className="text-xs font-bold text-accent">Save {inr(save)}</span>
-        </div>
-        <div className="text-[11px] text-muted-foreground">≈ ₹{perKg(variant)}/kg</div>
-        <button
-          onClick={() => {
-            add({ slug: cartSlug, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: productImages[p.slug] });
-            toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
-          }}
-          className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold py-3 rounded-full hover:bg-primary-glow transition-smooth"
-        >
-          <ShoppingCart className="h-4 w-4" /> Add to Cart
-        </button>
       </div>
     </article>
   );
@@ -190,7 +177,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
 function ProductsSection() {
 
   return (
-    <section id="products" className="container-page py-24 md:py-32 rice-pattern paddy-wash rounded-[2.5rem]">
+    <section id="products" className="container-page py-24 md:py-32">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Our Collection</p>
         <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Premium Rice Brands</h2>
