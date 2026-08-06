@@ -107,6 +107,10 @@
   }
   body {
     background-color: var(--color-background);
+    background-image: url("./assets/wheat-pattern.svg");
+    background-size: 440px 480px;
+    background-repeat: repeat;
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

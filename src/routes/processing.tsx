@@ -29,7 +29,7 @@ const steps = [
 function Processing() {
   return (
     <div>
-      <section className="bg-gradient-cream border-b border-border">
+      <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-16 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Our Process</p>
           <h1 className="text-4xl md:text-6xl font-bold">From paddy to your plate — every step in-house</h1>

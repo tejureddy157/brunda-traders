@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Star, ShoppingCart, Truck, Award, Leaf,
   CheckCircle2, TrendingUp, Users, Package, MapPin, Phone, Mail,
-  Wheat, ChefHat, Building2, Play, ChevronDown,
+  Wheat, ChefHat, Building2, Play, ChevronDown, MessageCircle, Clock,
 } from "lucide-react";
 import hero from "@/assets/hero-paddy-hd.jpg";
 import stepFarmer from "@/assets/step-farmer.jpg";
@@ -16,6 +16,7 @@ import stepQuality from "@/assets/process-quality.jpg";
 import stepPackaging from "@/assets/step-packaging.jpg";
 import stepDelivery from "@/assets/step-delivery.jpg";
 import storyVideo from "@/assets/brunda-story.mp4.asset.json";
+import storyPhoto from "@/assets/step-packaging.jpg";
 import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
@@ -130,58 +131,45 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   const options = variantsFor(map, p);
   const [kg, setKg] = useState<number>(26);
   const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
-  const save = variant.mrp_inr - variant.price_inr;
-  const off = Math.round((save / variant.mrp_inr) * 100);
-  const cartSlug = `${p.slug}-${variant.weight_kg}kg`;
   return (
-    <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border shadow-soft flex flex-col group">
-      <div className="relative aspect-square bg-gradient-cream overflow-hidden">
+    <article className="group relative flex flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
+      <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[2rem]">
         <Product360 src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
-        <span className="absolute top-3 left-3 z-10 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-soft">{p.badge}</span>
-        <span className="absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
       </div>
 
-      <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-serif text-xl font-bold leading-snug">{p.name}</h3>
-        <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{p.tagline}</p>
-        <div className="flex items-center gap-1 mt-2 text-gold">
-          {[...Array(5)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
-          <span className="text-xs text-muted-foreground ml-1">({p.rating})</span>
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {p.features.slice(0, 3).map((f) => (
-            <span key={f} className="text-[10px] font-medium px-2 py-1 rounded-full bg-secondary/50 text-primary">{f}</span>
+      <div className="px-7 pb-7 pt-1 flex flex-col flex-1">
+        <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary/80">{p.badge}</p>
+        <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-bold">{p.name}</h3>
+        <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed line-clamp-3">{p.tagline}</p>
+
+        <div className="mt-5 flex gap-1.5">
+          {options.map((o) => (
+            <button
+              key={o.weight_kg}
+              onClick={() => setKg(o.weight_kg)}
+              className={`px-3 py-1.5 rounded-full text-[11px] font-bold border transition-smooth ${variant.weight_kg === o.weight_kg ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:border-primary/50"}`}
+            >
+              {o.weight_kg} kg
+            </button>
           ))}
         </div>
-        <div className="mt-4">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Choose Pack Size</div>
-          <div className="grid grid-cols-3 gap-1.5">
-            {options.map((o) => (
-              <button
-                key={o.weight_kg}
-                onClick={() => setKg(o.weight_kg)}
-                className={`py-2 rounded-xl text-xs font-bold border transition-smooth ${variant.weight_kg === o.weight_kg ? "bg-primary text-primary-foreground border-primary shadow-soft" : "bg-background border-border hover:border-primary/60 text-foreground"}`}
-              >
-                {o.weight_kg} kg
-              </button>
-            ))}
+
+        <div className="mt-5 pt-5 border-t border-border/70 flex items-end justify-between gap-3">
+          <div>
+            <div className="text-sm text-muted-foreground">{variant.weight_kg} kg</div>
+            <div className="font-serif text-xl font-bold text-primary">{inr(variant.price_inr)}</div>
+            <div className="text-[11px] text-muted-foreground">≈ ₹{perKg(variant)}/kg</div>
           </div>
+          <button
+            onClick={() => {
+              add({ slug: `${p.slug}-${variant.weight_kg}kg`, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: productImages[p.slug] });
+              toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
+            }}
+            className="btn-luxe inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
+          >
+            <ShoppingCart className="h-4 w-4" /> Add
+          </button>
         </div>
-        <div className="mt-3 flex items-baseline gap-2 flex-wrap">
-          <span className="font-serif text-2xl font-bold text-primary">{inr(variant.price_inr)}</span>
-          <span className="text-sm text-muted-foreground line-through">{inr(variant.mrp_inr)}</span>
-          <span className="text-xs font-bold text-accent">Save {inr(save)}</span>
-        </div>
-        <div className="text-[11px] text-muted-foreground">≈ ₹{perKg(variant)}/kg</div>
-        <button
-          onClick={() => {
-            add({ slug: cartSlug, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: productImages[p.slug] });
-            toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
-          }}
-          className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold py-3 rounded-full hover:bg-primary-glow transition-smooth"
-        >
-          <ShoppingCart className="h-4 w-4" /> Add to Cart
-        </button>
       </div>
     </article>
   );
@@ -190,7 +178,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
 function ProductsSection() {
 
   return (
-    <section id="products" className="container-page py-24 md:py-32 rice-pattern paddy-wash rounded-[2.5rem]">
+    <section id="products" className="container-page py-24 md:py-32">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Our Collection</p>
         <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Premium Rice Brands</h2>
@@ -231,52 +219,99 @@ const steps = [
 ];
 
 function ProcessSection() {
-  return (
-    <section className="relative bg-gradient-forest text-primary-foreground py-24 md:py-32 overflow-hidden">
-      <div aria-hidden className="absolute inset-0 rice-pattern opacity-60 pointer-events-none" />
-      <div className="container-page relative">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">Our Process</p>
-          <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Farm to Table — Step by Step</h2>
-          <p className="mt-5 text-lg text-background/75">
-            Every grain of Brunda rice goes through 9 meticulous steps before it reaches your kitchen. This is our promise of quality.
-          </p>
-        </div>
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(0);
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((s, i) => (
-            <div key={s.title} className="group card-luxe bg-background/5 backdrop-blur border border-background/10 rounded-3xl overflow-hidden relative">
-              <div className="relative aspect-[16/10] overflow-hidden">
+  useEffect(() => {
+    const onScroll = () => {
+      const el = wrapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      setActive(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const s = steps[active];
+
+  return (
+    <div ref={wrapRef} style={{ height: `${steps.length * 62 + 100}vh` }} className="relative">
+      <section className="sticky top-0 min-h-screen flex items-center overflow-hidden">
+        <div className="container-page w-full py-16">
+          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-primary mb-4">The Journey of Rice</p>
+          <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">
+            Nine seasons in <span className="italic text-primary">every grain</span>.
+          </h2>
+          <div className="rule-gold my-8" />
+
+          {/* stage rail */}
+          <div className="flex flex-wrap gap-x-8 gap-y-3 mb-10">
+            {steps.map((st, i) => (
+              <button
+                key={st.title}
+                onClick={() => {
+                  const el = wrapRef.current;
+                  if (!el) return;
+                  const total = el.offsetHeight - window.innerHeight;
+                  window.scrollTo({ top: el.offsetTop + (total * (i + 0.35)) / steps.length, behavior: "smooth" });
+                }}
+                className={`inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition-smooth ${i === active ? "text-primary" : "text-muted-foreground/70 hover:text-primary/70"}`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full transition-smooth ${i === active ? "bg-primary scale-150" : "bg-muted-foreground/40"}`} />
+                {st.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 items-center">
+            <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden shadow-elegant">
+              {steps.map((st, i) => (
                 <img
-                  src={s.img}
-                  alt={s.title}
+                  key={st.title}
+                  src={st.img}
+                  alt={st.title}
                   loading="lazy"
                   width={1024}
-                  height={768}
-                  className="h-full w-full object-cover scale-105 group-hover:scale-115 transition-smooth"
+                  height={640}
+                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i === active ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.20_0.045_158)] via-[oklch(0.20_0.045_158)]/30 to-transparent" />
-                <div className="absolute top-3 left-4 font-serif text-5xl font-bold text-gold/70 drop-shadow">{String(i + 1).padStart(2, "0")}</div>
-                <div className="absolute bottom-3 right-4 text-3xl">{s.icon}</div>
-              </div>
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-bold text-background mb-1">{s.title}</h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-3">{s.sub}</p>
-                <p className="text-sm text-background/75 leading-relaxed">{s.text}</p>
-                <div className="mt-4 inline-block text-xs font-bold px-3 py-1.5 rounded-full bg-gold/15 text-gold border border-gold/30">
-                  {s.stat}
-                </div>
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-tr from-[oklch(0.20_0.045_158)]/45 to-transparent" />
+              <div key={active} className="absolute top-5 left-7 font-serif text-6xl font-bold text-background drop-shadow animate-fade-in-up">
+                {String(active + 1).padStart(2, "0")}
               </div>
             </div>
-          ))}
+
+            <div key={s.title} className="rounded-[2rem] bg-card/85 backdrop-blur border border-border/60 shadow-soft p-8 md:p-10 animate-fade-in-up">
+              <div className="text-3xl mb-3">{s.icon}</div>
+              <h3 className="font-serif text-3xl font-bold">{s.title}</h3>
+              <p className="mt-3 text-muted-foreground leading-relaxed">{s.text}</p>
+              <div className="mt-6 inline-block text-xs font-bold px-3.5 py-2 rounded-full bg-primary/10 text-primary border border-primary/20">
+                {s.stat}
+              </div>
+              <p className="mt-6 text-[11px] font-bold tracking-[0.22em] uppercase text-primary/70">
+                Stage {String(active + 1).padStart(2, "0")} of {String(steps.length).padStart(2, "0")}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 h-[2px] w-full bg-border/70 overflow-hidden rounded-full">
+            <div className="h-full bg-gradient-gold transition-all duration-500" style={{ width: `${((active + 1) / steps.length) * 100}%` }} />
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            🏭 Processed at Padmavathi Rice Industries, Kunchan Road, Ballari
+          </p>
         </div>
-
-
-        <p className="mt-12 text-center text-sm text-background/60">
-          🏭 Processed at Padmavathi Rice Industries, Kunchan Road, Ballari
-        </p>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -368,7 +403,7 @@ function WholesaleSection() {
   };
 
   return (
-    <section className="relative bg-cream/60 border-y border-border py-24 rice-pattern paddy-wash">
+    <section className="relative bg-cream/30 border-y border-border py-24 rice-pattern paddy-wash">
 
       <div className="container-page">
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -504,7 +539,7 @@ const certs = [
 
 function TrustSection() {
   return (
-    <section className="bg-gradient-cream py-24 border-y border-border">
+    <section className="bg-cream/35 py-24 border-y border-border">
       <div className="container-page">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Quality Assurance</p>
@@ -606,7 +641,7 @@ const why = [
 
 function WhySection() {
   return (
-    <section className="relative bg-cream/60 border-y border-border py-24 rice-pattern paddy-wash">
+    <section className="relative bg-cream/30 border-y border-border py-24 rice-pattern paddy-wash">
       <div className="container-page">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Why Choose Us</p>
@@ -690,50 +725,74 @@ function ContactSection() {
     setForm({ name: "", phone: "", email: "", product: "Bullet Brand - Jeera Rice 26kg", qty: "1", message: "" });
   };
   return (
-    <section id="contact" className="bg-gradient-forest text-primary-foreground py-24">
-      <div className="container-page grid lg:grid-cols-2 gap-12">
+    <section id="contact" className="relative py-24 md:py-32 overflow-hidden">
+      <img src={storyPhoto} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+      <div aria-hidden className="absolute inset-0 bg-[var(--background)]/88" />
+
+      <div className="relative container-page grid lg:grid-cols-2 gap-12 items-start">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">Get In Touch</p>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold leading-tight mb-4">Request a Quote or Enquiry</h2>
-          <p className="text-background/80 mb-8">Whether you need a single bag or a truckload — we're here to help. Fill out the form and our team will respond within 24 hours.</p>
+          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-primary mb-5">Get In Touch</p>
+          <h2 className="font-serif text-4xl md:text-6xl font-bold leading-[1.06]">
+            Let's fill your kitchen<br />with <span className="italic text-primary">better rice</span>.
+          </h2>
+          <p className="mt-6 text-lg text-muted-foreground max-w-md leading-relaxed">
+            Retail, wholesale or a one-off bulk order for an event — message us and we'll quote within the hour.
+          </p>
+          <a
+            href="https://wa.me/919071108591?text=Hello%20Brunda%20Traders%2C%20I%27d%20like%20a%20quote."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-luxe mt-9 inline-flex items-center gap-3 rounded-full bg-primary px-9 py-4 text-lg font-bold text-primary-foreground shadow-soft"
+          >
+            <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
+          </a>
 
-          <div className="space-y-5">
-            {[
-              { icon: Phone, t: "Customer Care", d: "+91 90711 08591", sub: "WhatsApp available", href: "tel:+919071108591" },
-              { icon: Mail, t: "Email Us", d: "tejaswinireddy157@gmail.com", sub: "Quick response guaranteed", href: "mailto:tejaswinireddy157@gmail.com" },
-              { icon: MapPin, t: "Marketed By", d: "M/s. Brunda Traders", sub: "Reddy Street, B.D. Halli – 583 117, Ballari (Tq.) & (Dist)" },
-              { icon: Building2, t: "Processed By", d: "Padmavathi Rice Industries", sub: "Kunchan Road, Ballari – 583 102" },
-            ].map((c) => (
-              <a key={c.t} href={c.href ?? "#"} className="flex gap-4 p-4 rounded-2xl bg-background/5 border border-background/10 hover:bg-background/10 transition-smooth">
-                <div className="h-11 w-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
-                  <c.icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-gold">{c.t}</div>
-                  <div className="font-bold">{c.d}</div>
-                  <div className="text-xs text-background/70">{c.sub}</div>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <p className="mt-8 text-xs text-background/60">FSSAI Lic. No. 11220305000031 · Jai Jawan Jai Kissan — We support Indian farmers.</p>
+          <form onSubmit={submit} className="mt-10 rounded-[2rem] bg-card/85 backdrop-blur border border-border/60 shadow-soft p-7 space-y-3.5 max-w-md">
+            <p className="font-serif text-xl font-bold">Or send an enquiry</p>
+            <input required placeholder="Full Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <input required placeholder="Phone Number *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <input type="email" placeholder="Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <select value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm">
+              {["Bullet Brand - Jeera Rice 26kg", "Brunda Bullet - Jeera Rice 25kg", "Life Line - Sona Masoori 26kg", "Brunda Gold - Sona Masoori 26kg", "Mixed / Multiple Varieties"].map((o) => <option key={o}>{o}</option>)}
+            </select>
+            <input required type="number" min={1} placeholder="Quantity (bags) *" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm" />
+            <textarea rows={3} placeholder="Additional Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-input bg-background text-sm resize-none" />
+            <button disabled={loading} className="w-full bg-primary text-primary-foreground font-bold py-3.5 rounded-full hover:bg-primary-glow disabled:opacity-60 transition-smooth">
+              {loading ? "Sending…" : "Send Enquiry"}
+            </button>
+          </form>
         </div>
 
-        <form onSubmit={submit} className="bg-background text-foreground rounded-3xl p-8 space-y-4 shadow-elegant">
-          <input required placeholder="Full Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <input required placeholder="Phone Number *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <input type="email" placeholder="Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <select value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm">
-            {["Bullet Brand - Jeera Rice 26kg", "Brunda Bullet - Jeera Rice 25kg", "Life Line - Sona Masoori 26kg", "Brunda Gold - Sona Masoori 26kg", "Mixed / Multiple Varieties"].map((o) => <option key={o}>{o}</option>)}
-          </select>
-          <input required type="number" min={1} placeholder="Quantity (bags) *" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm" />
-          <textarea rows={3} placeholder="Additional Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm resize-none" />
-          <button disabled={loading} className="w-full bg-primary text-primary-foreground font-bold py-3.5 rounded-full hover:bg-primary-glow disabled:opacity-60 transition-smooth">
-            {loading ? "Sending…" : "Send Enquiry"}
-          </button>
-          <p className="text-[11px] text-muted-foreground text-center">By submitting, you agree to be contacted by M/s. Brunda Traders representatives.</p>
-        </form>
+        <div className="rounded-[2rem] bg-card/85 backdrop-blur border border-border/60 shadow-soft p-7 md:p-9 space-y-6">
+          {[
+            { icon: Phone, t: "Call Us", d: "+91 90711 08591", href: "tel:+919071108591" },
+            { icon: Mail, t: "Email", d: "tejaswinireddy157@gmail.com", href: "mailto:tejaswinireddy157@gmail.com" },
+            { icon: MapPin, t: "Visit", d: "Reddy Street, B.D. Halli – 583 117, Ballari, Karnataka" },
+            { icon: Building2, t: "Processed By", d: "Padmavathi Rice Industries, Kunchan Road, Ballari" },
+            { icon: Clock, t: "Hours", d: "Mon–Sat · 8:00 AM – 8:00 PM" },
+          ].map((c) => (
+            <a key={c.t} href={c.href ?? "#"} className="flex gap-4 items-start group">
+              <div className="h-11 w-11 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 transition-smooth group-hover:bg-primary group-hover:text-primary-foreground">
+                <c.icon className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary/80">{c.t}</div>
+                <div className="text-[17px] mt-0.5">{c.d}</div>
+              </div>
+            </a>
+          ))}
+
+          <div className="rounded-2xl overflow-hidden border border-border/60">
+            <iframe
+              title="Brunda Traders location map"
+              src="https://www.google.com/maps?q=Ballari,+Karnataka&output=embed"
+              loading="lazy"
+              className="w-full h-[260px] border-0"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <p className="text-xs text-muted-foreground">FSSAI Lic. No. 11220305000031 · Jai Jawan Jai Kissan — We support Indian farmers.</p>
+        </div>
       </div>
     </section>
   );
