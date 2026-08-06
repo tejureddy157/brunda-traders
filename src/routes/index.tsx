@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Star, ShoppingCart, Truck, Award, Leaf,
   CheckCircle2, TrendingUp, Users, Package, MapPin, Phone, Mail,
-  Wheat, ChefHat, Building2, Play, ChevronDown,
+  Wheat, ChefHat, Building2, Play, ChevronDown, MessageCircle, Clock,
 } from "lucide-react";
 import hero from "@/assets/hero-paddy-hd.jpg";
 import stepFarmer from "@/assets/step-farmer.jpg";
@@ -16,6 +16,7 @@ import stepQuality from "@/assets/process-quality.jpg";
 import stepPackaging from "@/assets/step-packaging.jpg";
 import stepDelivery from "@/assets/step-delivery.jpg";
 import storyVideo from "@/assets/brunda-story.mp4.asset.json";
+import storyPhoto from "@/assets/step-packaging.jpg";
 import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
