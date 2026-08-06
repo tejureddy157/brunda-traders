@@ -218,52 +218,99 @@ const steps = [
 ];
 
 function ProcessSection() {
-  return (
-    <section className="relative bg-gradient-forest text-primary-foreground py-24 md:py-32 overflow-hidden">
-      <div aria-hidden className="absolute inset-0 rice-pattern opacity-60 pointer-events-none" />
-      <div className="container-page relative">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">Our Process</p>
-          <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Farm to Table — Step by Step</h2>
-          <p className="mt-5 text-lg text-background/75">
-            Every grain of Brunda rice goes through 9 meticulous steps before it reaches your kitchen. This is our promise of quality.
-          </p>
-        </div>
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(0);
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((s, i) => (
-            <div key={s.title} className="group card-luxe bg-background/5 backdrop-blur border border-background/10 rounded-3xl overflow-hidden relative">
-              <div className="relative aspect-[16/10] overflow-hidden">
+  useEffect(() => {
+    const onScroll = () => {
+      const el = wrapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      setActive(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const s = steps[active];
+
+  return (
+    <div ref={wrapRef} style={{ height: `${steps.length * 62 + 100}vh` }} className="relative">
+      <section className="sticky top-0 min-h-screen flex items-center overflow-hidden">
+        <div className="container-page w-full py-16">
+          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-primary mb-4">The Journey of Rice</p>
+          <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">
+            Nine seasons in <span className="italic text-primary">every grain</span>.
+          </h2>
+          <div className="rule-gold my-8" />
+
+          {/* stage rail */}
+          <div className="flex flex-wrap gap-x-8 gap-y-3 mb-10">
+            {steps.map((st, i) => (
+              <button
+                key={st.title}
+                onClick={() => {
+                  const el = wrapRef.current;
+                  if (!el) return;
+                  const total = el.offsetHeight - window.innerHeight;
+                  window.scrollTo({ top: el.offsetTop + (total * (i + 0.35)) / steps.length, behavior: "smooth" });
+                }}
+                className={`inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition-smooth ${i === active ? "text-primary" : "text-muted-foreground/70 hover:text-primary/70"}`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full transition-smooth ${i === active ? "bg-primary scale-150" : "bg-muted-foreground/40"}`} />
+                {st.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 items-center">
+            <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden shadow-elegant">
+              {steps.map((st, i) => (
                 <img
-                  src={s.img}
-                  alt={s.title}
+                  key={st.title}
+                  src={st.img}
+                  alt={st.title}
                   loading="lazy"
                   width={1024}
-                  height={768}
-                  className="h-full w-full object-cover scale-105 group-hover:scale-115 transition-smooth"
+                  height={640}
+                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i === active ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.20_0.045_158)] via-[oklch(0.20_0.045_158)]/30 to-transparent" />
-                <div className="absolute top-3 left-4 font-serif text-5xl font-bold text-gold/70 drop-shadow">{String(i + 1).padStart(2, "0")}</div>
-                <div className="absolute bottom-3 right-4 text-3xl">{s.icon}</div>
-              </div>
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-bold text-background mb-1">{s.title}</h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-3">{s.sub}</p>
-                <p className="text-sm text-background/75 leading-relaxed">{s.text}</p>
-                <div className="mt-4 inline-block text-xs font-bold px-3 py-1.5 rounded-full bg-gold/15 text-gold border border-gold/30">
-                  {s.stat}
-                </div>
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-tr from-[oklch(0.20_0.045_158)]/45 to-transparent" />
+              <div key={active} className="absolute top-5 left-7 font-serif text-6xl font-bold text-background drop-shadow animate-fade-in-up">
+                {String(active + 1).padStart(2, "0")}
               </div>
             </div>
-          ))}
+
+            <div key={s.title} className="rounded-[2rem] bg-card/85 backdrop-blur border border-border/60 shadow-soft p-8 md:p-10 animate-fade-in-up">
+              <div className="text-3xl mb-3">{s.icon}</div>
+              <h3 className="font-serif text-3xl font-bold">{s.title}</h3>
+              <p className="mt-3 text-muted-foreground leading-relaxed">{s.text}</p>
+              <div className="mt-6 inline-block text-xs font-bold px-3.5 py-2 rounded-full bg-primary/10 text-primary border border-primary/20">
+                {s.stat}
+              </div>
+              <p className="mt-6 text-[11px] font-bold tracking-[0.22em] uppercase text-primary/70">
+                Stage {String(active + 1).padStart(2, "0")} of {String(steps.length).padStart(2, "0")}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 h-[2px] w-full bg-border/70 overflow-hidden rounded-full">
+            <div className="h-full bg-gradient-gold transition-all duration-500" style={{ width: `${((active + 1) / steps.length) * 100}%` }} />
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            🏭 Processed at Padmavathi Rice Industries, Kunchan Road, Ballari
+          </p>
         </div>
-
-
-        <p className="mt-12 text-center text-sm text-background/60">
-          🏭 Processed at Padmavathi Rice Industries, Kunchan Road, Ballari
-        </p>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
