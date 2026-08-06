@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Star, ShoppingCart, Truck, Award, Leaf,
   CheckCircle2, TrendingUp, Users, Package, MapPin, Phone, Mail,
