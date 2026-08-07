@@ -124,8 +124,9 @@ function InventoryPage() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+      <div className="grid gap-4">
+        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-slate-950/50 text-slate-400 text-xs uppercase tracking-wider">
