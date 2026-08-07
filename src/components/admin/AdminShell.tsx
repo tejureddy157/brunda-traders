@@ -11,7 +11,7 @@ const nav = [
   { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/billing", label: "Billing", icon: Receipt },
   { to: "/admin/products", label: "Products", icon: Package },
-  { to: "/admin/packs", label: "Pack Sizes", icon: Layers },
+  
   { to: "/admin/inventory", label: "Inventory", icon: Boxes },
   { to: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { to: "/admin/customers", label: "Customers", icon: Users },
