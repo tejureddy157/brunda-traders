@@ -132,12 +132,13 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   const [kg, setKg] = useState<number>(26);
   const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
   return (
-    <article className="group relative flex flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
+    <article className="group relative flex h-full flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
       <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[2rem]">
         <ProductShot src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
       </div>
 
       <div className="px-7 pb-7 pt-1 flex flex-col flex-1">
+
         <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary/80 line-clamp-1">{p.badge}</p>
         <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-bold line-clamp-2 min-h-[4rem]">{p.name}</h3>
         <p className="mt-2 text-[15px] text-muted-foreground leading-relaxed line-clamp-2 min-h-[3rem]">{p.tagline}</p>
