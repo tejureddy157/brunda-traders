@@ -46,13 +46,13 @@ export function ProductShot({
       />
       <div aria-hidden className="absolute inset-0 rice-pattern opacity-[0.35] pointer-events-none" />
 
-      <div className="relative h-full w-full flex items-end justify-center pb-[9%]">
+      <div className="relative z-10 h-full w-full flex items-end justify-center pb-[9%] animate-float">
         <img
           src={src}
           alt={alt}
           loading="lazy"
           draggable={false}
-          className="relative z-10 h-[84%] w-auto max-w-[78%] object-contain animate-float-soft"
+          className="h-[84%] w-auto max-w-[78%] object-contain"
           style={{
             transform: `translateY(${t.active ? -8 : 0}px) rotateY(${t.x}deg) rotateX(${t.y}deg) scale(${t.active ? 1.04 : 1})`,
             transition: "transform 500ms cubic-bezier(0.22,1,0.36,1)",
@@ -60,6 +60,8 @@ export function ProductShot({
               "drop-shadow(0 26px 26px color-mix(in oklab, var(--primary) 26%, transparent)) drop-shadow(0 6px 10px rgba(0,0,0,0.18))",
           }}
         />
+      </div>
+
         {/* contact shadow */}
         <div
           aria-hidden
