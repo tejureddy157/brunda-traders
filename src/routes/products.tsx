@@ -4,7 +4,7 @@ import { Search, ShoppingCart, Star } from "lucide-react";
 import { fallbackProducts, productImages } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
-import { Product360 } from "@/components/site/Product360";
+import { ProductShot } from "@/components/site/ProductShot";
 import { toast } from "sonner";
 
 
@@ -79,7 +79,7 @@ function ProductCard({ p }: { p: typeof fallbackProducts[number] }) {
   return (
     <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border flex flex-col group">
       <div className="relative aspect-square overflow-hidden">
-        <Product360 src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
+        <ProductShot src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
         <span className="absolute top-3 left-3 z-10 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">{p.badge}</span>
         <span className="absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
       </div>

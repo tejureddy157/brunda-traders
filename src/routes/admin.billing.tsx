@@ -53,7 +53,14 @@ function BillingPage() {
 
   const nameOf = (slug: string) => fallbackProducts.find((p) => p.slug === slug)?.name ?? slug;
 
-  const addLine = (id: string) => {
+  const [pickSlug, setPickSlug] = useState("");
+  const [pickVariantId, setPickVariantId] = useState("");
+  const [pickQty, setPickQty] = useState(1);
+  const slugs = useMemo(() => Array.from(new Set(variants.map((v) => v.product_slug))), [variants]);
+  const sizeOptions = useMemo(() => variants.filter((v) => v.product_slug === pickSlug), [variants, pickSlug]);
+  const picked = useMemo(() => variants.find((v) => v.id === pickVariantId) ?? null, [variants, pickVariantId]);
+
+  const addLine = (id: string, qty = 1) => {
     const v = variants.find((x) => x.id === id);
     if (!v) return;
     setLines((ls) => [
@@ -62,12 +69,13 @@ function BillingPage() {
         key: `${id}-${Date.now()}`,
         product_name: `${nameOf(v.product_slug)} (${v.weight_kg} kg)`,
         weight_kg: v.weight_kg,
-        quantity: 1,
+        quantity: qty,
         unit_price_inr: v.price_inr,
         cost_price_inr: 0,
       },
     ]);
   };
+
 
   const patch = (key: string, p: Partial<Line>) => setLines((ls) => ls.map((l) => (l.key === key ? { ...l, ...p } : l)));
 
@@ -148,21 +156,53 @@ function BillingPage() {
             <Input label="Phone" value={phone} onChange={setPhone} />
           </div>
 
-          <div className="mb-4">
-            <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Add item</div>
-            <select
-              value=""
-              onChange={(e) => e.target.value && addLine(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm"
-            >
-              <option value="">Select a product pack…</option>
-              {variants.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {nameOf(v.product_slug)} — {v.weight_kg} kg — ₹{v.price_inr}
-                </option>
-              ))}
-            </select>
+          {/* Product picker: choose product → bag size → quantity, price is automatic */}
+          <div className="mb-4 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+            <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-2">Add item</div>
+            <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_130px_90px_auto] gap-2 items-end">
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Product</div>
+                <select
+                  value={pickSlug}
+                  onChange={(e) => { setPickSlug(e.target.value); setPickVariantId(""); }}
+                  className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm"
+                >
+                  <option value="">Select product…</option>
+                  {slugs.map((s) => (
+                    <option key={s} value={s}>{nameOf(s)}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Bag size</div>
+                <select
+                  value={pickVariantId}
+                  onChange={(e) => setPickVariantId(e.target.value)}
+                  disabled={!pickSlug}
+                  className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm disabled:opacity-50"
+                >
+                  <option value="">Size…</option>
+                  {sizeOptions.map((v) => (
+                    <option key={v.id} value={v.id}>{v.weight_kg} kg</option>
+                  ))}
+                </select>
+              </div>
+              <Num label="Qty" value={pickQty} onChange={(v) => setPickQty(Math.max(1, v))} />
+              <button
+                onClick={() => { if (picked) { addLine(picked.id, pickQty); setPickVariantId(""); setPickQty(1); } }}
+                disabled={!picked}
+                className="h-10 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg px-4 text-sm disabled:opacity-40"
+              >
+                <Plus className="h-4 w-4" /> Add
+              </button>
+            </div>
+            <div className="mt-2 text-sm text-slate-400">
+              {picked
+                ? <>Rate <b className="text-white">{inr(picked.price_inr)}</b> × {pickQty} = <b className="text-amber-300">{inr(picked.price_inr * pickQty)}</b></>
+                : "Pick a product and bag size — the price fills in automatically."}
+            </div>
           </div>
+
 
           <div className="space-y-3">
             {lines.map((l) => (

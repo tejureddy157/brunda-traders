@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRequireAdmin } from "@/lib/admin";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { Boxes, Search, Plus, Minus, History, AlertTriangle } from "lucide-react";
+import { Boxes, Search, Plus, Minus, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/inventory")({
@@ -124,8 +124,9 @@ function InventoryPage() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+      <div className="grid gap-4">
+        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-slate-950/50 text-slate-400 text-xs uppercase tracking-wider">
@@ -171,30 +172,6 @@ function InventoryPage() {
                 {filtered.length === 0 && <tr><td colSpan={4} className="text-center py-12 text-slate-500">No products match</td></tr>}
               </tbody>
             </table>
-          </div>
-        </div>
-
-        <div className="bg-slate-900 border border-slate-800 rounded-xl">
-          <div className="p-4 border-b border-slate-800 flex items-center gap-2">
-            <History className="h-4 w-4 text-amber-400" />
-            <h3 className="font-bold text-white">Recent Activity</h3>
-          </div>
-          <div className="p-2 max-h-[600px] overflow-y-auto">
-            {history.length === 0 && <div className="text-center py-8 text-slate-500 text-sm">No activity yet</div>}
-            {history.map((h) => (
-              <div key={h.id} className="px-3 py-2.5 rounded-lg hover:bg-slate-800/40">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="text-sm text-white truncate">{nameOf(h.product_id)}</div>
-                  <div className={`text-xs font-bold ${h.change_qty >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
-                    {h.change_qty >= 0 ? "+" : ""}{h.change_qty}
-                  </div>
-                </div>
-                <div className="text-xs text-slate-500 flex items-center justify-between">
-                  <span>{h.reason} · now {h.new_qty}</span>
-                  <span>{new Date(h.created_at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
