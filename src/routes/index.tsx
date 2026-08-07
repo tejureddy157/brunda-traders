@@ -20,7 +20,7 @@ import storyPhoto from "@/assets/step-packaging.jpg";
 import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
 import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
-import { Product360 } from "@/components/site/Product360";
+import { ProductShot } from "@/components/site/ProductShot";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -134,7 +134,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   return (
     <article className="group relative flex flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
       <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[2rem]">
-        <Product360 src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
+        <ProductShot src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
       </div>
 
       <div className="px-7 pb-7 pt-1 flex flex-col flex-1">
