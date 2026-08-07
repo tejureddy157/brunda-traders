@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRequireAdmin } from "@/lib/admin";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { Plus, Pencil, Trash2, Search, Package, X } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, Package, X, Upload, Sparkles, Layers } from "lucide-react";
 import { inr } from "@/lib/cart";
 import { toast } from "sonner";
+import { describeProductImage } from "@/lib/ai-vision.functions";
 
 export const Route = createFileRoute("/admin/products")({
   head: () => ({ meta: [{ title: "Products — Admin" }] }),
@@ -22,7 +23,6 @@ type Product = {
   weight_kg: number;
   price_inr: number;
   wholesale_price_inr: number | null;
-  sku: string | null;
   stock_qty: number;
   min_stock_threshold: number;
   in_stock: boolean;
@@ -31,19 +31,33 @@ type Product = {
   sort_order: number;
 };
 
-const empty: Partial<Product> = {
-  slug: "", name: "", category: "Rice", description: "", image_url: "",
-  weight_kg: 1, price_inr: 0, wholesale_price_inr: null, sku: "",
-  stock_qty: 0, min_stock_threshold: 10, in_stock: true, featured: false,
-  status: "active", sort_order: 0,
-};
+type Pack = { id?: string; weight_kg: number; price_inr: number; mrp_inr: number; active: boolean; _delete?: boolean };
+
+type Draft = Partial<Product> & { packs: Pack[] };
+
+const slugify = (s: string) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const emptyDraft = (): Draft => ({
+  slug: "", name: "", category: "Sona Masoori Rice", description: "", image_url: "",
+  wholesale_price_inr: null, stock_qty: 0, min_stock_threshold: 10,
+  in_stock: true, featured: false, status: "active", sort_order: 0,
+  packs: [
+    { weight_kg: 5, price_inr: 0, mrp_inr: 0, active: true },
+    { weight_kg: 10, price_inr: 0, mrp_inr: 0, active: true },
+    { weight_kg: 26, price_inr: 0, mrp_inr: 0, active: true },
+  ],
+});
 
 function ProductsPage() {
   const { admin, loading } = useRequireAdmin();
   const [items, setItems] = useState<Product[]>([]);
+  const [packCounts, setPackCounts] = useState<Record<string, number>>({});
   const [q, setQ] = useState("");
-  const [editing, setEditing] = useState<Partial<Product> | null>(null);
+  const [editing, setEditing] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
 
   const refresh = async () => {
     const { data, error } = await supabase
@@ -57,30 +71,103 @@ function ProductsPage() {
       wholesaleMap = Object.fromEntries((ws ?? []).map((r: { product_id: string; wholesale_price_inr: number | null }) => [r.product_id, r.wholesale_price_inr]));
     }
     setItems(products.map((p) => ({ ...p, wholesale_price_inr: wholesaleMap[p.id] ?? null })));
-  };
 
+    const { data: variants } = await supabase.from("product_variants").select("product_slug");
+    const counts: Record<string, number> = {};
+    for (const v of variants ?? []) counts[(v as { product_slug: string }).product_slug] = (counts[(v as { product_slug: string }).product_slug] ?? 0) + 1;
+    setPackCounts(counts);
+  };
 
   useEffect(() => { if (admin) refresh(); }, [admin]);
 
   const filtered = items.filter((p) =>
-    !q || p.name.toLowerCase().includes(q.toLowerCase()) ||
-    (p.sku ?? "").toLowerCase().includes(q.toLowerCase()) ||
-    p.category.toLowerCase().includes(q.toLowerCase()),
+    !q || p.name.toLowerCase().includes(q.toLowerCase()) || p.category.toLowerCase().includes(q.toLowerCase()),
   );
+
+  const openEdit = async (p: Product) => {
+    const { data } = await supabase
+      .from("product_variants")
+      .select("id, weight_kg, price_inr, mrp_inr, active")
+      .eq("product_slug", p.slug)
+      .order("weight_kg");
+    const packs: Pack[] = (data ?? []).map((r) => ({
+      id: (r as { id: string }).id,
+      weight_kg: Number((r as { weight_kg: number }).weight_kg),
+      price_inr: Number((r as { price_inr: number }).price_inr),
+      mrp_inr: Number((r as { mrp_inr: number }).mrp_inr),
+      active: Boolean((r as { active: boolean }).active),
+    }));
+    setEditing({ ...p, packs: packs.length ? packs : [{ weight_kg: Number(p.weight_kg) || 26, price_inr: Number(p.price_inr) || 0, mrp_inr: Number(p.price_inr) || 0, active: true }] });
+  };
+
+  const patchPack = (i: number, patch: Partial<Pack>) =>
+    setEditing((d) => (d ? { ...d, packs: d.packs.map((p, idx) => (idx === i ? { ...p, ...patch } : p)) } : d));
+
+  /* ---------- image upload + AI autofill ---------- */
+
+  const onPickFile = async (file: File) => {
+    if (!editing) return;
+    if (!file.type.startsWith("image/")) return toast.error("Please choose an image file");
+    if (file.size > 8 * 1024 * 1024) return toast.error("Image must be under 8 MB");
+    setUploading(true);
+    const ext = (file.name.split(".").pop() || "png").toLowerCase();
+    const path = `products/${crypto.randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from("product-images").upload(path, file, { contentType: file.type, upsert: false });
+    if (error) { setUploading(false); return toast.error(error.message); }
+    const { data: signed, error: sErr } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
+    setUploading(false);
+    if (sErr || !signed) return toast.error(sErr?.message ?? "Could not read uploaded image");
+    setEditing((d) => (d ? { ...d, image_url: signed.signedUrl } : d));
+    toast.success("Image uploaded");
+    autoFill(signed.signedUrl);
+  };
+
+  const autoFill = async (url?: string) => {
+    const imageUrl = url ?? editing?.image_url;
+    if (!imageUrl) return toast.error("Add an image first");
+    setAiBusy(true);
+    try {
+      const r = await describeProductImage({ data: { imageUrl } });
+      setEditing((d) =>
+        d
+          ? {
+              ...d,
+              name: r.name || d.name,
+              category: r.category || d.category,
+              description: [r.description, r.tagline].filter(Boolean).join(" ") || d.description,
+            }
+          : d,
+      );
+      toast.success("Details generated from the image");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not read the image");
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+  /* ---------- save ---------- */
 
   const onSave = async () => {
     if (!editing) return;
+    const packs = editing.packs.filter((p) => !p._delete && p.weight_kg > 0);
+    if (!editing.name?.trim()) return toast.error("Product name is required");
+    if (!editing.image_url) return toast.error("Please add a product image");
+    if (packs.length === 0) return toast.error("Add at least one bag size");
+
     setSaving(true);
-    const wholesaleVal = editing.wholesale_price_inr === null || editing.wholesale_price_inr === undefined || editing.wholesale_price_inr === ("" as unknown as number) ? null : Number(editing.wholesale_price_inr);
+    const slug = editing.slug || slugify(editing.name);
+    const base = [...packs].sort((a, b) => b.weight_kg - a.weight_kg)[0];
+    const wholesaleVal = editing.wholesale_price_inr == null || (editing.wholesale_price_inr as unknown) === "" ? null : Number(editing.wholesale_price_inr);
+
     const payload = {
-      slug: (editing.slug || editing.name || "").toString().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-      name: editing.name ?? "",
+      slug,
+      name: editing.name.trim(),
       category: editing.category ?? "Rice",
       description: editing.description ?? "",
-      image_url: editing.image_url ?? "",
-      weight_kg: Number(editing.weight_kg ?? 0),
-      price_inr: Number(editing.price_inr ?? 0),
-      sku: editing.sku || null,
+      image_url: editing.image_url,
+      weight_kg: base.weight_kg,
+      price_inr: base.price_inr,
       stock_qty: Number(editing.stock_qty ?? 0),
       min_stock_threshold: Number(editing.min_stock_threshold ?? 10),
       in_stock: Boolean(editing.in_stock),
@@ -88,12 +175,9 @@ function ProductsPage() {
       status: editing.status ?? "active",
       sort_order: Number(editing.sort_order ?? 0),
     };
-    if (!payload.name || !payload.image_url || !payload.slug) {
-      toast.error("Name, slug & image URL are required");
-      setSaving(false); return;
-    }
-    let error;
+
     let productId = editing.id;
+    let error;
     if (editing.id) {
       ({ error } = await supabase.from("products").update(payload).eq("id", editing.id));
     } else {
@@ -101,22 +185,43 @@ function ProductsPage() {
       error = insErr;
       productId = inserted?.id;
     }
-    if (!error && productId) {
-      const { error: wsErr } = await supabase
-        .from("product_wholesale")
-        .upsert({ product_id: productId, wholesale_price_inr: wholesaleVal, updated_at: new Date().toISOString() }, { onConflict: "product_id" });
-      if (wsErr) error = wsErr;
+    if (error) { setSaving(false); return toast.error(error.message); }
+
+    if (productId) {
+      await supabase.from("product_wholesale").upsert(
+        { product_id: productId, wholesale_price_inr: wholesaleVal, updated_at: new Date().toISOString() },
+        { onConflict: "product_id" },
+      );
     }
+
+    // Bag sizes — all managed here, in one place.
+    const toDelete = editing.packs.filter((p) => p._delete && p.id).map((p) => p.id!);
+    if (toDelete.length) await supabase.from("product_variants").delete().in("id", toDelete);
+
+    for (const [i, p] of packs.entries()) {
+      const row = {
+        product_slug: slug,
+        weight_kg: p.weight_kg,
+        price_inr: p.price_inr,
+        mrp_inr: p.mrp_inr || p.price_inr,
+        active: p.active,
+        sort_order: i,
+      };
+      const { error: vErr } = p.id
+        ? await supabase.from("product_variants").update(row).eq("id", p.id)
+        : await supabase.from("product_variants").insert(row);
+      if (vErr) { setSaving(false); return toast.error(vErr.message); }
+    }
+
     setSaving(false);
-    if (error) { toast.error(error.message); return; }
     toast.success(editing.id ? "Product updated" : "Product created");
     setEditing(null);
     refresh();
   };
 
-
-  const onDelete = async (id: string, name: string) => {
-    if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+  const onDelete = async (id: string, name: string, slug: string) => {
+    if (!confirm(`Delete "${name}" and all its bag sizes? This cannot be undone.`)) return;
+    await supabase.from("product_variants").delete().eq("product_slug", slug);
     const { error } = await supabase.from("products").delete().eq("id", id);
     if (error) toast.error(error.message);
     else { toast.success("Deleted"); refresh(); }
@@ -129,16 +234,16 @@ function ProductsPage() {
       <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
         <div>
           <h1 className="text-3xl font-bold text-white flex items-center gap-3"><Package className="h-7 w-7 text-amber-400" /> Products</h1>
-          <p className="text-slate-400 text-sm mt-1">{items.length} total · changes reflect on site instantly</p>
+          <p className="text-slate-400 text-sm mt-1">{items.length} products · image, details and all bag sizes in one place</p>
         </div>
-        <button onClick={() => setEditing({ ...empty })} className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2.5 rounded-lg">
+        <button onClick={() => setEditing(emptyDraft())} className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2.5 rounded-lg">
           <Plus className="h-4 w-4" /> Add Product
         </button>
       </div>
 
       <div className="mb-4 relative max-w-md">
         <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name, SKU, category"
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or category"
           className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500" />
       </div>
 
@@ -148,9 +253,9 @@ function ProductsPage() {
             <thead className="bg-slate-950/50 text-slate-400 text-xs uppercase tracking-wider">
               <tr>
                 <th className="text-left px-4 py-3">Product</th>
-                <th className="text-left px-4 py-3">SKU</th>
                 <th className="text-left px-4 py-3">Category</th>
-                <th className="text-right px-4 py-3">Price</th>
+                <th className="text-center px-4 py-3">Bag sizes</th>
+                <th className="text-right px-4 py-3">From</th>
                 <th className="text-right px-4 py-3">Stock</th>
                 <th className="text-left px-4 py-3">Status</th>
                 <th className="text-right px-4 py-3">Actions</th>
@@ -164,14 +269,14 @@ function ProductsPage() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <img src={p.image_url} alt={p.name} className="h-10 w-10 rounded-lg object-cover bg-slate-800" />
-                        <div>
-                          <div className="font-medium text-white">{p.name}</div>
-                          <div className="text-xs text-slate-500">{p.weight_kg} kg · /{p.slug}</div>
+                        <div className="min-w-0">
+                          <div className="font-medium text-white truncate">{p.name}</div>
+                          <div className="text-xs text-slate-500">{p.weight_kg} kg base pack</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-slate-400 font-mono text-xs">{p.sku || "—"}</td>
                     <td className="px-4 py-3 text-slate-300">{p.category}</td>
+                    <td className="px-4 py-3 text-center text-slate-300">{packCounts[p.slug] ?? 0}</td>
                     <td className="px-4 py-3 text-right text-white font-medium">{inr(Number(p.price_inr))}</td>
                     <td className={`px-4 py-3 text-right font-semibold ${low ? "text-rose-400" : "text-emerald-400"}`}>{p.stock_qty}</td>
                     <td className="px-4 py-3">
@@ -185,8 +290,8 @@ function ProductsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <button onClick={() => setEditing(p)} className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-amber-400"><Pencil className="h-4 w-4" /></button>
-                        <button onClick={() => onDelete(p.id, p.name)} className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-rose-400"><Trash2 className="h-4 w-4" /></button>
+                        <button onClick={() => openEdit(p)} className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-amber-400"><Pencil className="h-4 w-4" /></button>
+                        <button onClick={() => onDelete(p.id, p.name, p.slug)} className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-rose-400"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
                   </tr>
@@ -201,33 +306,86 @@ function ProductsPage() {
       </div>
 
       {editing && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onClick={() => setEditing(null)}>
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto" onClick={() => setEditing(null)}>
           <div className="bg-slate-900 border border-slate-800 rounded-xl w-full max-w-2xl my-8" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-5 border-b border-slate-800">
               <h2 className="text-xl font-bold text-white">{editing.id ? "Edit Product" : "Add Product"}</h2>
               <button onClick={() => setEditing(null)} className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
             </div>
-            <div className="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Name *"><Input value={editing.name ?? ""} onChange={(v) => setEditing({ ...editing, name: v })} /></Field>
-                <Field label="Slug"><Input value={editing.slug ?? ""} onChange={(v) => setEditing({ ...editing, slug: v })} placeholder="auto from name" /></Field>
-                <Field label="Category"><Input value={editing.category ?? ""} onChange={(v) => setEditing({ ...editing, category: v })} /></Field>
-                <Field label="SKU"><Input value={editing.sku ?? ""} onChange={(v) => setEditing({ ...editing, sku: v })} /></Field>
-                <Field label="Retail Price (₹) *"><Input type="number" value={String(editing.price_inr ?? 0)} onChange={(v) => setEditing({ ...editing, price_inr: Number(v) })} /></Field>
-                <Field label="Wholesale Price (₹)"><Input type="number" value={editing.wholesale_price_inr == null ? "" : String(editing.wholesale_price_inr)} onChange={(v) => setEditing({ ...editing, wholesale_price_inr: v === "" ? null : Number(v) })} /></Field>
-                <Field label="Weight (kg) *"><Input type="number" value={String(editing.weight_kg ?? 0)} onChange={(v) => setEditing({ ...editing, weight_kg: Number(v) })} /></Field>
-                <Field label="Sort order"><Input type="number" value={String(editing.sort_order ?? 0)} onChange={(v) => setEditing({ ...editing, sort_order: Number(v) })} /></Field>
-                <Field label="Stock Qty"><Input type="number" value={String(editing.stock_qty ?? 0)} onChange={(v) => setEditing({ ...editing, stock_qty: Number(v) })} /></Field>
-                <Field label="Min Stock Alert"><Input type="number" value={String(editing.min_stock_threshold ?? 10)} onChange={(v) => setEditing({ ...editing, min_stock_threshold: Number(v) })} /></Field>
-              </div>
-              <Field label="Image URL *">
-                <Input value={editing.image_url ?? ""} onChange={(v) => setEditing({ ...editing, image_url: v })} placeholder="https://..." />
-                {editing.image_url && <img src={editing.image_url} alt="" className="mt-2 h-24 rounded-lg object-cover bg-slate-800" />}
+
+            <div className="p-5 space-y-5 max-h-[72vh] overflow-y-auto">
+              {/* Image from files */}
+              <Field label="Product photo *">
+                <div className="flex items-start gap-4">
+                  <div className="h-28 w-28 shrink-0 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center">
+                    {editing.image_url
+                      ? <img src={editing.image_url} alt="" className="h-full w-full object-cover" />
+                      : <Package className="h-7 w-7 text-slate-700" />}
+                  </div>
+                  <div className="space-y-2">
+                    <label className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium px-3 py-2 rounded-lg cursor-pointer">
+                      <Upload className="h-4 w-4" /> {uploading ? "Uploading…" : "Choose from files"}
+                      <input type="file" accept="image/*" className="hidden"
+                        onChange={(e) => { const f = e.target.files?.[0]; if (f) onPickFile(f); e.target.value = ""; }} />
+                    </label>
+                    <button type="button" onClick={() => autoFill()} disabled={aiBusy || !editing.image_url}
+                      className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 text-amber-300 text-sm font-medium px-3 py-2 rounded-lg disabled:opacity-40">
+                      <Sparkles className="h-4 w-4" /> {aiBusy ? "Reading image…" : "Generate name & description"}
+                    </button>
+                    <p className="text-xs text-slate-500 max-w-xs">Upload the bag photo — the name, category and description are filled in automatically from the pack.</p>
+                  </div>
+                </div>
               </Field>
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                <Field label="Name *"><Input value={editing.name ?? ""} onChange={(v) => setEditing({ ...editing, name: v })} /></Field>
+                <Field label="Category"><Input value={editing.category ?? ""} onChange={(v) => setEditing({ ...editing, category: v })} /></Field>
+              </div>
+
               <Field label="Description">
                 <textarea value={editing.description ?? ""} onChange={(e) => setEditing({ ...editing, description: e.target.value })}
                   rows={3} className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
               </Field>
+
+              {/* All bag sizes in one product */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-medium text-slate-400 uppercase tracking-wider flex items-center gap-2"><Layers className="h-4 w-4 text-amber-400" /> Bag sizes & prices</span>
+                  <button type="button"
+                    onClick={() => setEditing({ ...editing, packs: [...editing.packs, { weight_kg: 0, price_inr: 0, mrp_inr: 0, active: true }] })}
+                    className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg px-3 py-1.5">
+                    <Plus className="h-3.5 w-3.5" /> Add size
+                  </button>
+                </div>
+                <div className="space-y-2">
+                  {editing.packs.map((p, i) => p._delete ? null : (
+                    <div key={p.id ?? `new-${i}`} className="grid grid-cols-2 sm:grid-cols-[90px_110px_110px_1fr_auto_auto] gap-2 items-end rounded-lg border border-slate-800 p-2">
+                      <Num label="Weight kg" value={p.weight_kg} onChange={(v) => patchPack(i, { weight_kg: v })} />
+                      <Num label="Price ₹" value={p.price_inr} onChange={(v) => patchPack(i, { price_inr: v })} />
+                      <Num label="MRP ₹" value={p.mrp_inr} onChange={(v) => patchPack(i, { mrp_inr: v })} />
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Per kg</div>
+                        <div className="h-9 flex items-center text-sm text-slate-300">{p.weight_kg > 0 ? inr(Math.round(p.price_inr / p.weight_kg)) : "—"}</div>
+                      </div>
+                      <label className="flex items-center gap-2 text-xs text-slate-300 h-9">
+                        <input type="checkbox" checked={p.active} onChange={(e) => patchPack(i, { active: e.target.checked })} /> Visible
+                      </label>
+                      <button type="button"
+                        onClick={() => setEditing({ ...editing, packs: p.id ? editing.packs.map((x, idx) => idx === i ? { ...x, _delete: true } : x) : editing.packs.filter((_, idx) => idx !== i) })}
+                        className="h-9 inline-flex items-center justify-center bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white rounded-lg px-3">
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-3">
+                <Field label="Wholesale Price (₹)"><Input type="number" value={editing.wholesale_price_inr == null ? "" : String(editing.wholesale_price_inr)} onChange={(v) => setEditing({ ...editing, wholesale_price_inr: v === "" ? null : Number(v) })} /></Field>
+                <Field label="Stock Qty"><Input type="number" value={String(editing.stock_qty ?? 0)} onChange={(v) => setEditing({ ...editing, stock_qty: Number(v) })} /></Field>
+                <Field label="Min Stock Alert"><Input type="number" value={String(editing.min_stock_threshold ?? 10)} onChange={(v) => setEditing({ ...editing, min_stock_threshold: Number(v) })} /></Field>
+              </div>
+
               <div className="grid grid-cols-3 gap-3">
                 <Field label="Status">
                   <select value={editing.status ?? "active"} onChange={(e) => setEditing({ ...editing, status: e.target.value })}
@@ -237,14 +395,11 @@ function ProductsPage() {
                     <option value="archived">Archived</option>
                   </select>
                 </Field>
-                <Field label="In stock">
-                  <Toggle on={!!editing.in_stock} onChange={(v) => setEditing({ ...editing, in_stock: v })} />
-                </Field>
-                <Field label="Featured">
-                  <Toggle on={!!editing.featured} onChange={(v) => setEditing({ ...editing, featured: v })} />
-                </Field>
+                <Field label="In stock"><Toggle on={!!editing.in_stock} onChange={(v) => setEditing({ ...editing, in_stock: v })} /></Field>
+                <Field label="Featured"><Toggle on={!!editing.featured} onChange={(v) => setEditing({ ...editing, featured: v })} /></Field>
               </div>
             </div>
+
             <div className="flex items-center justify-end gap-2 p-5 border-t border-slate-800">
               <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800">Cancel</button>
               <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold disabled:opacity-50">
@@ -271,6 +426,16 @@ function Input({ value, onChange, type = "text", placeholder }: { value: string;
   return (
     <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
       className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-500" />
+  );
+}
+
+function Num({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+  return (
+    <div className="min-w-0">
+      <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">{label}</div>
+      <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))}
+        className="w-full h-9 px-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none" />
+    </div>
   );
 }
 
