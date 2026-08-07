@@ -138,9 +138,9 @@ function FeaturedCard({ p }: { p: YprProduct }) {
       </div>
 
       <div className="px-7 pb-7 pt-1 flex flex-col flex-1">
-        <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary/80">{p.badge}</p>
-        <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-bold">{p.name}</h3>
-        <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed line-clamp-3">{p.tagline}</p>
+        <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary/80 line-clamp-1">{p.badge}</p>
+        <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-bold line-clamp-2 min-h-[4rem]">{p.name}</h3>
+        <p className="mt-2 text-[15px] text-muted-foreground leading-relaxed line-clamp-2 min-h-[3rem]">{p.tagline}</p>
 
         <div className="mt-5 flex gap-1.5">
           {options.map((o) => (
@@ -154,7 +154,8 @@ function FeaturedCard({ p }: { p: YprProduct }) {
           ))}
         </div>
 
-        <div className="mt-5 pt-5 border-t border-border/70 flex items-end justify-between gap-3">
+        <div className="mt-auto pt-5 border-t border-border/70 flex items-end justify-between gap-3">
+
           <div>
             <div className="text-sm text-muted-foreground">{variant.weight_kg} kg</div>
             <div className="font-serif text-xl font-bold text-primary">{inr(variant.price_inr)}</div>
