@@ -61,18 +61,16 @@ export function ProductShot({
           }}
         />
       </div>
-
-        {/* contact shadow */}
-        <div
-          aria-hidden
-          className="absolute bottom-[7%] left-1/2 h-3.5 w-[46%] -translate-x-1/2 rounded-[999px] blur-[10px] pointer-events-none transition-all duration-500"
-          style={{
-            background: "color-mix(in oklab, var(--primary) 40%, transparent)",
-            opacity: t.active ? 0.4 : 0.55,
-            transform: `translateX(-50%) scaleX(${t.active ? 0.9 : 1})`,
-          }}
-        />
-      </div>
+      {/* contact shadow */}
+      <div
+        aria-hidden
+        className="absolute bottom-[7%] left-1/2 h-3.5 w-[46%] -translate-x-1/2 rounded-[999px] blur-[10px] pointer-events-none transition-all duration-500"
+        style={{
+          background: "color-mix(in oklab, var(--primary) 40%, transparent)",
+          opacity: t.active ? 0.4 : 0.55,
+        }}
+      />
     </div>
+
   );
 }
