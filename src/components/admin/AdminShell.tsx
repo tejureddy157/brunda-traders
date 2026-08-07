@@ -1,7 +1,7 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard, Package, Boxes, ShoppingBag, Users,
-  BarChart3, Bell, LogOut, Shield, FileText, Layers, Receipt, KeyRound,
+  BarChart3, Bell, LogOut, Shield, FileText, Receipt, KeyRound,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";

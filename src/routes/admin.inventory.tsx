@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRequireAdmin } from "@/lib/admin";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { Boxes, Search, Plus, Minus, History, AlertTriangle } from "lucide-react";
+import { Boxes, Search, Plus, Minus, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/inventory")({
