@@ -1,0 +1,133 @@
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
+import { fallbackVariants, type PackVariant } from "@/lib/variants";
+
+/**
+ * Single shared catalog store for the whole storefront.
+ *
+ * - one network round-trip per page load (not one per product card)
+ * - realtime subscriptions on `products` + `product_variants`, so anything the
+ *   owner changes in the admin portal (price, photo, new product, stock) shows
+ *   up on the website immediately without a refresh.
+ */
+export type Catalog = {
+  products: YprProduct[];
+  variants: Record<string, PackVariant[]>;
+  loaded: boolean;
+};
+
+type DbProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  image_url: string;
+  weight_kg: number;
+  price_inr: number;
+  featured: boolean;
+  in_stock: boolean;
+  status: string;
+  sort_order: number;
+};
+
+const seed: Catalog = { products: fallbackProducts, variants: {}, loaded: false };
+let snapshot: Catalog = seed;
+const listeners = new Set<(c: Catalog) => void>();
+let started = false;
+let reloadTimer: ReturnType<typeof setTimeout> | undefined;
+
+export function imageFor(p: YprProduct): string {
+  return productImages[p.slug] ?? p.image_url ?? "";
+}
+
+function emit(next: Catalog) {
+  snapshot = next;
+  listeners.forEach((l) => l(next));
+}
+
+function toYpr(row: DbProduct): YprProduct {
+  const base = fallbackProducts.find((f) => f.slug === row.slug);
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    tagline: base?.tagline ?? row.category,
+    category: (row.category as YprProduct["category"]) ?? "Sona Masoori Rice",
+    description: row.description,
+    weight_kg: Number(row.weight_kg) || base?.weight_kg || 26,
+    price_inr: Number(row.price_inr) || base?.price_inr || 0,
+    mrp_inr: base?.mrp_inr ?? Math.round(Number(row.price_inr) * 1.12),
+    rating: base?.rating ?? 4.8,
+    badge: base?.badge ?? (row.featured ? "Featured" : "Premium Quality"),
+    features: base?.features ?? ["Fine Quality", "100% Pure", "FSSAI Certified"],
+    featured: row.featured,
+    in_stock: row.in_stock,
+    image_url: row.image_url || base?.image_url,
+  };
+}
+
+async function load() {
+  const [{ data: prods }, { data: vars }] = await Promise.all([
+    supabase
+      .from("products")
+      .select("id,slug,name,category,description,image_url,weight_kg,price_inr,featured,in_stock,status,sort_order")
+      .eq("status", "active")
+      .order("sort_order")
+      .order("name"),
+    supabase
+      .from("product_variants")
+      .select("id, product_slug, weight_kg, price_inr, mrp_inr, active, sort_order")
+      .eq("active", true)
+      .order("sort_order")
+      .order("weight_kg"),
+  ]);
+
+  const products = (prods ?? []).length
+    ? ((prods ?? []) as DbProduct[]).map(toYpr)
+    : fallbackProducts;
+
+  const variants: Record<string, PackVariant[]> = {};
+  for (const r of (vars ?? []) as PackVariant[]) {
+    (variants[r.product_slug] ??= []).push({
+      ...r,
+      weight_kg: Number(r.weight_kg),
+      price_inr: Number(r.price_inr),
+      mrp_inr: Number(r.mrp_inr),
+    });
+  }
+  for (const p of products) if (!variants[p.slug]?.length) variants[p.slug] = fallbackVariants(p);
+
+  emit({ products, variants, loaded: true });
+}
+
+function scheduleReload() {
+  clearTimeout(reloadTimer);
+  reloadTimer = setTimeout(() => { void load(); }, 250);
+}
+
+function start() {
+  if (started || typeof window === "undefined") return;
+  started = true;
+  void load();
+  supabase
+    .channel("catalog-sync")
+    .on("postgres_changes", { event: "*", schema: "public", table: "products" }, scheduleReload)
+    .on("postgres_changes", { event: "*", schema: "public", table: "product_variants" }, scheduleReload)
+    .subscribe();
+}
+
+/** Shared catalog — safe to call from every card, only fetches once. */
+export function useCatalog(): Catalog {
+  const [state, setState] = useState<Catalog>(snapshot);
+
+  useEffect(() => {
+    listeners.add(setState);
+    start();
+    setState(snapshot);
+    return () => { listeners.delete(setState); };
+  }, []);
+
+  return state;
+}

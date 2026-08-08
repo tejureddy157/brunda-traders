@@ -43,7 +43,7 @@ export function Header() {
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
 
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="relative text-sm font-medium text-foreground/75 hover:text-primary transition-smooth after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-full after:origin-right after:scale-x-0 after:bg-gradient-gold after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100"
+              <Link key={n.to} to={n.to} preload="intent" className="relative text-sm font-medium text-foreground/75 hover:text-primary transition-smooth after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-full after:origin-right after:scale-x-0 after:bg-gradient-gold after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100"
                 activeProps={{ className: "text-primary after:scale-x-100 after:origin-left" }} activeOptions={{ exact: n.to === "/" }}>
                 {n.label}
               </Link>
@@ -54,7 +54,11 @@ export function Header() {
             <Link to="/cart" className="btn-luxe relative inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-forest text-primary-foreground shadow-soft">
               <ShoppingCart className="h-4 w-4" />
               <span className="text-sm font-semibold">Cart</span>
-              {count > 0 && <span className="absolute -top-1 -right-1 bg-gradient-gold text-gold-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow-gold">{count}</span>}
+              {count > 0 && (
+                <span className="absolute -top-2 -right-2 min-w-6 h-6 px-1.5 rounded-full bg-gradient-gold text-gold-foreground text-xs font-extrabold leading-none flex items-center justify-center ring-2 ring-background shadow-gold tabular-nums">
+                  {count > 99 ? "99+" : count}
+                </span>
+              )}
             </Link>
             <button onClick={() => setOpen(!open)} className="lg:hidden p-2 rounded-full hover:bg-secondary transition-smooth" aria-label="Menu">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

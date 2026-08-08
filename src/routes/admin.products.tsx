@@ -227,30 +227,30 @@ function ProductsPage() {
     else { toast.success("Deleted"); refresh(); }
   };
 
-  if (loading || !admin) return <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">Loading…</div>;
+  if (loading || !admin) return <div className="min-h-screen bg-zinc-950 flex items-center justify-center text-zinc-400">Loading…</div>;
 
   return (
     <AdminShell admin={admin}>
       <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
         <div>
-          <h1 className="text-3xl font-bold text-white flex items-center gap-3"><Package className="h-7 w-7 text-amber-400" /> Products</h1>
-          <p className="text-slate-400 text-sm mt-1">{items.length} products · image, details and all bag sizes in one place</p>
+          <h1 className="text-3xl font-bold text-white flex items-center gap-3"><Package className="h-7 w-7 text-emerald-400" /> Products</h1>
+          <p className="text-zinc-400 text-sm mt-1">{items.length} products · image, details and all bag sizes in one place</p>
         </div>
-        <button onClick={() => setEditing(emptyDraft())} className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2.5 rounded-lg">
+        <button onClick={() => setEditing(emptyDraft())} className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold px-4 py-2.5 rounded-lg">
           <Plus className="h-4 w-4" /> Add Product
         </button>
       </div>
 
       <div className="mb-4 relative max-w-md">
-        <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+        <Search className="h-4 w-4 absolute left-3 top-1/2 -tranzinc-y-1/2 text-zinc-500" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or category"
-          className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500" />
+          className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500" />
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+      <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-950/50 text-slate-400 text-xs uppercase tracking-wider">
+            <thead className="bg-zinc-950/50 text-zinc-400 text-xs uppercase tracking-wider">
               <tr>
                 <th className="text-left px-4 py-3">Product</th>
                 <th className="text-left px-4 py-3">Category</th>
@@ -261,28 +261,28 @@ function ProductsPage() {
                 <th className="text-right px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-zinc-800">
               {filtered.map((p) => {
                 const low = p.stock_qty <= p.min_stock_threshold;
                 return (
-                  <tr key={p.id} className="hover:bg-slate-800/30">
+                  <tr key={p.id} className="hover:bg-zinc-800/30">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img src={p.image_url} alt={p.name} className="h-10 w-10 rounded-lg object-cover bg-slate-800" />
+                        <img src={p.image_url} alt={p.name} className="h-10 w-10 rounded-lg object-cover bg-zinc-800" />
                         <div className="min-w-0">
                           <div className="font-medium text-white truncate">{p.name}</div>
-                          <div className="text-xs text-slate-500">{p.weight_kg} kg base pack</div>
+                          <div className="text-xs text-zinc-500">{p.weight_kg} kg base pack</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-slate-300">{p.category}</td>
-                    <td className="px-4 py-3 text-center text-slate-300">{packCounts[p.slug] ?? 0}</td>
+                    <td className="px-4 py-3 text-zinc-300">{p.category}</td>
+                    <td className="px-4 py-3 text-center text-zinc-300">{packCounts[p.slug] ?? 0}</td>
                     <td className="px-4 py-3 text-right text-white font-medium">{inr(Number(p.price_inr))}</td>
                     <td className={`px-4 py-3 text-right font-semibold ${low ? "text-rose-400" : "text-emerald-400"}`}>{p.stock_qty}</td>
                     <td className="px-4 py-3">
                       <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium ${
                         p.status === "active" && p.in_stock ? "bg-emerald-500/10 text-emerald-400" :
-                        p.status === "draft" ? "bg-slate-500/10 text-slate-400" :
+                        p.status === "draft" ? "bg-zinc-500/10 text-zinc-400" :
                         "bg-rose-500/10 text-rose-400"
                       }`}>
                         {p.status === "active" && p.in_stock ? "Live" : p.status === "draft" ? "Draft" : "Inactive"}
@@ -290,15 +290,15 @@ function ProductsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <button onClick={() => openEdit(p)} className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-amber-400"><Pencil className="h-4 w-4" /></button>
-                        <button onClick={() => onDelete(p.id, p.name, p.slug)} className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-rose-400"><Trash2 className="h-4 w-4" /></button>
+                        <button onClick={() => openEdit(p)} className="p-2 rounded-lg text-zinc-400 hover:bg-zinc-800 hover:text-emerald-400"><Pencil className="h-4 w-4" /></button>
+                        <button onClick={() => onDelete(p.id, p.name, p.slug)} className="p-2 rounded-lg text-zinc-400 hover:bg-zinc-800 hover:text-rose-400"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
                   </tr>
                 );
               })}
               {filtered.length === 0 && (
-                <tr><td colSpan={7} className="text-center py-12 text-slate-500">No products found</td></tr>
+                <tr><td colSpan={7} className="text-center py-12 text-zinc-500">No products found</td></tr>
               )}
             </tbody>
           </table>
@@ -307,32 +307,32 @@ function ProductsPage() {
 
       {editing && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto" onClick={() => setEditing(null)}>
-          <div className="bg-slate-900 border border-slate-800 rounded-xl w-full max-w-2xl my-8" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-5 border-b border-slate-800">
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl w-full max-w-2xl my-8" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-5 border-b border-zinc-800">
               <h2 className="text-xl font-bold text-white">{editing.id ? "Edit Product" : "Add Product"}</h2>
-              <button onClick={() => setEditing(null)} className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+              <button onClick={() => setEditing(null)} className="text-zinc-400 hover:text-white"><X className="h-5 w-5" /></button>
             </div>
 
             <div className="p-5 space-y-5 max-h-[72vh] overflow-y-auto">
               {/* Image from files */}
               <Field label="Product photo *">
                 <div className="flex items-start gap-4">
-                  <div className="h-28 w-28 shrink-0 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center">
+                  <div className="h-28 w-28 shrink-0 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center">
                     {editing.image_url
                       ? <img src={editing.image_url} alt="" className="h-full w-full object-cover" />
-                      : <Package className="h-7 w-7 text-slate-700" />}
+                      : <Package className="h-7 w-7 text-zinc-700" />}
                   </div>
                   <div className="space-y-2">
-                    <label className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium px-3 py-2 rounded-lg cursor-pointer">
+                    <label className="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium px-3 py-2 rounded-lg cursor-pointer">
                       <Upload className="h-4 w-4" /> {uploading ? "Uploading…" : "Choose from files"}
                       <input type="file" accept="image/*" className="hidden"
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) onPickFile(f); e.target.value = ""; }} />
                     </label>
                     <button type="button" onClick={() => autoFill()} disabled={aiBusy || !editing.image_url}
-                      className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 text-amber-300 text-sm font-medium px-3 py-2 rounded-lg disabled:opacity-40">
+                      className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-medium px-3 py-2 rounded-lg disabled:opacity-40">
                       <Sparkles className="h-4 w-4" /> {aiBusy ? "Reading image…" : "Generate name & description"}
                     </button>
-                    <p className="text-xs text-slate-500 max-w-xs">Upload the bag photo — the name, category and description are filled in automatically from the pack.</p>
+                    <p className="text-xs text-zinc-500 max-w-xs">Upload the bag photo — the name, category and description are filled in automatically from the pack.</p>
                   </div>
                 </div>
               </Field>
@@ -344,35 +344,35 @@ function ProductsPage() {
 
               <Field label="Description">
                 <textarea value={editing.description ?? ""} onChange={(e) => setEditing({ ...editing, description: e.target.value })}
-                  rows={3} className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
+                  rows={3} className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
               </Field>
 
               {/* All bag sizes in one product */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-medium text-slate-400 uppercase tracking-wider flex items-center gap-2"><Layers className="h-4 w-4 text-amber-400" /> Bag sizes & prices</span>
+                  <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider flex items-center gap-2"><Layers className="h-4 w-4 text-emerald-400" /> Bag sizes & prices</span>
                   <button type="button"
                     onClick={() => setEditing({ ...editing, packs: [...editing.packs, { weight_kg: 0, price_inr: 0, mrp_inr: 0, active: true }] })}
-                    className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg px-3 py-1.5">
+                    className="inline-flex items-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold rounded-lg px-3 py-1.5">
                     <Plus className="h-3.5 w-3.5" /> Add size
                   </button>
                 </div>
                 <div className="space-y-2">
                   {editing.packs.map((p, i) => p._delete ? null : (
-                    <div key={p.id ?? `new-${i}`} className="grid grid-cols-2 sm:grid-cols-[90px_110px_110px_1fr_auto_auto] gap-2 items-end rounded-lg border border-slate-800 p-2">
+                    <div key={p.id ?? `new-${i}`} className="grid grid-cols-2 sm:grid-cols-[90px_110px_110px_1fr_auto_auto] gap-2 items-end rounded-lg border border-zinc-800 p-2">
                       <Num label="Weight kg" value={p.weight_kg} onChange={(v) => patchPack(i, { weight_kg: v })} />
                       <Num label="Price ₹" value={p.price_inr} onChange={(v) => patchPack(i, { price_inr: v })} />
                       <Num label="MRP ₹" value={p.mrp_inr} onChange={(v) => patchPack(i, { mrp_inr: v })} />
                       <div>
-                        <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Per kg</div>
-                        <div className="h-9 flex items-center text-sm text-slate-300">{p.weight_kg > 0 ? inr(Math.round(p.price_inr / p.weight_kg)) : "—"}</div>
+                        <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Per kg</div>
+                        <div className="h-9 flex items-center text-sm text-zinc-300">{p.weight_kg > 0 ? inr(Math.round(p.price_inr / p.weight_kg)) : "—"}</div>
                       </div>
-                      <label className="flex items-center gap-2 text-xs text-slate-300 h-9">
+                      <label className="flex items-center gap-2 text-xs text-zinc-300 h-9">
                         <input type="checkbox" checked={p.active} onChange={(e) => patchPack(i, { active: e.target.checked })} /> Visible
                       </label>
                       <button type="button"
                         onClick={() => setEditing({ ...editing, packs: p.id ? editing.packs.map((x, idx) => idx === i ? { ...x, _delete: true } : x) : editing.packs.filter((_, idx) => idx !== i) })}
-                        className="h-9 inline-flex items-center justify-center bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white rounded-lg px-3">
+                        className="h-9 inline-flex items-center justify-center bg-zinc-800 hover:bg-rose-600 text-zinc-300 hover:text-white rounded-lg px-3">
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -389,7 +389,7 @@ function ProductsPage() {
               <div className="grid grid-cols-3 gap-3">
                 <Field label="Status">
                   <select value={editing.status ?? "active"} onChange={(e) => setEditing({ ...editing, status: e.target.value })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
                     <option value="active">Active</option>
                     <option value="draft">Draft</option>
                     <option value="archived">Archived</option>
@@ -400,9 +400,9 @@ function ProductsPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 p-5 border-t border-slate-800">
-              <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800">Cancel</button>
-              <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold disabled:opacity-50">
+            <div className="flex items-center justify-end gap-2 p-5 border-t border-zinc-800">
+              <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800">Cancel</button>
+              <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
                 {saving ? "Saving…" : editing.id ? "Save Changes" : "Create Product"}
               </button>
             </div>
@@ -416,7 +416,7 @@ function ProductsPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">{label}</span>
+      <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider">{label}</span>
       <div className="mt-1.5">{children}</div>
     </label>
   );
@@ -425,16 +425,16 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Input({ value, onChange, type = "text", placeholder }: { value: string; onChange: (v: string) => void; type?: string; placeholder?: string }) {
   return (
     <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
-      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-500" />
+      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500" />
   );
 }
 
 function Num({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
   return (
     <div className="min-w-0">
-      <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">{label}</div>
+      <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">{label}</div>
       <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full h-9 px-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none" />
+        className="w-full h-9 px-2 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm focus:border-emerald-500 focus:outline-none" />
     </div>
   );
 }
@@ -442,8 +442,8 @@ function Num({ label, value, onChange }: { label: string; value: number; onChang
 function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return (
     <button type="button" onClick={() => onChange(!on)}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${on ? "bg-amber-500" : "bg-slate-700"}`}>
-      <span className={`inline-block h-4 w-4 rounded-full bg-white transition ${on ? "translate-x-6" : "translate-x-1"}`} />
+      className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${on ? "bg-emerald-500" : "bg-zinc-700"}`}>
+      <span className={`inline-block h-4 w-4 rounded-full bg-white transition ${on ? "tranzinc-x-6" : "tranzinc-x-1"}`} />
     </button>
   );
 }
