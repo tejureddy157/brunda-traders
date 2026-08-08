@@ -98,36 +98,36 @@ function Dashboard() {
     })();
   }, [admin]);
 
-  if (loading || !admin) return <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">Loading…</div>;
+  if (loading || !admin) return <div className="min-h-screen bg-zinc-950 flex items-center justify-center text-zinc-400">Loading…</div>;
 
   return (
     <AdminShell admin={admin}>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-        <p className="text-slate-400 text-sm mt-1">Overview of revenue, orders & inventory · {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</p>
+        <p className="text-zinc-400 text-sm mt-1">Overview of revenue, orders & inventory · {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard label="Total Revenue" value={inr(stats?.totalRevenue ?? 0)} icon={IndianRupee} accent="text-emerald-400" />
-        <StatCard label="Total Orders" value={String(stats?.totalOrders ?? 0)} icon={ShoppingBag} accent="text-amber-400" />
+        <StatCard label="Total Orders" value={String(stats?.totalOrders ?? 0)} icon={ShoppingBag} accent="text-emerald-400" />
         <StatCard label="Customers" value={String(stats?.totalCustomers ?? 0)} icon={Users} accent="text-sky-400" />
         <StatCard label="Products" value={String(stats?.totalProducts ?? 0)} icon={Package} accent="text-violet-400" />
         <StatCard label="Pending Orders" value={String(stats?.pending ?? 0)} icon={Clock} accent="text-orange-400" />
         <StatCard label="Low Stock" value={String(stats?.lowStock ?? 0)} icon={AlertTriangle} accent="text-rose-400" />
         <StatCard label="Monthly Sales" value={inr(stats?.monthlyRevenue ?? 0)} icon={TrendingUp} accent="text-emerald-400" />
-        <StatCard label="Weekly Sales" value={inr(stats?.weeklyRevenue ?? 0)} icon={TrendingUp} accent="text-amber-400" />
+        <StatCard label="Weekly Sales" value={inr(stats?.weeklyRevenue ?? 0)} icon={TrendingUp} accent="text-emerald-400" />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4 mb-6">
         <ChartCard title="Weekly Sales" subtitle="Last 7 days · revenue & orders">
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={weekly}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="day" stroke="#64748b" />
-              <YAxis stroke="#64748b" />
-              <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 8 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+              <XAxis dataKey="day" stroke="#71717a" />
+              <YAxis stroke="#71717a" />
+              <Tooltip contentStyle={{ background: "#0b0f12", border: "1px solid #27272a", borderRadius: 8 }} />
               <Legend />
-              <Bar dataKey="revenue" fill="#f59e0b" name="Revenue (₹)" radius={[6,6,0,0]} />
+              <Bar dataKey="revenue" fill="#10b981" name="Revenue (₹)" radius={[6,6,0,0]} />
               <Bar dataKey="orders" fill="#10b981" name="Orders" radius={[6,6,0,0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -136,12 +136,12 @@ function Dashboard() {
         <ChartCard title="Monthly Sales" subtitle={`Jan–Dec ${new Date().getFullYear()}`}>
           <ResponsiveContainer width="100%" height={280}>
             <LineChart data={monthly}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="month" stroke="#64748b" />
-              <YAxis stroke="#64748b" />
-              <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 8 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+              <XAxis dataKey="month" stroke="#71717a" />
+              <YAxis stroke="#71717a" />
+              <Tooltip contentStyle={{ background: "#0b0f12", border: "1px solid #27272a", borderRadius: 8 }} />
               <Legend />
-              <Line type="monotone" dataKey="revenue" stroke="#f59e0b" strokeWidth={2} name="Revenue (₹)" />
+              <Line type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={2} name="Revenue (₹)" />
               <Line type="monotone" dataKey="orders" stroke="#10b981" strokeWidth={2} name="Orders" />
             </LineChart>
           </ResponsiveContainer>
@@ -151,8 +151,8 @@ function Dashboard() {
       <ChartCard title="Monthly Growth %" subtitle="Month-over-month revenue change">
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
           {monthly.map((m) => (
-            <div key={m.month} className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-              <div className="text-xs text-slate-500">{m.month}</div>
+            <div key={m.month} className="p-3 rounded-lg bg-zinc-900 border border-zinc-800">
+              <div className="text-xs text-zinc-500">{m.month}</div>
               <div className={`text-lg font-bold mt-1 flex items-center gap-1 ${m.growth >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                 {m.growth >= 0 ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
                 {m.growth}%
@@ -167,10 +167,10 @@ function Dashboard() {
 
 function StatCard({ label, value, icon: Icon, accent }: { label: string; value: string; icon: React.ComponentType<{ className?: string }>; accent: string }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
       <div className="flex items-start justify-between">
         <div>
-          <div className="text-xs uppercase tracking-wider text-slate-500">{label}</div>
+          <div className="text-xs uppercase tracking-wider text-zinc-500">{label}</div>
           <div className="text-2xl font-bold text-white mt-2">{value}</div>
         </div>
         <Icon className={`h-5 w-5 ${accent}`} />
@@ -181,10 +181,10 @@ function StatCard({ label, value, icon: Icon, accent }: { label: string; value: 
 
 function ChartCard({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
       <div className="mb-4">
         <h3 className="font-bold text-white">{title}</h3>
-        <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+        <p className="text-xs text-zinc-500 mt-0.5">{subtitle}</p>
       </div>
       {children}
     </div>

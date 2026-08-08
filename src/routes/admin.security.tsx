@@ -37,7 +37,7 @@ function AdminSecurity() {
   }, [admin?.id]);
 
   if (loading || !admin) {
-    return <div className="min-h-screen grid place-items-center bg-slate-950 text-slate-400">Loading…</div>;
+    return <div className="min-h-screen grid place-items-center bg-zinc-950 text-zinc-400">Loading…</div>;
   }
 
   const save = async (e: React.FormEvent) => {
@@ -58,18 +58,18 @@ function AdminSecurity() {
     <AdminShell admin={admin}>
       <div className="max-w-lg">
         <div className="flex items-center gap-3 mb-6">
-          <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 grid place-items-center">
-            <KeyRound className="h-5 w-5 text-slate-950" />
+          <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 grid place-items-center">
+            <KeyRound className="h-5 w-5 text-zinc-950" />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-white">Account security</h1>
-            <p className="text-sm text-slate-400">{admin.email}</p>
+            <p className="text-sm text-zinc-400">{admin.email}</p>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 mb-6 flex items-start gap-3 text-sm">
-          <ShieldCheck className="h-4 w-4 mt-0.5 text-amber-500 shrink-0" />
-          <p className="text-slate-300">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 mb-6 flex items-start gap-3 text-sm">
+          <ShieldCheck className="h-4 w-4 mt-0.5 text-emerald-500 shrink-0" />
+          <p className="text-zinc-300">
             {hasPassword === null
               ? "Checking your sign-in methods…"
               : hasPassword
@@ -78,20 +78,20 @@ function AdminSecurity() {
           </p>
         </div>
 
-        <form onSubmit={save} className="rounded-2xl border border-slate-800 bg-slate-900 p-6 space-y-4">
+        <form onSubmit={save} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 space-y-4">
           <div>
-            <label className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+            <label className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">
               {hasPassword ? "New password" : "Create password"}
             </label>
             <input required type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              className="mt-2 w-full px-4 py-3 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder:text-slate-600 focus:border-amber-500 focus:outline-none" placeholder="••••••••" />
+              className="mt-2 w-full px-4 py-3 rounded-lg bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none" placeholder="••••••••" />
           </div>
           <div>
-            <label className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Confirm password</label>
+            <label className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Confirm password</label>
             <input required type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)}
-              className="mt-2 w-full px-4 py-3 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder:text-slate-600 focus:border-amber-500 focus:outline-none" placeholder="••••••••" />
+              className="mt-2 w-full px-4 py-3 rounded-lg bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none" placeholder="••••••••" />
           </div>
-          <button disabled={saving} className="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold py-3 rounded-lg hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 transition">
+          <button disabled={saving} className="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-zinc-950 font-bold py-3 rounded-lg hover:from-emerald-400 hover:to-emerald-500 disabled:opacity-50 transition">
             {saving ? "Saving…" : hasPassword ? "Update password" : "Set password"}
           </button>
         </form>

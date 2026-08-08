@@ -45,25 +45,25 @@ function CustomersPage() {
     !q || (p.email ?? "").toLowerCase().includes(q.toLowerCase()) || (p.full_name ?? "").toLowerCase().includes(q.toLowerCase()),
   );
 
-  if (loading || !admin) return <div className="min-h-screen bg-slate-950" />;
+  if (loading || !admin) return <div className="min-h-screen bg-zinc-950" />;
 
   return (
     <AdminShell admin={admin}>
       <div className="mb-6 flex items-center gap-3">
-        <Users className="h-6 w-6 text-amber-400" />
+        <Users className="h-6 w-6 text-emerald-400" />
         <h1 className="text-2xl font-bold">Customers</h1>
-        <span className="text-sm text-slate-400">({profiles.length})</span>
+        <span className="text-sm text-zinc-400">({profiles.length})</span>
       </div>
 
       <div className="relative mb-4 max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+        <Search className="absolute left-3 top-1/2 -tranzinc-y-1/2 h-4 w-4 text-zinc-500" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or email..."
-          className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-10 pr-3 py-2 text-sm text-white" />
+          className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-3 py-2 text-sm text-white" />
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+      <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-slate-900 border-b border-slate-800 text-slate-400">
+          <thead className="bg-zinc-900 border-b border-zinc-800 text-zinc-400">
             <tr>
               <th className="text-left p-3">Customer</th>
               <th className="text-left p-3">Joined</th>
@@ -76,20 +76,20 @@ function CustomersPage() {
             {filtered.map((p) => {
               const s = stats(p.id);
               return (
-                <tr key={p.id} className="border-b border-slate-800 hover:bg-slate-800/40">
+                <tr key={p.id} className="border-b border-zinc-800 hover:bg-zinc-800/40">
                   <td className="p-3">
                     <div className="text-white">{p.full_name ?? "—"}</div>
-                    <div className="text-xs text-slate-500">{p.email}</div>
+                    <div className="text-xs text-zinc-500">{p.email}</div>
                   </td>
-                  <td className="p-3 text-slate-400">{new Date(p.created_at).toLocaleDateString("en-IN")}</td>
+                  <td className="p-3 text-zinc-400">{new Date(p.created_at).toLocaleDateString("en-IN")}</td>
                   <td className="p-3 text-white">{s.count}</td>
                   <td className="p-3 text-white font-semibold">{inr(s.lifetime)}</td>
-                  <td className="p-3 text-slate-400">{s.last ? new Date(s.last).toLocaleDateString("en-IN") : "—"}</td>
+                  <td className="p-3 text-zinc-400">{s.last ? new Date(s.last).toLocaleDateString("en-IN") : "—"}</td>
                 </tr>
               );
             })}
             {filtered.length === 0 && (
-              <tr><td colSpan={5} className="p-8 text-center text-slate-500">No customers found</td></tr>
+              <tr><td colSpan={5} className="p-8 text-center text-zinc-500">No customers found</td></tr>
             )}
           </tbody>
         </table>

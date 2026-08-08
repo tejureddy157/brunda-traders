@@ -130,15 +130,15 @@ function BillingPage() {
   const todayRevenue = today.reduce((s, x) => s + x.total_inr, 0);
   const todayProfit = today.reduce((s, x) => s + x.profit_inr, 0);
 
-  if (loading || !admin) return <div className="min-h-screen bg-slate-950" />;
+  if (loading || !admin) return <div className="min-h-screen bg-zinc-950" />;
 
   return (
     <AdminShell admin={admin}>
       <div className="mb-6 flex items-center gap-3">
-        <Receipt className="h-6 w-6 text-amber-400" />
+        <Receipt className="h-6 w-6 text-emerald-400" />
         <div>
           <h1 className="text-2xl font-bold">Billing &amp; Daily Sales</h1>
-          <p className="text-sm text-slate-400">Create counter bills and track today&apos;s revenue and profit.</p>
+          <p className="text-sm text-zinc-400">Create counter bills and track today&apos;s revenue and profit.</p>
         </div>
       </div>
 
@@ -150,22 +150,22 @@ function BillingPage() {
 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Bill builder */}
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5">
+        <div className="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-xl p-4 sm:p-5">
           <div className="grid sm:grid-cols-2 gap-3 mb-4">
             <Input label="Customer name" value={name} onChange={setName} />
             <Input label="Phone" value={phone} onChange={setPhone} />
           </div>
 
           {/* Product picker: choose product → bag size → quantity, price is automatic */}
-          <div className="mb-4 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-2">Add item</div>
+          <div className="mb-4 rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
+            <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-2">Add item</div>
             <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_130px_90px_auto] gap-2 items-end">
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Product</div>
+                <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Product</div>
                 <select
                   value={pickSlug}
                   onChange={(e) => { setPickSlug(e.target.value); setPickVariantId(""); }}
-                  className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm"
+                  className="w-full h-10 px-3 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm"
                 >
                   <option value="">Select product…</option>
                   {slugs.map((s) => (
@@ -174,12 +174,12 @@ function BillingPage() {
                 </select>
               </div>
               <div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Bag size</div>
+                <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Bag size</div>
                 <select
                   value={pickVariantId}
                   onChange={(e) => setPickVariantId(e.target.value)}
                   disabled={!pickSlug}
-                  className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm disabled:opacity-50"
+                  className="w-full h-10 px-3 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm disabled:opacity-50"
                 >
                   <option value="">Size…</option>
                   {sizeOptions.map((v) => (
@@ -191,14 +191,14 @@ function BillingPage() {
               <button
                 onClick={() => { if (picked) { addLine(picked.id, pickQty); setPickVariantId(""); setPickQty(1); } }}
                 disabled={!picked}
-                className="h-10 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg px-4 text-sm disabled:opacity-40"
+                className="h-10 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold rounded-lg px-4 text-sm disabled:opacity-40"
               >
                 <Plus className="h-4 w-4" /> Add
               </button>
             </div>
-            <div className="mt-2 text-sm text-slate-400">
+            <div className="mt-2 text-sm text-zinc-400">
               {picked
-                ? <>Rate <b className="text-white">{inr(picked.price_inr)}</b> × {pickQty} = <b className="text-amber-300">{inr(picked.price_inr * pickQty)}</b></>
+                ? <>Rate <b className="text-white">{inr(picked.price_inr)}</b> × {pickQty} = <b className="text-emerald-300">{inr(picked.price_inr * pickQty)}</b></>
                 : "Pick a product and bag size — the price fills in automatically."}
             </div>
           </div>
@@ -206,10 +206,10 @@ function BillingPage() {
 
           <div className="space-y-3">
             {lines.map((l) => (
-              <div key={l.key} className="rounded-lg border border-slate-800 p-3">
+              <div key={l.key} className="rounded-lg border border-zinc-800 p-3">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center mb-2">
                   <div className="min-w-0 text-sm font-semibold text-white truncate">{l.product_name}</div>
-                  <button onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))} className="shrink-0 text-slate-400 hover:text-red-400">
+                  <button onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))} className="shrink-0 text-zinc-400 hover:text-red-400">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
@@ -218,20 +218,20 @@ function BillingPage() {
                   <Num label="Rate ₹" value={l.unit_price_inr} onChange={(v) => patch(l.key, { unit_price_inr: v })} />
                   <Num label="Cost ₹" value={l.cost_price_inr} onChange={(v) => patch(l.key, { cost_price_inr: v })} />
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Line total</div>
+                    <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Line total</div>
                     <div className="h-9 flex items-center text-sm font-bold text-white">{inr(l.quantity * l.unit_price_inr)}</div>
                   </div>
                 </div>
               </div>
             ))}
-            {lines.length === 0 && <p className="text-sm text-slate-500 py-4 text-center">No items added yet.</p>}
+            {lines.length === 0 && <p className="text-sm text-zinc-500 py-4 text-center">No items added yet.</p>}
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3 mt-4">
             <Num label="Discount ₹" value={discount} onChange={setDiscount} />
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Payment mode</div>
-              <select value={mode} onChange={(e) => setMode(e.target.value)} className="w-full h-9 px-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm">
+              <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Payment mode</div>
+              <select value={mode} onChange={(e) => setMode(e.target.value)} className="w-full h-9 px-2 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm">
                 <option value="cash">Cash</option>
                 <option value="upi">UPI</option>
                 <option value="card">Card</option>
@@ -243,7 +243,7 @@ function BillingPage() {
             <Input label="Notes" value={notes} onChange={setNotes} />
           </div>
 
-          <div className="mt-5 border-t border-slate-800 pt-4 space-y-1 text-sm">
+          <div className="mt-5 border-t border-zinc-800 pt-4 space-y-1 text-sm">
             <Row k="Subtotal" v={inr(subtotal)} />
             <Row k="Discount" v={`- ${inr(discount)}`} />
             <Row k="Cost of goods" v={inr(costTotal)} />
@@ -258,22 +258,22 @@ function BillingPage() {
           <button
             onClick={saveBill}
             disabled={saving}
-            className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-lg disabled:opacity-50"
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-3 rounded-lg disabled:opacity-50"
           >
             <Plus className="h-4 w-4" /> {saving ? "Saving…" : "Save bill"}
           </button>
         </div>
 
         {/* Recent bills */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5">
+        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 sm:p-5">
           <h2 className="text-lg font-bold text-white mb-3">Recent bills</h2>
           <div className="space-y-2 max-h-[560px] overflow-auto">
             {sales.map((s) => (
-              <div key={s.id} className="rounded-lg border border-slate-800 p-3">
+              <div key={s.id} className="rounded-lg border border-zinc-800 p-3">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                   <div className="min-w-0">
                     <div className="text-sm text-white truncate">#{s.invoice_no} · {s.customer_name}</div>
-                    <div className="text-[11px] text-slate-500">{new Date(s.created_at).toLocaleString("en-IN")}</div>
+                    <div className="text-[11px] text-zinc-500">{new Date(s.created_at).toLocaleString("en-IN")}</div>
                   </div>
                   <div className="text-right shrink-0">
                     <div className="text-sm font-bold text-white">{inr(s.total_inr)}</div>
@@ -282,7 +282,7 @@ function BillingPage() {
                 </div>
               </div>
             ))}
-            {sales.length === 0 && <p className="text-sm text-slate-500">No bills yet.</p>}
+            {sales.length === 0 && <p className="text-sm text-zinc-500">No bills yet.</p>}
           </div>
         </div>
       </div>
@@ -291,17 +291,17 @@ function BillingPage() {
 }
 
 function Row({ k, v }: { k: string; v: string }) {
-  return <div className="flex justify-between text-slate-400"><span>{k}</span><span className="text-slate-200">{v}</span></div>;
+  return <div className="flex justify-between text-zinc-400"><span>{k}</span><span className="text-zinc-200">{v}</span></div>;
 }
 
 function Stat({ icon: Icon, label, value }: { icon: typeof Receipt; label: string; value: string }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
       <div className="min-w-0">
-        <div className="text-xs uppercase tracking-wider text-slate-400 truncate">{label}</div>
+        <div className="text-xs uppercase tracking-wider text-zinc-400 truncate">{label}</div>
         <div className="text-2xl font-bold text-white mt-1 truncate">{value}</div>
       </div>
-      <Icon className="h-6 w-6 text-amber-400 shrink-0" />
+      <Icon className="h-6 w-6 text-emerald-400 shrink-0" />
     </div>
   );
 }
@@ -309,8 +309,8 @@ function Stat({ icon: Icon, label, value }: { icon: typeof Receipt; label: strin
 function Input({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div className="min-w-0">
-      <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">{label}</div>
-      <input value={value} onChange={(e) => onChange(e.target.value)} className="w-full h-9 px-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none" />
+      <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">{label}</div>
+      <input value={value} onChange={(e) => onChange(e.target.value)} className="w-full h-9 px-2 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm focus:border-emerald-500 focus:outline-none" />
     </div>
   );
 }
@@ -318,8 +318,8 @@ function Input({ label, value, onChange }: { label: string; value: string; onCha
 function Num({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
   return (
     <div className="min-w-0">
-      <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">{label}</div>
-      <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full h-9 px-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none" />
+      <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-1">{label}</div>
+      <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full h-9 px-2 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm focus:border-emerald-500 focus:outline-none" />
     </div>
   );
 }

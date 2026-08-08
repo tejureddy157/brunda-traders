@@ -65,24 +65,24 @@ function ReportsPage() {
     URL.revokeObjectURL(url);
   };
 
-  if (loading || !admin) return <div className="min-h-screen bg-slate-950" />;
+  if (loading || !admin) return <div className="min-h-screen bg-zinc-950" />;
 
   return (
     <AdminShell admin={admin}>
       <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <FileText className="h-6 w-6 text-amber-400" />
+          <FileText className="h-6 w-6 text-emerald-400" />
           <h1 className="text-2xl font-bold">Reports</h1>
         </div>
         <div className="flex gap-2">
           <select value={range} onChange={(e) => setRange(e.target.value as "7d" | "30d" | "90d" | "365d")}
-            className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white">
+            className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white">
             <option value="7d">Last 7 days</option>
             <option value="30d">Last 30 days</option>
             <option value="90d">Last 90 days</option>
             <option value="365d">Last year</option>
           </select>
-          <button onClick={downloadCSV} className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold rounded-lg px-4 py-2 text-sm">
+          <button onClick={downloadCSV} className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold rounded-lg px-4 py-2 text-sm">
             <Download className="h-4 w-4" /> Export CSV
           </button>
         </div>
@@ -94,21 +94,21 @@ function ReportsPage() {
         <Stat label="Avg order" value={inr(ordersInRange.length ? Math.round(revenue / ordersInRange.length) : 0)} />
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
         <h2 className="text-lg font-bold text-white mb-3">Top products (all time)</h2>
         <table className="w-full text-sm">
-          <thead className="text-slate-400 border-b border-slate-800">
+          <thead className="text-zinc-400 border-b border-zinc-800">
             <tr><th className="text-left p-2">Product</th><th className="text-right p-2">Qty</th><th className="text-right p-2">Revenue</th></tr>
           </thead>
           <tbody>
             {topProducts.map(([name, s]) => (
-              <tr key={name} className="border-b border-slate-800">
+              <tr key={name} className="border-b border-zinc-800">
                 <td className="p-2 text-white">{name}</td>
-                <td className="p-2 text-right text-slate-300">{s.qty}</td>
+                <td className="p-2 text-right text-zinc-300">{s.qty}</td>
                 <td className="p-2 text-right text-white font-semibold">{inr(s.revenue)}</td>
               </tr>
             ))}
-            {topProducts.length === 0 && <tr><td colSpan={3} className="p-6 text-center text-slate-500">No data yet</td></tr>}
+            {topProducts.length === 0 && <tr><td colSpan={3} className="p-6 text-center text-zinc-500">No data yet</td></tr>}
           </tbody>
         </table>
       </div>
@@ -118,8 +118,8 @@ function ReportsPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
-      <div className="text-xs uppercase tracking-wider text-slate-400">{label}</div>
+    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+      <div className="text-xs uppercase tracking-wider text-zinc-400">{label}</div>
       <div className="text-2xl font-bold text-white mt-1">{value}</div>
     </div>
   );

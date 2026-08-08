@@ -49,12 +49,12 @@ function AnalyticsPage() {
     });
   }, [orders, customers]);
 
-  if (loading || !admin) return <div className="min-h-screen bg-slate-950" />;
+  if (loading || !admin) return <div className="min-h-screen bg-zinc-950" />;
 
   return (
     <AdminShell admin={admin}>
       <div className="mb-6 flex items-center gap-3">
-        <BarChart3 className="h-6 w-6 text-amber-400" />
+        <BarChart3 className="h-6 w-6 text-emerald-400" />
         <h1 className="text-2xl font-bold">Analytics</h1>
       </div>
 
@@ -62,11 +62,11 @@ function AnalyticsPage() {
         <ChartCard title="Revenue by month">
           <ResponsiveContainer width="100%" height={280}>
             <LineChart data={monthly}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="month" stroke="#64748b" />
-              <YAxis stroke="#64748b" />
-              <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 8 }} />
-              <Line type="monotone" dataKey="revenue" stroke="#f59e0b" strokeWidth={2} dot={{ r: 4 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+              <XAxis dataKey="month" stroke="#71717a" />
+              <YAxis stroke="#71717a" />
+              <Tooltip contentStyle={{ background: "#0b0f12", border: "1px solid #27272a", borderRadius: 8 }} />
+              <Line type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={2} dot={{ r: 4 }} />
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -75,10 +75,10 @@ function AnalyticsPage() {
           <ChartCard title="Orders per month">
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={monthly}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="month" stroke="#64748b" />
-                <YAxis stroke="#64748b" />
-                <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 8 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+                <XAxis dataKey="month" stroke="#71717a" />
+                <YAxis stroke="#71717a" />
+                <Tooltip contentStyle={{ background: "#0b0f12", border: "1px solid #27272a", borderRadius: 8 }} />
                 <Bar dataKey="orders" fill="#10b981" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -87,10 +87,10 @@ function AnalyticsPage() {
           <ChartCard title="New customers">
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={monthly}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="month" stroke="#64748b" />
-                <YAxis stroke="#64748b" />
-                <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 8 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+                <XAxis dataKey="month" stroke="#71717a" />
+                <YAxis stroke="#71717a" />
+                <Tooltip contentStyle={{ background: "#0b0f12", border: "1px solid #27272a", borderRadius: 8 }} />
                 <Bar dataKey="customers" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -103,7 +103,7 @@ function AnalyticsPage() {
 
 function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
       <h2 className="text-lg font-bold text-white mb-4">{title}</h2>
       {children}
     </div>
