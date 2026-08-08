@@ -126,12 +126,13 @@ function ReportsPage() {
 
   return (
     <AdminShell admin={admin}>
-      <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:flex-wrap sm:justify-between">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3">
           <FileText className="h-6 w-6 shrink-0 text-emerald-400" />
-          <h1 className="truncate text-2xl font-bold">Reports &amp; Analytics</h1>
+          <h1 className="truncate text-xl font-bold sm:text-2xl">Reports &amp; Analytics</h1>
         </div>
         <div className="flex flex-wrap gap-2">
+
           <select value={range} onChange={(e) => setRange(e.target.value as "7d" | "30d" | "90d" | "365d")}
             className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white">
             <option value="7d">Last 7 days</option>
