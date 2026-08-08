@@ -9,7 +9,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -21,6 +21,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { LuxeCursor } from "@/components/site/LuxeCursor";
 import { BrandLoader } from "@/components/site/BrandLoader";
 import { AmbientField } from "@/components/site/AmbientField";
+import { ChatBot } from "@/components/site/ChatBot";
 
 function NotFoundComponent() {
   return (
@@ -105,8 +106,36 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Decorative layers are desktop-only — they cost far too much on phones. */
+function useRichVisuals() {
+  const [rich, setRich] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const apply = () => setRich(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  return rich;
+}
+
+function useFirstVisit() {
+  const [first, setFirst] = useState(false);
+  useEffect(() => {
+    try {
+      if (!sessionStorage.getItem("brunda-seen")) {
+        sessionStorage.setItem("brunda-seen", "1");
+        setFirst(true);
+      }
+    } catch { /* private mode */ }
+  }, []);
+  return first;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const rich = useRichVisuals();
+  const firstVisit = useFirstVisit();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdmin = pathname.startsWith("/admin");
 
@@ -124,14 +153,15 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
-        <BrandLoader />
-        <AmbientField />
-        <LuxeCursor />
+        {firstVisit && <BrandLoader />}
+        {rich && <AmbientField />}
+        {rich && <LuxeCursor />}
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1"><Outlet /></main>
           <Footer />
           <WhatsAppFab />
+          <ChatBot />
         </div>
         <Toaster />
       </CartProvider>
