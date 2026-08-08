@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, ShoppingCart, Star } from "lucide-react";
-import { fallbackProducts, productImages } from "@/lib/products";
-import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
+import type { YprProduct } from "@/lib/products";
+import { useCatalog, imageFor } from "@/lib/catalog";
+import { variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
 import { ProductShot } from "@/components/site/ProductShot";
 import { toast } from "sonner";
@@ -27,10 +28,11 @@ function Products() {
   const { add } = useCart();
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
   const [q, setQ] = useState("");
-  const items = useMemo(() => fallbackProducts.filter((p) =>
+  const { products, variants } = useCatalog();
+  const items = useMemo(() => products.filter((p) =>
     (cat === "All" || p.category === cat) &&
     (q === "" || p.name.toLowerCase().includes(q.toLowerCase()) || p.tagline.toLowerCase().includes(q.toLowerCase()))
-  ), [cat, q]);
+  ), [products, cat, q]);
 
   return (
     <div>
@@ -58,7 +60,7 @@ function Products() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {items.map((p) => <ProductCard key={p.slug} p={p} />)}
+          {items.map((p) => <ProductCard key={p.slug} p={p} variants={variants} />)}
         </div>
 
         {items.length === 0 && <p className="text-center text-muted-foreground py-20">No products match your search.</p>}
@@ -67,10 +69,9 @@ function Products() {
   );
 }
 
-function ProductCard({ p }: { p: typeof fallbackProducts[number] }) {
+function ProductCard({ p, variants }: { p: YprProduct; variants: Record<string, import("@/lib/variants").PackVariant[]> }) {
   const { add } = useCart();
-  const map = useVariantMap();
-  const options = variantsFor(map, p);
+  const options = variantsFor(variants, p);
   const [kg, setKg] = useState<number>(26);
   const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
   const save = variant.mrp_inr - variant.price_inr;
@@ -79,7 +80,7 @@ function ProductCard({ p }: { p: typeof fallbackProducts[number] }) {
   return (
     <article className="card-luxe bg-card rounded-3xl overflow-hidden border border-border flex flex-col group">
       <div className="relative aspect-square overflow-hidden">
-        <ProductShot src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
+        <ProductShot src={imageFor(p)} alt={p.name} className="absolute inset-0" />
         <span className="absolute top-3 left-3 z-10 bg-gradient-gold text-gold-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">{p.badge}</span>
         <span className="absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-[11px] font-bold px-2.5 py-1 rounded-full">-{off}%</span>
       </div>
@@ -115,7 +116,7 @@ function ProductCard({ p }: { p: typeof fallbackProducts[number] }) {
         <div className="text-[11px] text-muted-foreground">≈ ₹{perKg(variant)}/kg</div>
         <button
           onClick={() => {
-            add({ slug: cartSlug, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: productImages[p.slug] });
+            add({ slug: cartSlug, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: imageFor(p) });
             toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
           }}
           className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold py-3 rounded-full hover:bg-primary-glow transition-smooth"

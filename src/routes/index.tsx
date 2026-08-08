@@ -17,8 +17,9 @@ import stepPackaging from "@/assets/step-packaging.jpg";
 import stepDelivery from "@/assets/step-delivery.jpg";
 import storyVideo from "@/assets/brunda-story.mp4.asset.json";
 import storyPhoto from "@/assets/step-packaging.jpg";
-import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
-import { useVariantMap, variantsFor, perKg } from "@/lib/variants";
+import { type YprProduct } from "@/lib/products";
+import { useCatalog, imageFor } from "@/lib/catalog";
+import { variantsFor, perKg } from "@/lib/variants";
 import { inr, useCart } from "@/lib/cart";
 import { ProductShot } from "@/components/site/ProductShot";
 import { toast } from "sonner";
@@ -127,14 +128,14 @@ function Hero() {
 
 function FeaturedCard({ p }: { p: YprProduct }) {
   const { add } = useCart();
-  const map = useVariantMap();
-  const options = variantsFor(map, p);
+  const { variants } = useCatalog();
+  const options = variantsFor(variants, p);
   const [kg, setKg] = useState<number>(26);
   const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
   return (
     <article className="group relative flex h-full flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
       <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[2rem]">
-        <ProductShot src={productImages[p.slug]} alt={p.name} className="absolute inset-0" />
+        <ProductShot src={imageFor(p)} alt={p.name} className="absolute inset-0" />
       </div>
 
       <div className="px-7 pb-7 pt-1 flex flex-col flex-1">
@@ -164,7 +165,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
           </div>
           <button
             onClick={() => {
-              add({ slug: `${p.slug}-${variant.weight_kg}kg`, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: productImages[p.slug] });
+              add({ slug: `${p.slug}-${variant.weight_kg}kg`, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: imageFor(p) });
               toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
             }}
             className="btn-luxe inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
@@ -190,7 +191,7 @@ function ProductsSection() {
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {fallbackProducts.map((p) => <FeaturedCard key={p.slug} p={p} />)}
+        {catalogProducts.map((p) => <FeaturedCard key={p.slug} p={p} />)}
       </div>
 
 
