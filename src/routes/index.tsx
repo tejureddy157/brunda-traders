@@ -179,8 +179,10 @@ function FeaturedCard({ p }: { p: YprProduct }) {
 }
 
 function ProductsSection() {
+  const { products: catalogProducts } = useCatalog();
 
   return (
+
     <section id="products" className="container-page py-24 md:py-32">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Our Collection</p>
