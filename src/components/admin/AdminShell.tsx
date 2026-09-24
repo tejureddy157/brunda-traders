@@ -1,7 +1,7 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard, Package, Boxes, ShoppingBag,
-  LogOut, Shield, FileText, Receipt, KeyRound, Menu, X,
+  LogOut, Shield, FileText, Receipt, KeyRound, Menu, X, Inbox,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +13,7 @@ const nav = [
   { to: "/admin/products", label: "Products", icon: Package },
   { to: "/admin/inventory", label: "Inventory", icon: Boxes },
   { to: "/admin/orders", label: "Orders & Customers", icon: ShoppingBag },
+  { to: "/admin/enquiries", label: "Enquiries", icon: Inbox },
   { to: "/admin/reports", label: "Reports & Analytics", icon: FileText },
   { to: "/admin/security", label: "Account Security", icon: KeyRound },
 ];
