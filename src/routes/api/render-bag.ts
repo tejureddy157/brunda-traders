@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/render-bag")({
         });
         const { data: u } = await sb.auth.getUser(token);
         if (!u.user) return new Response("Unauthorized", { status: 401 });
-        const { data: isAdmin } = await sb.rpc("is_admin");
+        const { data: isAdmin } = await sb.rpc("is_admin", { _user_id: u.user.id });
         if (!isAdmin) return new Response("Forbidden", { status: 403 });
 
         const inForm = await request.formData();

@@ -118,8 +118,34 @@ function ProductsPage() {
     setUploading(false);
     if (sErr || !signed) return toast.error(sErr?.message ?? "Could not read uploaded image");
     setEditing((d) => (d ? { ...d, image_url: signed.signedUrl } : d));
-    toast.success("Image uploaded");
+    toast.success("Image uploaded — creating realistic 3D bag…");
     autoFill(signed.signedUrl);
+    void render3d(file);
+  };
+
+  const [rendering, setRendering] = useState(false);
+  const render3d = async (file: File) => {
+    setRendering(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const fd = new FormData();
+      fd.append("image", file);
+      const res = await fetch("/api/render-bag", { method: "POST", body: fd, headers: { Authorization: `Bearer ${session?.access_token ?? ""}` } });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.b64) throw new Error(j.error || "Could not create the 3D image");
+      const bytes = Uint8Array.from(atob(j.b64), (c) => c.charCodeAt(0));
+      const path = `products/3d-${crypto.randomUUID()}.png`;
+      const { error } = await supabase.storage.from("product-images").upload(path, new Blob([bytes], { type: "image/png" }), { contentType: "image/png" });
+      if (error) throw error;
+      const { data: signed } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
+      if (!signed) throw new Error("Could not save the 3D image");
+      setEditing((d) => (d ? { ...d, image_url: signed.signedUrl } : d));
+      toast.success("3D bag ready — save the product to publish it");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "3D conversion failed — original photo kept");
+    } finally {
+      setRendering(false);
+    }
   };
 
   const autoFill = async (url?: string) => {
@@ -319,7 +345,7 @@ function ProductsPage() {
                 <div className="flex items-start gap-4">
                   <div className="h-28 w-28 shrink-0 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center">
                     {editing.image_url
-                      ? <img src={editing.image_url} alt="" className="h-full w-full object-cover" />
+                      ? <img src={editing.image_url} alt="" className="h-full w-full object-contain" />
                       : <Package className="h-7 w-7 text-zinc-700" />}
                   </div>
                   <div className="space-y-2">
@@ -332,7 +358,8 @@ function ProductsPage() {
                       className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-medium px-3 py-2 rounded-lg disabled:opacity-40">
                       <Sparkles className="h-4 w-4" /> {aiBusy ? "Reading image…" : "Generate name & description"}
                     </button>
-                    <p className="text-xs text-zinc-500 max-w-xs">Upload the bag photo — the name, category and description are filled in automatically from the pack.</p>
+                    {rendering && <p className="text-xs text-amber-300 animate-pulse">Creating realistic 3D bag (about 30–60s)…</p>}
+                    <p className="text-xs text-zinc-500 max-w-xs">Upload a flat bag photo — it is turned into a realistic 3D bag automatically, and the name, category and description are filled in automatically from the pack.</p>
                   </div>
                 </div>
               </Field>
