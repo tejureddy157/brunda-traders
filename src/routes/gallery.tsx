@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import farmers from "@/assets/about-farmers.jpg";
-import mill from "@/assets/rice-mill.jpg";
-import warehouse from "@/assets/gallery-warehouse.jpg";
-import cleaning from "@/assets/process-cleaning.jpg";
-import drying from "@/assets/process-drying.jpg";
-import quality from "@/assets/process-quality.jpg";
-import grains from "@/assets/rice-grains.jpg";
-import field from "@/assets/hero-rice-field.jpg";
+import farmers from "@/assets/about-farmers.webp";
+import mill from "@/assets/rice-mill.webp";
+import warehouse from "@/assets/gallery-warehouse.webp";
+import cleaning from "@/assets/process-cleaning.webp";
+import drying from "@/assets/process-drying.webp";
+import quality from "@/assets/process-quality.webp";
+import grains from "@/assets/rice-grains.webp";
+import field from "@/assets/hero-rice-field.webp";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -37,7 +37,7 @@ function Gallery() {
       <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-16">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Gallery</p>
-          <h1 className="text-4xl md:text-6xl font-bold">Inside our world</h1>
+          <h1 className="text-3xl md:text-5xl font-bold">Inside our world</h1>
         </div>
       </section>
       <section className="container-page py-16">

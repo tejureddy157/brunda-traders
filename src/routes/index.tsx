@@ -5,18 +5,18 @@ import {
   CheckCircle2, TrendingUp, Users, Package, MapPin, Phone, Mail,
   Wheat, ChefHat, Building2, Play, ChevronDown, MessageCircle, Clock,
 } from "lucide-react";
-import hero from "@/assets/hero-paddy-hd.jpg";
-import stepFarmer from "@/assets/step-farmer.jpg";
-import stepProcurement from "@/assets/step-procurement.jpg";
-import stepCleaning from "@/assets/process-cleaning.jpg";
-import stepDrying from "@/assets/process-drying.jpg";
-import stepMilling from "@/assets/step-milling.jpg";
-import stepPolishing from "@/assets/step-polishing.jpg";
-import stepQuality from "@/assets/process-quality.jpg";
-import stepPackaging from "@/assets/step-packaging.jpg";
-import stepDelivery from "@/assets/step-delivery.jpg";
+import hero from "@/assets/hero-paddy-hd.webp";
+import stepFarmer from "@/assets/step-farmer.webp";
+import stepProcurement from "@/assets/step-procurement.webp";
+import stepCleaning from "@/assets/process-cleaning.webp";
+import stepDrying from "@/assets/process-drying.webp";
+import stepMilling from "@/assets/step-milling.webp";
+import stepPolishing from "@/assets/step-polishing.webp";
+import stepQuality from "@/assets/process-quality.webp";
+import stepPackaging from "@/assets/step-packaging.webp";
+import stepDelivery from "@/assets/step-delivery.webp";
 import storyVideo from "@/assets/brunda-story.mp4.asset.json";
-import storyPhoto from "@/assets/step-packaging.jpg";
+import storyPhoto from "@/assets/step-packaging.webp";
 import { type YprProduct } from "@/lib/products";
 import { useCatalog, imageFor } from "@/lib/catalog";
 import { variantsFor, perKg } from "@/lib/variants";
@@ -678,16 +678,17 @@ const testimonials = [
 
 function TestimonialsSection() {
   return (
-    <section className="container-page py-24 rice-pattern">
+    <section className="container-page py-16 rice-pattern">
 
       <div className="text-center max-w-3xl mx-auto mb-12">
         <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Customer Reviews</p>
         <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">What Our Customers Say</h2>
         <p className="mt-5 text-lg text-muted-foreground">Trusted by thousands of families, retailers, and food businesses across Karnataka.</p>
       </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {testimonials.map((t) => (
-          <blockquote key={t.name} className="p-7 rounded-3xl bg-card border border-border shadow-soft">
+      <div className="relative h-[30rem] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]">
+      <div className="grid gap-6 sm:grid-cols-2 animate-reviews-down hover:[animation-play-state:paused]">
+        {[...testimonials, ...testimonials].map((t, idx) => (
+          <blockquote key={t.name + idx} className="p-7 rounded-3xl bg-card border border-border shadow-soft">
             <div className="flex gap-1 text-gold mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
             <p className="text-foreground/90 italic leading-relaxed">"{t.text}"</p>
             <footer className="mt-5 flex items-center justify-between">
@@ -699,6 +700,7 @@ function TestimonialsSection() {
             </footer>
           </blockquote>
         ))}
+      </div>
       </div>
       <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
         {[{ n: "50,000+", l: "Happy Families" }, { n: "500+", l: "Retail Partners" }, { n: "4.8/5", l: "Average Rating" }, { n: "20+", l: "Years of Trust" }].map((s) => (

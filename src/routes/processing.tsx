@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import cleaning from "@/assets/process-cleaning.jpg";
-import drying from "@/assets/process-drying.jpg";
-import quality from "@/assets/process-quality.jpg";
+import cleaning from "@/assets/process-cleaning.webp";
+import drying from "@/assets/process-drying.webp";
+import quality from "@/assets/process-quality.webp";
 
 export const Route = createFileRoute("/processing")({
   head: () => ({
@@ -32,7 +32,7 @@ function Processing() {
       <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-16 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Our Process</p>
-          <h1 className="text-4xl md:text-6xl font-bold">From paddy to your plate — every step in-house</h1>
+          <h1 className="text-3xl md:text-5xl font-bold">From paddy to your plate — every step in-house</h1>
         </div>
       </section>
 
