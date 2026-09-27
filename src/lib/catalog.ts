@@ -39,7 +39,8 @@ let started = false;
 let reloadTimer: ReturnType<typeof setTimeout> | undefined;
 
 export function imageFor(p: YprProduct): string {
-  return productImages[p.slug] ?? p.image_url ?? "";
+  const uploaded = p.image_url && /^https?:\/\//.test(p.image_url) ? p.image_url : undefined;
+  return uploaded ?? productImages[p.slug] ?? p.image_url ?? "";
 }
 
 function emit(next: Catalog) {
