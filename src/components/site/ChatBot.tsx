@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Send, Sparkles } from "lucide-react";
+import { Bot, MessageCircle, X, Send, Sparkles } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { chatWithAssistant } from "@/lib/chat.functions";
 
@@ -51,13 +51,13 @@ export function ChatBot() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close chat" : "Chat with us"}
-        className="fixed bottom-24 right-5 z-50 h-14 w-14 rounded-full bg-gradient-forest text-primary-foreground shadow-elegant grid place-items-center transition-transform duration-200 hover:scale-105"
+        className="fixed bottom-6 left-5 z-50 h-14 w-14 rounded-full bg-gradient-forest text-primary-foreground shadow-elegant grid place-items-center transition-transform duration-200 hover:scale-105"
       >
-        {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
+        {open ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
       </button>
 
       {open && (
-        <div className="fixed bottom-40 right-4 left-4 sm:left-auto z-50 w-auto sm:w-[22rem] max-h-[70vh] flex flex-col rounded-2xl border border-border bg-background shadow-elegant overflow-hidden">
+        <div className="fixed bottom-24 left-4 right-4 sm:right-auto z-50 w-auto sm:w-[22rem] max-h-[70vh] flex flex-col rounded-2xl border border-border bg-background shadow-elegant overflow-hidden">
           <div className="flex items-center gap-2 px-4 py-3 bg-gradient-forest text-primary-foreground">
             <Sparkles className="h-4 w-4 text-gold" />
             <div className="min-w-0">

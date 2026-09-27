@@ -37,7 +37,7 @@ function Gallery() {
       <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-16">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Gallery</p>
-          <h1 className="text-4xl md:text-6xl font-bold">Inside our world</h1>
+          <h1 className="text-3xl md:text-5xl font-bold">Inside our world</h1>
         </div>
       </section>
       <section className="container-page py-16">

@@ -27,7 +27,7 @@ function About() {
   return (
     <div>
       <section className="bg-cream/35 border-b border-border">
-        <div className="container-page py-20 max-w-3xl">
+        <div className="container-page py-8 md:py-10 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Our Story</p>
           <h1 className="text-4xl md:text-6xl font-bold text-balance">Two decades of trust, one grain at a time</h1>
         </div>

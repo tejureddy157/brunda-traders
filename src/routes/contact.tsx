@@ -46,7 +46,7 @@ function Contact() {
       <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-16">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Get in touch</p>
-          <h1 className="text-4xl md:text-6xl font-bold">Let's talk rice</h1>
+          <h1 className="text-3xl md:text-5xl font-bold">Let's talk rice</h1>
         </div>
       </section>
 
