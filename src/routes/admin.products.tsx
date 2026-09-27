@@ -429,7 +429,7 @@ function ProductsPage() {
 
             <div className="flex items-center justify-end gap-2 p-5 border-t border-zinc-800">
               <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800">Cancel</button>
-              <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
+              <button onClick={onSave} disabled={saving || rendering} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
                 {saving ? "Saving…" : editing.id ? "Save Changes" : "Create Product"}
               </button>
             </div>
