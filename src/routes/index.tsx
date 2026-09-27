@@ -5,18 +5,18 @@ import {
   CheckCircle2, TrendingUp, Users, Package, MapPin, Phone, Mail,
   Wheat, ChefHat, Building2, Play, ChevronDown, MessageCircle, Clock,
 } from "lucide-react";
-import hero from "@/assets/hero-paddy-hd.jpg";
-import stepFarmer from "@/assets/step-farmer.jpg";
-import stepProcurement from "@/assets/step-procurement.jpg";
-import stepCleaning from "@/assets/process-cleaning.jpg";
-import stepDrying from "@/assets/process-drying.jpg";
-import stepMilling from "@/assets/step-milling.jpg";
-import stepPolishing from "@/assets/step-polishing.jpg";
-import stepQuality from "@/assets/process-quality.jpg";
-import stepPackaging from "@/assets/step-packaging.jpg";
-import stepDelivery from "@/assets/step-delivery.jpg";
+import hero from "@/assets/hero-paddy-hd.webp";
+import stepFarmer from "@/assets/step-farmer.webp";
+import stepProcurement from "@/assets/step-procurement.webp";
+import stepCleaning from "@/assets/process-cleaning.webp";
+import stepDrying from "@/assets/process-drying.webp";
+import stepMilling from "@/assets/step-milling.webp";
+import stepPolishing from "@/assets/step-polishing.webp";
+import stepQuality from "@/assets/process-quality.webp";
+import stepPackaging from "@/assets/step-packaging.webp";
+import stepDelivery from "@/assets/step-delivery.webp";
 import storyVideo from "@/assets/brunda-story.mp4.asset.json";
-import storyPhoto from "@/assets/step-packaging.jpg";
+import storyPhoto from "@/assets/step-packaging.webp";
 import { type YprProduct } from "@/lib/products";
 import { useCatalog, imageFor } from "@/lib/catalog";
 import { variantsFor, perKg } from "@/lib/variants";

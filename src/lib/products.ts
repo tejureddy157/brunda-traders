@@ -1,7 +1,7 @@
-import bulletBrand from "@/assets/bag-bullet-brand.png";
-import brundaBullet from "@/assets/bag-brunda-bullet.png";
-import lifeLine from "@/assets/bag-life-line.png";
-import brundaGold from "@/assets/bag-brunda-gold.png";
+import bulletBrand from "@/assets/bag-bullet-brand.webp";
+import brundaBullet from "@/assets/bag-brunda-bullet.webp";
+import lifeLine from "@/assets/bag-life-line.webp";
+import brundaGold from "@/assets/bag-brunda-gold.webp";
 
 export const productImages: Record<string, string> = {
   "bullet-brand-26kg": bulletBrand,

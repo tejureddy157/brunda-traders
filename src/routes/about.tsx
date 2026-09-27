@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import farmers from "@/assets/about-farmers.jpg";
-import mill from "@/assets/rice-mill.jpg";
+import farmers from "@/assets/about-farmers.webp";
+import mill from "@/assets/rice-mill.webp";
 import { Sprout, Factory, ShieldCheck, Package, Truck } from "lucide-react";
 
 export const Route = createFileRoute("/about")({

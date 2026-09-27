@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import cleaning from "@/assets/process-cleaning.jpg";
-import drying from "@/assets/process-drying.jpg";
-import quality from "@/assets/process-quality.jpg";
+import cleaning from "@/assets/process-cleaning.webp";
+import drying from "@/assets/process-drying.webp";
+import quality from "@/assets/process-quality.webp";
 
 export const Route = createFileRoute("/processing")({
   head: () => ({
