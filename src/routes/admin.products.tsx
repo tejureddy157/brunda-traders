@@ -7,6 +7,8 @@ import { Plus, Pencil, Trash2, Search, Package, X, Upload, Sparkles, Layers } fr
 import { inr } from "@/lib/cart";
 import { toast } from "sonner";
 import { describeProductImage } from "@/lib/ai-vision.functions";
+import { optimizeProductImage } from "@/lib/product-image";
+import { streamImage } from "@/lib/stream-image";
 
 export const Route = createFileRoute("/admin/products")({
   head: () => ({ meta: [{ title: "Products — Admin" }] }),
@@ -110,9 +112,11 @@ function ProductsPage() {
     if (!file.type.startsWith("image/")) return toast.error("Please choose an image file");
     if (file.size > 8 * 1024 * 1024) return toast.error("Image must be under 8 MB");
     setUploading(true);
-    const ext = (file.name.split(".").pop() || "png").toLowerCase();
-    const path = `products/${crypto.randomUUID()}.${ext}`;
-    const { error } = await supabase.storage.from("product-images").upload(path, file, { contentType: file.type, upsert: false });
+    let optimized: Blob;
+    try { optimized = await optimizeProductImage(file); }
+    catch { setUploading(false); return toast.error("Could not read this image. Choose a JPG, PNG or WebP photo."); }
+    const path = `products/${crypto.randomUUID()}.webp`;
+    const { error } = await supabase.storage.from("product-images").upload(path, optimized, { contentType: "image/webp", upsert: false });
     if (error) { setUploading(false); return toast.error(error.message); }
     const { data: signed, error: sErr } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
     setUploading(false);
@@ -120,22 +124,28 @@ function ProductsPage() {
     setEditing((d) => (d ? { ...d, image_url: signed.signedUrl } : d));
     toast.success("Image uploaded — creating realistic 3D bag…");
     autoFill(signed.signedUrl);
-    void render3d(file);
+    void render3d(new File([optimized], "bag.webp", { type: "image/webp" }));
   };
 
   const [rendering, setRendering] = useState(false);
+  const [renderPreview, setRenderPreview] = useState<string | null>(null);
   const render3d = async (file: File) => {
     setRendering(true);
+    setRenderPreview(null);
     try {
       const { data: { session } } = await supabase.auth.getSession();
       const fd = new FormData();
       fd.append("image", file);
-      const res = await fetch("/api/render-bag", { method: "POST", body: fd, headers: { Authorization: `Bearer ${session?.access_token ?? ""}` } });
-      const j = await res.json().catch(() => ({}));
-      if (!res.ok || !j.b64) throw new Error(j.error || "Could not create the 3D image");
-      const bytes = Uint8Array.from(atob(j.b64), (c) => c.charCodeAt(0));
-      const path = `products/3d-${crypto.randomUUID()}.png`;
-      const { error } = await supabase.storage.from("product-images").upload(path, new Blob([bytes], { type: "image/png" }), { contentType: "image/png" });
+      let finalImage: string | undefined;
+      await streamImage("/api/render-bag", fd, (src, isFinal) => {
+        setRenderPreview(src);
+        if (isFinal) finalImage = src;
+      }, undefined, { Authorization: `Bearer ${session?.access_token ?? ""}` });
+      if (!finalImage) throw new Error("No finished bag image returned");
+      const source = await (await fetch(finalImage)).blob();
+      const optimized = await optimizeProductImage(source, true);
+      const path = `products/3d-${crypto.randomUUID()}.webp`;
+      const { error } = await supabase.storage.from("product-images").upload(path, optimized, { contentType: "image/webp" });
       if (error) throw error;
       const { data: signed } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
       if (!signed) throw new Error("Could not save the 3D image");
@@ -145,6 +155,7 @@ function ProductsPage() {
       toast.error(e instanceof Error ? e.message : "3D conversion failed — original photo kept");
     } finally {
       setRendering(false);
+      setRenderPreview(null);
     }
   };
 
@@ -221,7 +232,7 @@ function ProductsPage() {
     }
 
     // Bag sizes — all managed here, in one place.
-    const toDelete = editing.packs.filter((p) => p._delete && p.id).map((p) => p.id!);
+    const toDelete = editing.packs.flatMap((p) => p._delete && p.id ? [p.id] : []);
     if (toDelete.length) await supabase.from("product_variants").delete().in("id", toDelete);
 
     for (const [i, p] of packs.entries()) {
@@ -345,13 +356,13 @@ function ProductsPage() {
                 <div className="flex items-start gap-4">
                   <div className="h-28 w-28 shrink-0 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center">
                     {editing.image_url
-                      ? <img src={editing.image_url} alt="" className="h-full w-full object-contain" />
+                      ? <img src={renderPreview ?? editing.image_url} alt="Product preview" className={`h-full w-full object-contain transition-[filter] ${renderPreview ? "blur-xl" : "blur-0"}`} />
                       : <Package className="h-7 w-7 text-zinc-700" />}
                   </div>
                   <div className="space-y-2">
                     <label className="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium px-3 py-2 rounded-lg cursor-pointer">
                       <Upload className="h-4 w-4" /> {uploading ? "Uploading…" : "Choose from files"}
-                      <input type="file" accept="image/*" className="hidden"
+                      <input type="file" accept="image/jpeg,image/png,image/webp" disabled={rendering || uploading || aiBusy} className="hidden"
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) onPickFile(f); e.target.value = ""; }} />
                     </label>
                     <button type="button" onClick={() => autoFill()} disabled={aiBusy || !editing.image_url}
@@ -429,7 +440,7 @@ function ProductsPage() {
 
             <div className="flex items-center justify-end gap-2 p-5 border-t border-zinc-800">
               <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800">Cancel</button>
-              <button onClick={onSave} disabled={saving || rendering} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
+              <button onClick={onSave} disabled={saving || rendering || uploading || aiBusy} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
                 {saving ? "Saving…" : editing.id ? "Save Changes" : "Create Product"}
               </button>
             </div>

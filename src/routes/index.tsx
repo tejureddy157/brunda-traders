@@ -24,6 +24,8 @@ import { inr, useCart } from "@/lib/cart";
 import { ProductShot } from "@/components/site/ProductShot";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import heroMobile from "@/assets/hero-paddy-mobile.webp";
 
 
 export const Route = createFileRoute("/")({
@@ -81,13 +83,11 @@ function StatCounter({ n, suffix, icon, l }: { n: number; suffix: string; icon: 
 
 function Hero() {
   return (
-    <section className="relative min-h-[100vh] flex items-center overflow-hidden">
-      <img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover animate-kenburns" width={1920} height={1088} fetchPriority="high" decoding="async" />
+    <section className="home-hero relative flex items-center overflow-hidden">
+      <picture><source media="(max-width: 767px)" srcSet={heroMobile} /><img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover" width={1920} height={1088} fetchPriority="high" decoding="async" /></picture>
       <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.20_0.05_158)]/55 via-[oklch(0.20_0.05_158)]/35 to-[oklch(0.20_0.05_158)]/85" />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-      <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-gold/25 blur-3xl animate-float pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-glow/40 blur-3xl animate-float pointer-events-none" style={{ animationDelay: "2s" }} />
-      <div className="relative container-page py-20 md:py-28 text-center max-w-5xl mx-auto">
+      <div className="relative container-page py-10 md:py-16 text-center max-w-5xl mx-auto">
         <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-dark text-gold text-sm font-medium tracking-[0.14em] uppercase animate-fade-in-up">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka
@@ -111,11 +111,11 @@ function Hero() {
           </a>
         </div>
 
-        <div className="mt-20 grid grid-cols-3 md:grid-cols-6 gap-6">
+        <div className="mt-10 grid grid-cols-3 md:grid-cols-6 gap-4">
           {heroStats.map((s) => <StatCounter key={s.l} {...s} />)}
         </div>
 
-        <div className="mt-14 flex flex-col items-center gap-2 text-background/60 animate-fade-in-up">
+        <div className="mt-8 flex flex-col items-center gap-2 text-background/60 animate-fade-in-up">
           <span className="text-[11px] font-semibold tracking-[0.3em] uppercase">Scroll to explore</span>
           <ChevronDown className="h-5 w-5 animate-bounce" />
         </div>
@@ -134,7 +134,7 @@ function FeaturedCard({ p }: { p: YprProduct }) {
   const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
   return (
     <article className="group relative flex h-full flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
-      <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[2rem]">
+      <div className="relative aspect-square overflow-hidden rounded-t-[2rem]">
         <ProductShot src={imageFor(p)} alt={p.name} className="absolute inset-0" />
       </div>
 
@@ -228,7 +228,9 @@ function ProcessSection() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)");
     const onScroll = () => {
+      if (!mq.matches) return;
       const el = wrapRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -248,9 +250,9 @@ function ProcessSection() {
   const s = steps[active];
 
   return (
-    <div ref={wrapRef} style={{ height: `${steps.length * 62 + 100}vh` }} className="relative">
-      <section className="sticky top-0 min-h-screen flex items-center overflow-hidden">
-        <div className="container-page w-full py-16">
+    <div ref={wrapRef} className="journey-wrap relative">
+      <section className="journey-stage flex items-center">
+        <div className="container-page w-full py-10">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-primary mb-4">The Journey of Rice</p>
           <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">
             Nine seasons in <span className="italic text-primary">every grain</span>.
@@ -258,44 +260,45 @@ function ProcessSection() {
           <div className="rule-gold my-8" />
 
           {/* stage rail */}
-          <div className="flex flex-wrap gap-x-8 gap-y-3 mb-10">
+          <div className="flex gap-5 overflow-x-auto pb-3 mb-6" aria-label="Rice processing stages">
             {steps.map((st, i) => (
-              <button
+              <Button variant="ghost"
                 key={st.title}
                 onClick={() => {
                   const el = wrapRef.current;
                   if (!el) return;
+                  if (!window.matchMedia("(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)").matches) { setActive(i); return; }
                   const total = el.offsetHeight - window.innerHeight;
                   window.scrollTo({ top: el.offsetTop + (total * (i + 0.35)) / steps.length, behavior: "smooth" });
                 }}
-                className={`inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition-smooth ${i === active ? "text-primary" : "text-muted-foreground/70 hover:text-primary/70"}`}
+                aria-pressed={i === active}
+                className={`shrink-0 inline-flex items-center gap-2 text-[11px] font-semibold uppercase ${i === active ? "text-primary" : "text-muted-foreground/70 hover:text-primary/70"}`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full transition-smooth ${i === active ? "bg-primary scale-150" : "bg-muted-foreground/40"}`} />
                 {st.title}
-              </button>
+              </Button>
             ))}
           </div>
 
           <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 items-center">
             <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden shadow-elegant">
-              {steps.map((st, i) => (
                 <img
-                  key={st.title}
-                  src={st.img}
-                  alt={st.title}
+                  key={s.title}
+                  src={s.img}
+                  alt={s.title}
                   loading="lazy"
                   width={1024}
                   height={640}
-                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i === active ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
-              ))}
               <div className="absolute inset-0 bg-gradient-to-tr from-[oklch(0.20_0.045_158)]/45 to-transparent" />
               <div key={active} className="absolute top-5 left-7 font-serif text-6xl font-bold text-background drop-shadow animate-fade-in-up">
                 {String(active + 1).padStart(2, "0")}
               </div>
             </div>
 
-            <div key={s.title} className="rounded-[2rem] bg-card/85 backdrop-blur border border-border/60 shadow-soft p-8 md:p-10 animate-fade-in-up">
+            <div key={s.title} className="p-2 md:p-6 animate-fade-in-up">
               <div className="text-3xl mb-3">{s.icon}</div>
               <h3 className="font-serif text-3xl font-bold">{s.title}</h3>
               <p className="mt-3 text-muted-foreground leading-relaxed">{s.text}</p>
@@ -618,9 +621,8 @@ function StorySection() {
           playsInline
           muted
           loop
-          autoPlay
-          preload="metadata"
-          poster={hero}
+          preload="none"
+          poster={storyPhoto}
         >
           Your browser does not support video playback.
         </video>
@@ -653,9 +655,11 @@ function WhySection() {
           <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">The Brunda Traders Advantage</h2>
           <p className="mt-5 text-lg text-muted-foreground">We don't just sell rice — we deliver a promise of quality, health, and value with every bag.</p>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="advantage-window overflow-hidden">
+        <div className="advantage-track flex w-max">
+          {[0, 1].map((copy) => <div key={copy} aria-hidden={copy === 1 || undefined} className="flex gap-5 pr-5">
           {why.map((w) => (
-            <div key={w.t} className="p-6 rounded-2xl bg-card border border-border hover-lift">
+            <div key={w.t} className="w-64 md:w-72 shrink-0 p-6 rounded-lg bg-card border border-border">
               <div className="h-11 w-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center mb-4">
                 <w.icon className="h-5 w-5" />
               </div>
@@ -663,6 +667,8 @@ function WhySection() {
               <p className="text-sm text-muted-foreground leading-relaxed">{w.d}</p>
             </div>
           ))}
+          </div>)}
+        </div>
         </div>
       </div>
     </section>
@@ -691,7 +697,7 @@ function TestimonialsSection() {
           <blockquote key={t.name + idx} className="p-7 rounded-3xl bg-card border border-border shadow-soft">
             <div className="flex gap-1 text-gold mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
             <p className="text-foreground/90 italic leading-relaxed">"{t.text}"</p>
-            <footer className="mt-5 flex items-center justify-between">
+            <footer className="mt-5 flex flex-wrap gap-3 items-center justify-between">
               <div>
                 <div className="font-serif font-bold">{t.name}</div>
                 <div className="text-xs text-muted-foreground">{t.role}</div>
@@ -807,7 +813,7 @@ function ContactSection() {
 
 function Home() {
   return (
-    <div className="bg-background">
+    <div className="storefront-home">
       <Hero />
       <ProductsSection />
       <ProcessSection />
