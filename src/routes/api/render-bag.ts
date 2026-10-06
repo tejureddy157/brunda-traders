@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
+import { editImage } from "@/lib/image-gateway.server";
 
 const PROMPT = `Turn this flat product photo into a realistic studio 3D product render of the same rice bag.
 Keep the exact brand name, logo, colours, artwork and all printed text identical — do not invent or change any text.
-Show the bag standing upright, slightly filled and plump with soft realistic fabric folds, viewed from a gentle front three-quarter angle.
-Background: soft warm rice-toned cream studio backdrop with a subtle golden glow, a few scattered white rice grains at the base, soft contact shadow.
-Premium, natural, photorealistic lighting. Square framing, bag centred and filling about 75% of the height.`;
+Show the whole bag standing upright, filled and plump with realistic fabric folds and visible depth, facing forward without rotation.
+Isolate only the bag on a transparent background. No backdrop, floor, props, loose rice, pedestal, or cast shadow outside the bag.
+Premium natural photorealistic studio lighting. Square framing, bag centered, filling 92% of the height, all edges fully visible.`;
 
 export const Route = createFileRoute("/api/render-bag")({
   server: {
@@ -25,27 +26,25 @@ export const Route = createFileRoute("/api/render-bag")({
         const inForm = await request.formData();
         const file = inForm.get("image");
         if (!(file instanceof File)) return new Response("Image required", { status: 400 });
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
+          return Response.json({ error: "Choose a JPG, PNG or WebP image under 8 MB" }, { status: 400 });
+        }
+        const apiKey = process.env["LOVABLE_API_KEY"];
+        if (!apiKey) return Response.json({ error: "Image conversion is not configured" }, { status: 401 });
 
         const form = new FormData();
         form.set("model", "openai/gpt-image-2.5-sunburst");
         form.set("prompt", PROMPT);
         form.set("size", "1024x1024");
+        form.set("background", "transparent");
+        form.set("output_format", "png");
+        form.set("quality", "high");
+        form.set("stream", inForm.get("stream") === "false" ? "false" : "true");
         form.append("image", file);
-        const res = await fetch("https://ai.gateway.lovable.dev/v1/images/edits", {
-          method: "POST",
-          headers: { Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}` },
-          body: form,
-        });
-        if (!res.ok) {
-          const t = await res.text();
-          const msg = res.status === 402 ? "AI credits are used up." : res.status === 429 ? "Busy — try again in a minute." : `Could not create the 3D image (${res.status}).`;
-          console.error("render-bag", res.status, t.slice(0, 300));
-          return Response.json({ error: msg }, { status: res.status });
-        }
-        const j = await res.json();
-        const b64 = j?.data?.[0]?.b64_json;
-        if (!b64) return Response.json({ error: "No image returned" }, { status: 502 });
-        return Response.json({ b64 });
+        const res = await editImage({ baseURL: "https://ai.gateway.lovable.dev", apiKey, model: "openai/gpt-image-2.5-sunburst", format: "openai" }, form);
+        const headers = new Headers({ "Content-Type": res.headers.get("Content-Type") ?? "application/json", "Cache-Control": "no-cache, no-transform" });
+        res.headers.forEach((value, name) => { if (name.toLowerCase().startsWith("x-lovable-aig-")) headers.set(name, value); });
+        return new Response(res.body, { status: res.status, headers });
       },
     },
   },
