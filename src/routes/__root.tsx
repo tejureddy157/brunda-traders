@@ -69,8 +69,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "M/s Brunda Traders — Premium Wholesale & Retail Rice" },
       { name: "twitter:description", content: "Farm-fresh Sona Masuri, Basmati, Steam & Raw rice. Directly procured from farmers, milled in our own facility. Wholesale and retail across India." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/a659f3b9-12c9-4215-910d-66f4c7259fe8" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/a659f3b9-12c9-4215-910d-66f4c7259fe8" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

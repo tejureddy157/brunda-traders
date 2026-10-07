@@ -83,6 +83,16 @@
   --shadow-gold: 0 22px 60px -18px oklch(0.765 0.128 87 / 0.55);
   --transition-smooth: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --whatsapp: oklch(0.70 0.19 151);
+  --whatsapp-foreground: oklch(0.99 0 0);
+  --product-shadow: 0 8px 10px color-mix(in oklab, var(--primary) 16%, transparent);
+  --admin-background: oklch(0.16 0.012 165);
+  --admin-surface: oklch(0.21 0.012 165);
+  --admin-foreground: oklch(0.96 0.008 165);
+  --admin-muted: oklch(0.68 0.014 165);
+  --admin-border: oklch(0.32 0.012 165);
+  --admin-accent: oklch(0.77 0.14 160);
+  --admin-overlay: oklch(0.08 0.01 165 / 0.7);
 }
 
 .dark {
@@ -110,13 +120,13 @@
     background-image: url("./assets/wheat-pattern.svg");
     background-size: 440px 480px;
     background-repeat: repeat;
-    background-attachment: fixed;
+    background-attachment: scroll;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.025em; }
+  h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: 0; }
   ::selection { background: var(--gold); color: var(--gold-foreground); }
   /* Premium scrollbar */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -399,3 +409,55 @@
 @keyframes reviews-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 .animate-reviews-down { animation: reviews-down 40s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-reviews-down { animation: none; } }
+
+/* Rice wallpaper follows every storefront section, including the home wrapper. */
+.storefront-home { background: transparent; }
+.product-stage { background: transparent; }
+.product-bag { filter: drop-shadow(var(--product-shadow)); }
+.home-hero { min-height: min(820px, calc(100svh - 120px)); }
+.journey-stage { scroll-margin-top: 80px; }
+.journey-wrap { height: auto; }
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .journey-wrap { height: 370vh; }
+  .journey-stage { position: sticky; top: 64px; min-height: calc(100svh - 64px); }
+}
+@keyframes advantages-left { to { transform: translateX(-50%); } }
+.advantage-track { animation: advantages-left 50s linear infinite; }
+.advantage-window:hover .advantage-track { animation-play-state: paused; }
+
+.admin-shell { background: var(--admin-background); color: var(--admin-foreground); min-height: 100dvh; }
+.admin-sidebar { display: flex; flex-direction: column; height: 100dvh; background: var(--admin-surface); border-color: var(--admin-border); }
+.admin-sidebar nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+.admin-sidebar-footer { flex-shrink: 0; background: var(--admin-surface); border-color: var(--admin-border); }
+.admin-topbar { background: var(--admin-surface); border-color: var(--admin-border); }
+.admin-link { color: var(--admin-muted); border: 1px solid transparent; }
+.admin-link:hover { background: var(--admin-background); color: var(--admin-foreground); }
+.admin-link-active { color: var(--admin-accent); border-color: var(--admin-accent); background: var(--admin-background); }
+.admin-backdrop { background: var(--admin-overlay); }
+.admin-shell main { animation: none; overflow: visible; }
+.admin-shell .overflow-x-auto { max-width: 100%; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.admin-shell table { min-width: 680px; }
+.admin-shell .recharts-wrapper { touch-action: pan-y; }
+.admin-shell h1, .admin-shell h2, .admin-shell h3 { font-family: var(--font-sans); }
+@media (max-width: 767px) {
+  main section { animation: none !important; }
+  .storefront-home section:not(.home-hero) { padding-top: 40px; padding-bottom: 40px; }
+  .storefront-home section .mb-14, .storefront-home section .mb-12 { margin-bottom: 24px; }
+  .storefront-home h2 { font-size: 32px; }
+  .storefront-home .gap-16 { gap: 32px; }
+  .home-hero h1 { font-size: 42px; }
+  .home-hero .mb-8 { margin-bottom: 20px; }
+  .home-hero p { font-size: 16px; }
+  .home-hero .tracking-widest { letter-spacing: 0; }
+  .admin-shell { overflow-x: clip; }
+  .admin-shell main { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .admin-shell main > .grid > div { min-width: 0; }
+  .admin-shell .text-2xl { font-size: 20px; overflow-wrap: anywhere; }
+  .glass-card { backdrop-filter: none; background: var(--card); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advantage-track { animation: none; width: auto; }
+  .advantage-track > div:first-child { flex-wrap: wrap; padding-right: 0; }
+  .advantage-track > div[aria-hidden="true"] { display: none; }
+  .animate-reviews-down { transform: none; }
+}
