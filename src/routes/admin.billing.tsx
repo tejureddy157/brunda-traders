@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,7 +10,7 @@ import { Receipt, Plus, Trash2, IndianRupee, TrendingUp, ShoppingBag } from "luc
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/billing")({
-  head: () => ({ meta: [{ title: "Billing & Daily Sales — Admin" }] }),
+  head: () => pageHead('Billing & Daily Sales — Brunda Traders Admin', 'Manage billing for Brunda Traders through the secure owner portal.', true),
   component: BillingPage,
 });
 

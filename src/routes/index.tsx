@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -29,14 +30,7 @@ import heroMobile from "@/assets/hero-paddy-mobile.webp";
 
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "M/s Brunda Traders — Premium Rice from Karnataka Farmers" },
-      { name: "description", content: "Bullet Brand, Brunda Bullet, Life Line, Brunda Gold — premium Sona Masoori and Kolam Jeera rice. Farm to family, FSSAI certified, trusted by 50,000+ families across Karnataka." },
-      { property: "og:title", content: "M/s Brunda Traders — Premium Rice from Karnataka Farmers" },
-      { property: "og:description", content: "Farm-fresh Sona Masoori and Kolam Jeera rice. Wholesale and retail across Karnataka." },
-    ],
-  }),
+  head: () => pageHead('M/s Brunda Traders — Premium Rice from Karnataka Farmers', 'Bullet Brand, Brunda Bullet, Life Line, Brunda Gold — premium Sona Masoori and Kolam Jeera rice. Farm to family, FSSAI certified, trusted by 50,000+ families across Karnataka.'),
   component: Home,
 });
 

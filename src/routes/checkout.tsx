@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
@@ -5,7 +6,7 @@ import { toast } from "sonner";
 import { inr, useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout — Brunda Traders" }] }),
+  head: () => pageHead('Checkout — Brunda Traders', 'Send your Brunda Traders rice order and delivery details through WhatsApp.'),
   component: Checkout,
 });
 

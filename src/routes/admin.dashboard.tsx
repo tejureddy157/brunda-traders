@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,7 +15,7 @@ import {
 import { inr } from "@/lib/cart";
 
 export const Route = createFileRoute("/admin/dashboard")({
-  head: () => ({ meta: [{ title: "Admin Dashboard — Brunda Traders" }] }),
+  head: () => pageHead('Admin Dashboard — Brunda Traders', 'Manage dashboard for Brunda Traders through the secure owner portal.', true),
   component: Dashboard,
 });
 

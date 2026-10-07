@@ -461,3 +461,6 @@
   .advantage-track > div[aria-hidden="true"] { display: none; }
   .animate-reviews-down { transform: none; }
 }
+
+.whatsapp-fab { background: var(--whatsapp); color: var(--whatsapp-foreground); }
+@media (min-width: 768px) { .storefront-home section:not(.home-hero):not(.journey-stage) { padding-top: 64px; padding-bottom: 64px; } }
