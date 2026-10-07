@@ -1,17 +1,11 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import cleaning from "@/assets/process-cleaning.webp";
 import drying from "@/assets/process-drying.webp";
 import quality from "@/assets/process-quality.webp";
 
 export const Route = createFileRoute("/processing")({
-  head: () => ({
-    meta: [
-      { title: "Rice Processing — From Paddy to Pack | Brunda Traders" },
-      { name: "description", content: "See how we transform farm-fresh paddy into premium rice — cleaning, drying, milling, grading, quality check, and packaging." },
-      { property: "og:url", content: "/processing" },
-    ],
-    links: [{ rel: "canonical", href: "/processing" }],
-  }),
+  head: () => pageHead('Rice Processing — From Paddy to Pack | Brunda Traders', 'See how we transform farm-fresh paddy into premium rice — cleaning, drying, milling, grading, quality check, and packaging.'),
   component: Processing,
 });
 
@@ -30,7 +24,7 @@ function Processing() {
   return (
     <div>
       <section className="bg-cream/35 border-b border-border">
-        <div className="container-page py-16 max-w-3xl">
+        <div className="container-page py-8 md:py-10 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Our Process</p>
           <h1 className="text-3xl md:text-5xl font-bold">From paddy to your plate — every step in-house</h1>
         </div>

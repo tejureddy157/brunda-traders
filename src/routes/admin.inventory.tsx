@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,7 +8,7 @@ import { Boxes, Search, Plus, Minus, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/inventory")({
-  head: () => ({ meta: [{ title: "Inventory — Admin" }] }),
+  head: () => pageHead('Inventory — Brunda Traders Admin', 'Manage inventory for Brunda Traders through the secure owner portal.', true),
   component: InventoryPage,
 });
 

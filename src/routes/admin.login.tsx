@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,7 +7,7 @@ import { toast } from "sonner";
 import { Shield, Lock } from "lucide-react";
 
 export const Route = createFileRoute("/admin/login")({
-  head: () => ({ meta: [{ title: "Admin Login — Brunda Traders" }] }),
+  head: () => pageHead('Admin Login — Brunda Traders', 'Manage login for Brunda Traders through the secure owner portal.', true),
   component: AdminLogin,
 });
 

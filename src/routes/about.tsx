@@ -1,17 +1,11 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import farmers from "@/assets/about-farmers.webp";
 import mill from "@/assets/rice-mill.webp";
 import { Sprout, Factory, ShieldCheck, Package, Truck } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us — M/s Brunda Traders" },
-      { name: "description", content: "Trusted rice trading and milling. Direct farm procurement, modern facility, transparent quality." },
-      { property: "og:url", content: "/about" },
-    ],
-    links: [{ rel: "canonical", href: "/about" }],
-  }),
+  head: () => pageHead('About Us — M/s Brunda Traders', 'Trusted rice trading and milling. Direct farm procurement, modern facility, transparent quality.'),
   component: About,
 });
 
@@ -29,11 +23,11 @@ function About() {
       <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-8 md:py-10 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Our Story</p>
-          <h1 className="text-4xl md:text-6xl font-bold text-balance">Two decades of trust, one grain at a time</h1>
+          <h1 className="text-3xl md:text-5xl font-bold text-balance">Two decades of trust, one grain at a time</h1>
         </div>
       </section>
 
-      <section className="container-page py-20 grid lg:grid-cols-2 gap-12 items-center">
+      <section className="container-page py-10 md:py-16 grid lg:grid-cols-2 gap-12 items-center">
         <img src={farmers} alt="Farmers in rice field" loading="lazy" width={1280} height={896} className="rounded-2xl shadow-elegant" />
         <div>
           <h2 className="text-3xl md:text-4xl font-bold mb-5">Who we are</h2>
@@ -47,7 +41,7 @@ function About() {
       </section>
 
       <section className="bg-cream/35">
-        <div className="container-page py-20 grid md:grid-cols-3 gap-8">
+        <div className="container-page py-10 md:py-16 grid md:grid-cols-3 gap-8">
           {[
             { title: "Mission", text: "To deliver pure, farm-fresh rice with complete transparency from field to family." },
             { title: "Vision", text: "To be South India's most trusted rice brand, known for quality and reliability." },
@@ -61,7 +55,7 @@ function About() {
         </div>
       </section>
 
-      <section className="container-page py-20">
+      <section className="container-page py-10 md:py-16">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">Our journey, from paddy to plate</h2>
         <div className="grid gap-6 md:grid-cols-5">
           {timeline.map((t, i) => (

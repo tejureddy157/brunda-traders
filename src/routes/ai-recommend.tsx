@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
@@ -6,14 +7,7 @@ import { recommendRice } from "@/lib/ai-recommend.functions";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/ai-recommend")({
-  head: () => ({
-    meta: [
-      { title: "AI Rice Recommender — M/s Brunda Traders" },
-      { name: "description", content: "Tell us what you're cooking and our AI picks the perfect rice from Bullet Brand, Brunda Bullet, Life Line and Brunda Gold." },
-      { property: "og:title", content: "AI Rice Recommender — M/s Brunda Traders" },
-      { property: "og:description", content: "Pick the perfect rice for your dish with our AI-powered sommelier." },
-    ],
-  }),
+  head: () => pageHead('AI Rice Recommender — M/s Brunda Traders', "Tell us what you're cooking and our AI picks the perfect rice from Bullet Brand, Brunda Bullet, Life Line and Brunda Gold."),
   component: Page,
 });
 
@@ -45,10 +39,10 @@ function Page() {
 
   return (
     <div>
-      <section className="bg-gradient-forest text-primary-foreground py-20">
+      <section className="bg-gradient-forest text-primary-foreground py-7 md:py-9">
         <div className="container-page text-center max-w-3xl mx-auto">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">AI Recommendation</p>
-          <h1 className="font-serif text-4xl md:text-6xl font-bold leading-tight flex items-center justify-center gap-3">
+          <h1 className="font-serif text-3xl md:text-5xl font-bold leading-tight flex items-center justify-center gap-3">
             <Sparkles className="h-8 w-8 text-gold" /> What Are You Cooking?
           </h1>
           <p className="mt-5 text-lg text-background/80">Tell us your dish and we'll recommend the perfect rice for the best result.</p>

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import farmers from "@/assets/about-farmers.webp";
 import mill from "@/assets/rice-mill.webp";
@@ -9,14 +10,7 @@ import grains from "@/assets/rice-grains.webp";
 import field from "@/assets/hero-rice-field.webp";
 
 export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Gallery — Brunda Traders Farms, Mill & Facility" },
-      { name: "description", content: "Photo gallery of our rice fields, milling facility, warehouse, and packaging unit." },
-      { property: "og:url", content: "/gallery" },
-    ],
-    links: [{ rel: "canonical", href: "/gallery" }],
-  }),
+  head: () => pageHead('Gallery — Brunda Traders Farms, Mill & Facility', 'Photo gallery of our rice fields, milling facility, warehouse, and packaging unit.'),
   component: Gallery,
 });
 
@@ -35,7 +29,7 @@ function Gallery() {
   return (
     <div>
       <section className="bg-cream/35 border-b border-border">
-        <div className="container-page py-16">
+        <div className="container-page py-8 md:py-10">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Gallery</p>
           <h1 className="text-3xl md:text-5xl font-bold">Inside our world</h1>
         </div>

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, ShoppingCart, Star } from "lucide-react";
@@ -11,14 +12,7 @@ import { toast } from "sonner";
 
 
 export const Route = createFileRoute("/products")({
-  head: () => ({
-    meta: [
-      { title: "Rice Products — M/s Brunda Traders" },
-      { name: "description", content: "Bullet Brand, Brunda Bullet, Life Line, Brunda Gold — premium Sona Masoori and Kolam Jeera rice packs." },
-      { property: "og:title", content: "Rice Products — M/s Brunda Traders" },
-      { property: "og:description", content: "Browse our premium rice brands. Wholesale and retail packs from 5 kg to 50 kg." },
-    ],
-  }),
+  head: () => pageHead('Rice Products — M/s Brunda Traders', 'Bullet Brand, Brunda Bullet, Life Line, Brunda Gold — premium Sona Masoori and Kolam Jeera rice packs.'),
   component: Products,
 });
 
@@ -42,7 +36,7 @@ function Products() {
         <div className="container-page">
           <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-3">Our Catalog</p>
           <h1 className="font-serif text-3xl md:text-5xl font-bold">Premium Rice Brands</h1>
-          <p className="mt-4 text-lg text-background/80 max-w-2xl">Farm-fresh Sona Masoori and Kolam Jeera rice — milled in our own facility, packed with care.</p>
+          <p className="mt-4 text-base text-background/80 max-w-2xl">Farm-fresh Sona Masoori and Kolam Jeera rice — milled in our own facility, packed with care.</p>
         </div>
       </section>
 
@@ -86,8 +80,8 @@ function ProductCard({ p, variants }: { p: YprProduct; variants: Record<string, 
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-serif text-xl font-bold">{p.name}</h3>
-        <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{p.tagline}</p>
+        <h3 className="font-serif text-xl font-bold min-h-14">{p.name}</h3>
+        <p className="text-sm text-muted-foreground line-clamp-2 min-h-10 mt-1">{p.tagline}</p>
         <div className="flex items-center gap-1 mt-2 text-gold">
           {[...Array(5)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
           <span className="text-xs text-muted-foreground ml-1">({p.rating})</span>
@@ -95,7 +89,7 @@ function ProductCard({ p, variants }: { p: YprProduct; variants: Record<string, 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {p.features.slice(0, 3).map((f) => <span key={f} className="text-[10px] font-medium px-2 py-1 rounded-full bg-secondary/50 text-primary">{f}</span>)}
         </div>
-        <div className="mt-4">
+        <div className="mt-auto pt-4">
           <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Choose Pack Size</div>
           <div className="grid grid-cols-3 gap-1.5">
             {options.map((o) => (

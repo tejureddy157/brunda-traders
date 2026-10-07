@@ -1,9 +1,10 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { inr, useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "Your Cart — Brunda Traders" }] }),
+  head: () => pageHead('Your Cart — Brunda Traders', 'Review your selected Brunda Traders rice bags, quantities and prices.'),
   component: Cart,
 });
 

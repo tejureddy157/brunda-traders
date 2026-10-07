@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,7 +12,7 @@ import { optimizeProductImage } from "@/lib/product-image";
 import { streamImage } from "@/lib/stream-image";
 
 export const Route = createFileRoute("/admin/products")({
-  head: () => ({ meta: [{ title: "Products — Admin" }] }),
+  head: () => pageHead('Products — Brunda Traders Admin', 'Manage products for Brunda Traders through the secure owner portal.', true),
   component: ProductsPage,
 });
 

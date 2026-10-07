@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,7 +9,7 @@ import { toast } from "sonner";
 import { inr } from "@/lib/cart";
 
 export const Route = createFileRoute("/admin/orders")({
-  head: () => ({ meta: [{ title: "Orders & Customers — Admin" }] }),
+  head: () => pageHead('Orders & Customers — Brunda Traders Admin', 'Manage orders for Brunda Traders through the secure owner portal.', true),
   component: OrdersPage,
 });
 

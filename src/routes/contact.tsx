@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
@@ -6,14 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us — M/s Brunda Traders" },
-      { name: "description", content: "Get in touch for wholesale rice orders, bulk inquiries, or retail purchases. Bellary, Karnataka." },
-      { property: "og:url", content: "/contact" },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
+  head: () => pageHead('Contact Us — M/s Brunda Traders', 'Get in touch for wholesale rice orders, bulk inquiries, or retail purchases. Bellary, Karnataka.'),
   component: Contact,
 });
 
@@ -44,7 +38,7 @@ function Contact() {
   return (
     <div>
       <section className="bg-cream/35 border-b border-border">
-        <div className="container-page py-16">
+        <div className="container-page py-8 md:py-10">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Get in touch</p>
           <h1 className="text-3xl md:text-5xl font-bold">Let's talk rice</h1>
         </div>
