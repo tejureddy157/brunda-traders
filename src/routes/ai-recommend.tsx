@@ -39,17 +39,16 @@ function Page() {
 
   return (
     <div>
-      <section className="bg-gradient-forest text-primary-foreground py-7 md:py-9">
-        <div className="container-page text-center max-w-3xl mx-auto">
-          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-4">AI Recommendation</p>
-          <h1 className="font-serif text-3xl md:text-5xl font-bold leading-tight flex items-center justify-center gap-3">
-            <Sparkles className="h-8 w-8 text-gold" /> What Are You Cooking?
+      <section className="container-page pt-7 pb-3 max-w-3xl mx-auto">
+        <div>
+          <h1 className="font-serif text-2xl md:text-3xl font-bold text-primary flex items-center gap-3">
+            <Sparkles className="h-6 w-6 shrink-0 text-gold" /> AI Rice Recommend
           </h1>
-          <p className="mt-5 text-lg text-background/80">Tell us your dish and we'll recommend the perfect rice for the best result.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Find the right rice for your dish.</p>
         </div>
       </section>
 
-      <section className="container-page py-16 max-w-3xl mx-auto">
+      <section className="container-page pt-5 pb-8 max-w-3xl mx-auto">
         <form onSubmit={submit} className="bg-card border border-border rounded-3xl p-8 shadow-soft space-y-5">
           <div>
             <label className="text-sm font-semibold">Dish you're cooking</label>

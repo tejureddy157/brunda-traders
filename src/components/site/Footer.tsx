@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, ShieldCheck, Lock } from "lucide-react";
+import { Phone, Mail, MapPin, LogIn } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "./Logo";
+import { Button } from "@/components/ui/button";
 
 /**
  * Discreet owner entry point. The link is only a convenience — the real gate is
@@ -34,26 +35,13 @@ function OwnerLink() {
     };
   }, []);
 
-  if (isAdmin) {
-    return (
-      <Link
-        to="/admin/dashboard"
-        className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-3 py-1 text-gold hover:bg-gold/10 transition"
-      >
-        <ShieldCheck className="h-3.5 w-3.5" /> Admin Portal
-      </Link>
-    );
-  }
-
   return (
-    <Link
-      to="/admin/login"
-      rel="nofollow"
-      aria-label="Owner and staff login"
-      className="inline-flex items-center gap-1.5 text-background/30 hover:text-gold transition"
-    >
-      <Lock className="h-3 w-3" /> Owner Login
-    </Link>
+    <Button asChild variant="ghost" size="icon" className="text-background/70 hover:text-gold hover:bg-background/10">
+      <Link to={isAdmin ? "/admin/dashboard" : "/admin/login"} rel="nofollow"
+        aria-label={isAdmin ? "Admin portal" : "Owner login"} title={isAdmin ? "Admin portal" : "Owner login"}>
+        <LogIn aria-hidden className="h-4 w-4" />
+      </Link>
+    </Button>
   );
 }
 
@@ -67,7 +55,7 @@ export function Footer() {
   }));
 
   return (
-    <footer className="relative bg-gradient-forest text-background mt-24 overflow-hidden">
+    <footer className="relative bg-gradient-forest text-background mt-8 overflow-hidden">
       {/* Night sky: moon, stars, soft glow */}
       <div aria-hidden className="absolute inset-0 pointer-events-none">
         <div className="absolute right-[8%] top-10 h-16 w-16 rounded-full bg-[color:var(--gold)]/80 blur-[1px] shadow-gold animate-float" />
@@ -83,20 +71,20 @@ export function Footer() {
 
 
 
-      <div className="container-page py-16 grid gap-10 md:grid-cols-4 relative">
+      <div className="container-page py-6 grid gap-5 md:grid-cols-4 relative">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-3 mb-4">
-            <Logo className="h-12 w-12" />
-            <h3 className="font-serif text-2xl text-gold">M/s Brunda Traders</h3>
+          <div className="flex items-center gap-2 mb-2">
+            <Logo className="h-9 w-9 shrink-0" />
+            <h3 className="font-serif text-xl text-gold">M/s Brunda Traders</h3>
           </div>
-          <p className="text-sm text-background/70 max-w-md leading-relaxed">
+          <p className="text-xs text-background/70 max-w-md leading-relaxed">
             Farm-fresh rice directly from our fields, milled in our own facility, and delivered to wholesalers and families across India.
           </p>
         </div>
 
         <div>
           <h4 className="font-semibold mb-3 text-xs tracking-luxe text-gold">Quick Links</h4>
-          <ul className="space-y-2 text-sm text-background/80">
+          <ul className="space-y-1.5 text-xs text-background/80">
             <li><Link to="/products" className="hover:text-gold transition-smooth">Products</Link></li>
             <li><Link to="/about" className="hover:text-gold transition-smooth">About Us</Link></li>
             <li><Link to="/processing" className="hover:text-gold transition-smooth">Our Process</Link></li>
@@ -105,7 +93,7 @@ export function Footer() {
         </div>
         <div>
           <h4 className="font-semibold mb-3 text-xs tracking-luxe text-gold">Contact</h4>
-          <ul className="space-y-3 text-sm text-background/80">
+          <ul className="space-y-2 text-xs text-background/80">
             <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 mt-0.5" /><a href="tel:+919071108591">+91 90711 08591</a></li>
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 mt-0.5" /><a href="mailto:tejaswinireddy157@gmail.com" className="break-all">tejaswinireddy157@gmail.com</a></li>
             <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 mt-0.5" /><span>Reddy Street, B.D. Halli, Bellary, Karnataka, India</span></li>
@@ -113,7 +101,7 @@ export function Footer() {
         </div>
       </div>
       <div className="rule-gold relative" />
-      <div className="relative py-6 text-xs text-background/60 container-page flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 text-center">
+      <div className="relative py-2 text-xs text-background/60 container-page flex items-center justify-between gap-3">
         <span>© {new Date().getFullYear()} M/s Brunda Traders. All rights reserved.</span>
         <OwnerLink />
       </div>
