@@ -30,17 +30,14 @@ function Products() {
 
   return (
     <div>
-      <section className="relative bg-gradient-forest text-primary-foreground py-8 md:py-10 overflow-hidden">
-        <div aria-hidden className="absolute inset-0 rice-pattern opacity-60 pointer-events-none" />
-
-        <div className="container-page">
-          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-gold mb-3">Our Catalog</p>
-          <h1 className="font-serif text-3xl md:text-5xl font-bold">Premium Rice Brands</h1>
-          <p className="mt-4 text-base text-background/80 max-w-2xl">Farm-fresh Sona Masoori and Kolam Jeera rice — milled in our own facility, packed with care.</p>
+      <section className="container-page pt-7 pb-3">
+        <div>
+          <h1 className="font-serif text-2xl md:text-3xl font-bold text-primary">Our Rice Products</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Farm-fresh rice, milled and packed with care.</p>
         </div>
       </section>
 
-      <section className="container-page py-12">
+      <section className="container-page pt-5 pb-8">
         <div className="flex flex-wrap items-center gap-4 mb-8">
           <div className="relative flex-1 min-w-[220px] max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 /**
- * Ambient cinematic background: drifting golden rice grains, light rays,
+ * Ambient cinematic background: light rays,
  * slow clouds and a soft paddy gradient. Fixed, non-interactive, GPU-only.
  */
 export function AmbientField() {
@@ -11,19 +11,6 @@ export function AmbientField() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setOn(true);
   }, []);
-
-  const grains = useMemo(
-    () =>
-      Array.from({ length: 22 }).map((_, i) => ({
-        left: (i * 37 + 11) % 100,
-        delay: (i * 1.7) % 18,
-        dur: 16 + ((i * 3) % 12),
-        size: 5 + (i % 4) * 2,
-        dx: ((i % 5) - 2) * 26,
-        rot: (i * 33) % 180,
-      })),
-    [],
-  );
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
@@ -60,26 +47,6 @@ export function AmbientField() {
               opacity: 0.5,
               animationDuration: `${90 + i * 45}s`,
               animationDelay: `${i * -30}s`,
-            }}
-          />
-        ))}
-      {/* Floating rice grains */}
-      {on &&
-        grains.map((g, i) => (
-          <span
-            key={i}
-            className="absolute bottom-[-8vh] block animate-grain-drift"
-            style={{
-              left: `${g.left}%`,
-              width: `${g.size * 2}px`,
-              height: `${g.size}px`,
-              borderRadius: "999px",
-              background: "var(--gradient-gold)",
-              opacity: 0,
-              transform: `rotate(${g.rot}deg)`,
-              animationDuration: `${g.dur}s`,
-              animationDelay: `${g.delay}s`,
-              ["--dx" as string]: `${g.dx}px`,
             }}
           />
         ))}

@@ -36,7 +36,7 @@ type Product = {
 
 type Pack = { id?: string; weight_kg: number; price_inr: number; mrp_inr: number; active: boolean; _delete?: boolean };
 
-type Draft = Partial<Product> & { packs: Pack[] };
+type Draft = Partial<Product> & { packs: Pack[]; sourceImage?: string; imagePending?: boolean; imageError?: string };
 
 const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -122,7 +122,7 @@ function ProductsPage() {
     const { data: signed, error: sErr } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
     setUploading(false);
     if (sErr || !signed) return toast.error(sErr?.message ?? "Could not read uploaded image");
-    setEditing((d) => (d ? { ...d, image_url: signed.signedUrl } : d));
+    setEditing((d) => (d ? { ...d, sourceImage: signed.signedUrl, imagePending: true, imageError: undefined } : d));
     toast.success("Image uploaded — creating realistic 3D bag…");
     autoFill(signed.signedUrl);
     void render3d(new File([optimized], "bag.webp", { type: "image/webp" }));
@@ -150,10 +150,12 @@ function ProductsPage() {
       if (error) throw error;
       const { data: signed } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
       if (!signed) throw new Error("Could not save the 3D image");
-      setEditing((d) => (d ? { ...d, image_url: signed.signedUrl } : d));
+      setEditing((d) => (d ? { ...d, image_url: signed.signedUrl, sourceImage: undefined, imagePending: false, imageError: undefined } : d));
       toast.success("3D bag ready — save the product to publish it");
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "3D conversion failed — original photo kept");
+      const message = e instanceof Error ? e.message : "3D conversion failed";
+      setEditing((d) => d ? { ...d, imagePending: true, imageError: message } : d);
+      toast.error(message);
     } finally {
       setRendering(false);
       setRenderPreview(null);
@@ -188,6 +190,7 @@ function ProductsPage() {
 
   const onSave = async () => {
     if (!editing) return;
+    if (rendering || uploading || editing.imagePending) return toast.error("A finished background-free bag image is required before saving");
     const packs = editing.packs.filter((p) => !p._delete && p.weight_kg > 0);
     if (!editing.name?.trim()) return toast.error("Product name is required");
     if (!editing.image_url) return toast.error("Please add a product image");
@@ -356,8 +359,8 @@ function ProductsPage() {
               <Field label="Product photo *">
                 <div className="flex items-start gap-4">
                   <div className="h-28 w-28 shrink-0 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center">
-                    {editing.image_url
-                      ? <img src={renderPreview ?? editing.image_url} alt="Product preview" className={`h-full w-full object-contain transition-[filter] ${renderPreview ? "blur-xl" : "blur-0"}`} />
+                    {renderPreview || editing.sourceImage || editing.image_url
+                      ? <img src={renderPreview ?? editing.sourceImage ?? editing.image_url} alt="Product preview" className={`h-full w-full object-contain transition-[filter] ${renderPreview ? "blur-xl" : "blur-0"}`} />
                       : <Package className="h-7 w-7 text-zinc-700" />}
                   </div>
                   <div className="space-y-2">
@@ -371,6 +374,7 @@ function ProductsPage() {
                       <Sparkles className="h-4 w-4" /> {aiBusy ? "Reading image…" : "Generate name & description"}
                     </button>
                     {rendering && <p className="text-xs text-amber-300 animate-pulse">Creating realistic 3D bag (about 30–60s)…</p>}
+                    {editing.imageError && <p role="alert" className="text-xs text-destructive">{editing.imageError}</p>}
                     <p className="text-xs text-zinc-500 max-w-xs">Upload a flat bag photo — it is turned into a realistic 3D bag automatically, and the name, category and description are filled in automatically from the pack.</p>
                   </div>
                 </div>
@@ -441,7 +445,7 @@ function ProductsPage() {
 
             <div className="flex items-center justify-end gap-2 p-5 border-t border-zinc-800">
               <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800">Cancel</button>
-              <button onClick={onSave} disabled={saving || rendering || uploading || aiBusy} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
+              <button onClick={onSave} disabled={saving || rendering || uploading || aiBusy || editing.imagePending} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
                 {saving ? "Saving…" : editing.id ? "Save Changes" : "Create Product"}
               </button>
             </div>
