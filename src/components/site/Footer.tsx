@@ -103,7 +103,7 @@ export function Footer() {
       <div className="rule-gold relative" />
       <div className="relative py-2 text-xs text-background/60 container-page flex items-center justify-between gap-3">
         <span>© {new Date().getFullYear()} M/s Brunda Traders. All rights reserved.</span>
-        <OwnerLink />
+        <div className="shrink-0 mr-16"><OwnerLink /></div>
       </div>
 
     </footer>
