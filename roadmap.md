@@ -7,6 +7,6 @@
 - [x] Verify storefront and authenticated admin flows.
 
 # Compact storefront refresh
-- [ ] Remove rising grains and simplify Products, Bulk Calculator and AI Recommend headings.
-- [ ] Reduce footer, use icon-only owner login and refresh the rice logo.
-- [ ] Prevent unconverted uploads from publishing; verify headings and upload flow.
+- [x] Remove rising grains and simplify Products, Bulk Calculator and AI Recommend headings.
+- [x] Reduce footer, use icon-only owner login and refresh the rice logo.
+- [x] Prevent unconverted uploads from publishing; verify headings and upload flow.
