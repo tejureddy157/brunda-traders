@@ -19,7 +19,7 @@ export function AmbientField() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(120% 80% at 50% 118%, color-mix(in oklab, var(--primary) 22%, transparent) 0%, transparent 60%), radial-gradient(70% 50% at 88% -8%, color-mix(in oklab, var(--gold) 20%, transparent) 0%, transparent 65%)",
+            "radial-gradient(120% 80% at 50% 118%, color-mix(in oklab, var(--primary) 5%, transparent) 0%, transparent 60%), radial-gradient(70% 50% at 88% -8%, color-mix(in oklab, var(--gold) 5%, transparent) 0%, transparent 65%)",
         }}
       />
       {/* Light rays */}

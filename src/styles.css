@@ -86,6 +86,7 @@
   --whatsapp: oklch(0.70 0.19 151);
   --whatsapp-foreground: oklch(0.99 0 0);
   --product-shadow: 0 8px 10px color-mix(in oklab, var(--primary) 16%, transparent);
+  --leaf-wallpaper: color-mix(in oklab, var(--primary) 7%, transparent);
   --admin-background: oklch(0.16 0.012 165);
   --admin-surface: oklch(0.21 0.012 165);
   --admin-foreground: oklch(0.96 0.008 165);
@@ -117,16 +118,25 @@
   }
   body {
     background-color: var(--color-background);
-    background-image: url("./assets/wheat-pattern.svg");
-    background-size: 440px 480px;
-    background-repeat: repeat;
-    background-attachment: scroll;
+    isolation: isolate;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: 0; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -40px;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--leaf-wallpaper);
+    mask-image: url("./assets/leaf-pattern.svg");
+    mask-size: 560px 520px;
+    mask-repeat: repeat;
+    animation: leaves-float 22s ease-in-out infinite alternate;
+  }
   ::selection { background: var(--gold); color: var(--gold-foreground); }
   /* Premium scrollbar */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -161,7 +171,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.5;
+    opacity: 0.15;
     background-image:
       radial-gradient(6px 3px at 12% 22%, color-mix(in oklab, var(--gold) 55%, transparent) 60%, transparent 62%),
       radial-gradient(5px 2.5px at 38% 68%, color-mix(in oklab, var(--primary) 30%, transparent) 60%, transparent 62%),
@@ -176,13 +186,17 @@
   /* Soft paddy field wash behind empty sections */
   .paddy-wash {
     background-image:
-      radial-gradient(80% 60% at 8% 0%, color-mix(in oklab, var(--gold) 14%, transparent), transparent 70%),
-      radial-gradient(70% 60% at 100% 100%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%);
+      radial-gradient(80% 60% at 8% 0%, color-mix(in oklab, var(--gold) 5%, transparent), transparent 70%),
+      radial-gradient(70% 60% at 100% 100%, color-mix(in oklab, var(--primary) 4%, transparent), transparent 72%);
   }
 }
 
 
 /* ---------- Motion primitives ---------- */
+@keyframes leaves-float {
+  from { transform: translate3d(-12px, -6px, 0) rotate(-1deg); }
+  to { transform: translate3d(12px, 8px, 0) rotate(1deg); }
+}
 @keyframes fade-in-up {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
@@ -217,6 +231,7 @@
 
 
 @media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
   main section { animation: none !important; }
   .animate-kenburns, .animate-float, .animate-grain-drift, .animate-sway { animation: none !important; }
   html { scroll-behavior: auto; }
