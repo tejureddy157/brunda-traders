@@ -3,6 +3,7 @@ import { ShoppingCart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { Logo } from "./Logo";
+import { Button } from "@/components/ui/button";
 
 
 
@@ -30,17 +31,17 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50">
       <div className="glass-card rounded-none border-x-0 border-t-0 shadow-soft transition-smooth">
-        <div className={`container-page flex items-center justify-between gap-4 transition-smooth ${scrolled ? "h-16" : "h-20"}`}>
-          <Link to="/" className="group flex items-center gap-3 shrink-0">
-            <Logo className="h-11 w-11 shrink-0" />
+        <div className={`container-page grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-3 transition-smooth ${scrolled ? "h-14" : "h-16"}`}>
+          <Link to="/" className="group flex min-w-0 items-center gap-2 lg:shrink-0">
+            <Logo className="h-9 w-9 shrink-0" />
             <div className="leading-tight">
-              <div className="font-serif font-bold text-lg tracking-tight bg-gradient-to-r from-primary via-primary to-[color:var(--gold)] bg-clip-text text-transparent">Brunda Traders</div>
+              <div className="font-serif font-bold text-base truncate bg-gradient-to-r from-primary via-primary to-gold bg-clip-text text-transparent">Brunda Traders</div>
               <div className="text-[9px] font-bold tracking-luxe text-muted-foreground">Premium YPR Rice</div>
             </div>
           </Link>
 
 
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
 
             {nav.map((n) => (
               <Link key={n.to} to={n.to} preload="intent" className="relative text-sm font-medium text-foreground/75 hover:text-primary transition-smooth after:absolute after:left-0 after:-bottom-1.5 after:h-[2px] after:w-full after:origin-right after:scale-x-0 after:bg-gradient-gold after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100"
@@ -51,7 +52,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link to="/cart" className="relative inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-forest text-primary-foreground shadow-soft">
+            <Link to="/cart" className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-gradient-forest text-primary-foreground shadow-soft">
               <ShoppingCart className="h-4 w-4" />
               <span className="text-sm font-semibold">Cart</span>
               {count > 0 && (
@@ -60,9 +61,9 @@ export function Header() {
                 </span>
               )}
             </Link>
-            <button onClick={() => setOpen(!open)} className="lg:hidden p-2 rounded-full hover:bg-secondary transition-smooth" aria-label="Menu">
+            <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} className="lg:hidden" aria-label="Menu" aria-expanded={open}>
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+            </Button>
           </div>
         </div>
         {open && (

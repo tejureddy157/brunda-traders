@@ -40,14 +40,14 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
       <aside
         className={`admin-sidebar ${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 fixed lg:sticky lg:top-0 inset-y-0 left-0 z-40 w-64 shrink-0 border-r transition-transform duration-200 ease-out`}
       >
-        <div className="p-6 border-b border-white/10 flex items-center justify-between gap-2">
+        <div className="p-5 border-b border-border flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 shrink-0 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-700 flex items-center justify-center">
-              <Shield className="h-5 w-5 text-zinc-950" />
+            <div className="h-10 w-10 shrink-0 rounded-lg bg-primary flex items-center justify-center">
+              <Shield className="h-5 w-5 text-primary-foreground" />
             </div>
             <div className="min-w-0">
-              <div className="font-bold text-white truncate">Brunda Admin</div>
-              <div className="text-[10px] uppercase tracking-[0.28em] text-zinc-400">Control Panel</div>
+              <div className="font-bold text-foreground truncate">Brunda Admin</div>
+              <div className="text-[10px] uppercase text-muted-foreground">Control Panel</div>
             </div>
           </div>
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
@@ -74,9 +74,9 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
         </nav>
         <div className="admin-sidebar-footer p-3 border-t">
           <div className="px-3 py-2 mb-2 min-w-0">
-            <div className="text-xs text-zinc-500">Signed in as</div>
-            <div className="text-sm text-white truncate">{admin.email}</div>
-            <div className="text-[10px] uppercase tracking-wider text-teal-400 mt-0.5">{admin.roles[0].replace("_", " ")}</div>
+            <div className="text-xs text-muted-foreground">Signed in as</div>
+            <div className="text-sm text-foreground truncate">{admin.email}</div>
+            <div className="text-[10px] uppercase text-primary mt-0.5">{admin.roles[0].replace("_", " ")}</div>
           </div>
           <Button variant="ghost" onClick={signOut} className="w-full justify-start gap-3">
             <LogOut className="h-4 w-4" /> Sign out
@@ -91,7 +91,7 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
             <Menu className="h-6 w-6" />
           </Button>
           <div className="flex-1" />
-          <a href="/" target="_blank" rel="noreferrer" className="text-xs text-zinc-400 hover:text-white">View site →</a>
+          <a href="/" target="_blank" rel="noreferrer" className="text-xs text-muted-foreground hover:text-primary">View site →</a>
         </header>
         <main className="p-4 lg:p-8 min-w-0">{children}</main>
       </div>

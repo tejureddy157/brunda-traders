@@ -1,4 +1,7 @@
 # Requested improvements
+- [ ] Compact header and expand family story with smaller About photos.
+- [ ] Refresh owner portal palette and restrained motion.
+- [ ] Remove backgrounds from existing bags and validate future transparent conversions.
 - [x] Optimize served pictures and future product uploads.
 - [x] Improve mobile admin scrolling and journey visibility.
 - [x] Consistent background-free product framing and automatic bag conversion.

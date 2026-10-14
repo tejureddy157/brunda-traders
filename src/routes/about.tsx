@@ -5,7 +5,7 @@ import mill from "@/assets/rice-mill.webp";
 import { Sprout, Factory, ShieldCheck, Package, Truck } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead('About Us — M/s Brunda Traders', 'Trusted rice trading and milling. Direct farm procurement, modern facility, transparent quality.'),
+  head: () => pageHead('Our Family Story — M/s Brunda Traders', 'From two young brothers’ determination to rice milling and family-run shops in JP Nagar and Hongasandra, serving South India.'),
   component: About,
 });
 
@@ -23,20 +23,41 @@ function About() {
       <section className="bg-cream/35 border-b border-border">
         <div className="container-page py-8 md:py-10 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Our Story</p>
-          <h1 className="text-3xl md:text-5xl font-bold text-balance">Two decades of trust, one grain at a time</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-balance">Two brothers. One shared dream.</h1>
         </div>
       </section>
 
-      <section className="container-page py-10 md:py-16 grid lg:grid-cols-2 gap-12 items-center">
-        <img src={farmers} alt="Farmers in rice field" loading="lazy" width={1280} height={896} className="rounded-2xl shadow-elegant" />
+      <section className="container-page py-8 md:py-10 grid lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1fr)] gap-8 items-start">
+        <figure className="w-full max-w-sm mx-auto lg:mx-0">
+          <img src={farmers} alt="Farmers tending a rice field" loading="lazy" width={1280} height={896} className="rounded-lg shadow-soft w-full aspect-[4/3] object-cover" />
+          <figcaption className="text-xs text-muted-foreground mt-3">Rooted in hard work. Growing together.</figcaption>
+        </figure>
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-5">Who we are</h2>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-            M/s Brunda Traders directly procures high-quality paddy from farmers and processes it in our own modern rice mill. From procurement, cleaning, milling, grading, polishing, packaging to delivery — every step is handled with strict quality standards.
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">A beginning shaped by hunger and hope</h2>
+          <p className="text-base text-muted-foreground leading-relaxed mb-4">
+            Our story began with two brothers who started working towards a better future while they were still young. Having experienced hunger themselves, they understood the value of a meal and the effort it takes to earn one. That hardship sparked an idea: to build a business that could support their family and grow into something lasting.
           </p>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            We serve both wholesale and retail customers and have built long-term trust through quality products and transparent business practices.
+          <p className="text-base text-muted-foreground leading-relaxed mb-4">
+            The path was not easy. There were many ups and downs, but the brothers kept moving forward together. In time, they opened a fertilizer shop in their hometown, building their business through persistence and hard work.
           </p>
+          <p className="text-base text-muted-foreground leading-relaxed">
+            Their next chapter took them into rice milling, in partnership with other members. What began as a young family’s dream grew into a successful business supplying rice across South India.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-secondary/40 border-y border-border">
+        <div className="container-page py-8 md:py-10 grid md:grid-cols-2 gap-8">
+          <div>
+            <p className="text-sm font-semibold text-primary mb-2">The next generation</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">Our family’s journey continues in Bengaluru</h2>
+            <p className="text-muted-foreground leading-relaxed">Today, our two retail and wholesale shops in Bengaluru are running successfully under the care of the eldest son of our family. He carries forward the brothers’ dedication, serving customers and continuing the business they worked so hard to build.</p>
+          </div>
+          <div className="divide-y divide-border">
+            <div className="py-4"><h3 className="text-xl font-semibold text-primary">JP Nagar</h3><p className="text-sm text-muted-foreground mt-1">Retail & wholesale rice · Bengaluru</p></div>
+            <div className="py-4"><h3 className="text-xl font-semibold text-primary">Hongasandra</h3><p className="text-sm text-muted-foreground mt-1">Retail & wholesale rice · Bengaluru</p></div>
+            <p className="pt-4 text-sm text-muted-foreground">From our hometown to homes and businesses across South India.</p>
+          </div>
         </div>
       </section>
 
@@ -69,8 +90,8 @@ function About() {
         </div>
       </section>
 
-      <section className="container-page pb-20">
-        <img src={mill} alt="Modern rice mill" loading="lazy" width={1280} height={896} className="rounded-2xl shadow-elegant w-full" />
+      <section className="container-page pb-10">
+        <img src={mill} alt="Rice milling facility" loading="lazy" width={1280} height={896} className="rounded-lg shadow-soft w-full max-w-2xl max-h-72 object-cover mx-auto" />
       </section>
     </div>
   );
