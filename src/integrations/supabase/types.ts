@@ -394,10 +394,14 @@ export type Database = {
           description: string
           featured: boolean
           id: string
+          image_last_processed_at: string | null
+          image_processing_error: string | null
+          image_processing_status: string
           image_url: string
           in_stock: boolean
           min_stock_threshold: number
           name: string
+          original_image_url: string | null
           price_inr: number
           sku: string | null
           slug: string
@@ -413,10 +417,14 @@ export type Database = {
           description: string
           featured?: boolean
           id?: string
+          image_last_processed_at?: string | null
+          image_processing_error?: string | null
+          image_processing_status?: string
           image_url: string
           in_stock?: boolean
           min_stock_threshold?: number
           name: string
+          original_image_url?: string | null
           price_inr: number
           sku?: string | null
           slug: string
@@ -432,10 +440,14 @@ export type Database = {
           description?: string
           featured?: boolean
           id?: string
+          image_last_processed_at?: string | null
+          image_processing_error?: string | null
+          image_processing_status?: string
           image_url?: string
           in_stock?: boolean
           min_stock_threshold?: number
           name?: string
+          original_image_url?: string | null
           price_inr?: number
           sku?: string | null
           slug?: string
