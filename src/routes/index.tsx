@@ -81,8 +81,8 @@ function Hero() {
       <picture><source media="(max-width: 767px)" srcSet={heroMobile} /><img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover" width={1920} height={1088} fetchPriority="high" decoding="async" /></picture>
       <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.20_0.05_158)]/55 via-[oklch(0.20_0.05_158)]/35 to-[oklch(0.20_0.05_158)]/85" />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-      <div className="relative container-page py-10 md:py-16 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-dark text-gold text-sm font-medium tracking-[0.14em] uppercase animate-fade-in-up">
+      <div className="relative container-page py-8 md:py-12 text-center max-w-5xl mx-auto">
+        <div className="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full glass-dark text-gold text-sm font-medium tracking-[0.14em] uppercase animate-fade-in-up">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka
         </div>
@@ -91,12 +91,12 @@ function Hero() {
           <br />to Your Family
         </h1>
 
-        <p className="mt-8 text-lg md:text-xl text-background/85 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
+        <p className="mt-5 text-lg md:text-xl text-background/85 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
           Premium rice brands — naturally grown, stone-milled, and packed with care.
           Trusted by <span className="text-gold font-semibold">50,000+ families</span> and{" "}
           <span className="text-gold font-semibold">500+ businesses</span> across Karnataka.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+        <div className="mt-8 flex flex-wrap justify-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
           <a href="#products" className="btn-luxe group inline-flex items-center gap-2 bg-gradient-gold text-gold-foreground font-bold px-8 py-4 rounded-full shadow-gold">
             Shop Premium Rice <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-smooth" />
           </a>
@@ -105,11 +105,11 @@ function Hero() {
           </a>
         </div>
 
-        <div className="mt-10 grid grid-cols-3 md:grid-cols-6 gap-4">
+        <div className="mt-8 grid grid-cols-3 md:grid-cols-6 gap-4">
           {heroStats.map((s) => <StatCounter key={s.l} {...s} />)}
         </div>
 
-        <div className="mt-8 flex flex-col items-center gap-2 text-background/60 animate-fade-in-up">
+        <div className="mt-6 flex flex-col items-center gap-2 text-background/60 animate-fade-in-up">
           <span className="text-[11px] font-semibold tracking-[0.3em] uppercase">Scroll to explore</span>
           <ChevronDown className="h-5 w-5 animate-bounce" />
         </div>

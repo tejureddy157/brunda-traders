@@ -432,7 +432,7 @@
 .storefront-home { background: transparent; }
 .product-stage { background: transparent; }
 .product-bag { filter: drop-shadow(var(--product-shadow)); }
-.home-hero { min-height: min(820px, calc(100svh - 120px)); }
+.home-hero { min-height: min(640px, calc(100svh - 140px)); }
 .journey-stage { scroll-margin-top: 80px; }
 .journey-wrap { height: auto; }
 @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
@@ -496,7 +496,12 @@
   .storefront-home section .mb-14, .storefront-home section .mb-12 { margin-bottom: 24px; }
   .storefront-home h2 { font-size: 32px; }
   .storefront-home .gap-16 { gap: 32px; }
-  .home-hero h1 { font-size: 42px; }
+  .home-hero h1 { font-size: 38px; }
+  .home-hero .container-page { padding-top: 20px; padding-bottom: 20px; }
+  .home-hero p { margin-top: 12px; font-size: 15px; }
+  .home-hero .grid.grid-cols-3 { margin-top: 20px; gap: 10px; }
+  .home-hero .mt-8 { margin-top: 16px; }
+  .home-hero .mt-6 { margin-top: 12px; }
   .home-hero .mb-8 { margin-bottom: 20px; }
   .home-hero p { font-size: 16px; }
   .home-hero .tracking-widest { letter-spacing: 0; }
