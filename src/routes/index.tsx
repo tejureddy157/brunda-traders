@@ -81,7 +81,7 @@ function Hero() {
       <picture><source media="(max-width: 767px)" srcSet={heroMobile} /><img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover" width={1920} height={1088} fetchPriority="high" decoding="async" /></picture>
       <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.20_0.05_158)]/55 via-[oklch(0.20_0.05_158)]/35 to-[oklch(0.20_0.05_158)]/85" />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-      <div className="relative container-page py-10 md:py-16 text-center max-w-5xl mx-auto">
+      <div className="relative container-page py-8 md:py-12 text-center max-w-5xl mx-auto">
         <div className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full glass-dark text-gold text-sm font-medium tracking-[0.14em] uppercase animate-fade-in-up">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka

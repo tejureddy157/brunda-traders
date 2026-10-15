@@ -432,7 +432,7 @@
 .storefront-home { background: transparent; }
 .product-stage { background: transparent; }
 .product-bag { filter: drop-shadow(var(--product-shadow)); }
-.home-hero { min-height: min(820px, calc(100svh - 120px)); }
+.home-hero { min-height: min(640px, calc(100svh - 140px)); }
 .journey-stage { scroll-margin-top: 80px; }
 .journey-wrap { height: auto; }
 @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
