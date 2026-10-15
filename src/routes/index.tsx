@@ -66,8 +66,8 @@ function StatCounter({ n, suffix, icon, l }: { n: number; suffix: string; icon: 
   const display = n < 10 ? v.toFixed(1) : Math.floor(v).toLocaleString("en-IN");
   return (
     <div className="text-center">
-      <div className="text-3xl mb-1">{icon}</div>
-      <div className="font-serif text-2xl md:text-3xl font-bold text-gold">
+      <div className="text-xl mb-0.5">{icon}</div>
+      <div className="font-serif text-lg md:text-2xl font-bold text-gold">
         {display}<span>{suffix}</span>
       </div>
       <div className="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-background/70">{l}</div>
@@ -81,35 +81,35 @@ function Hero() {
       <picture><source media="(max-width: 767px)" srcSet={heroMobile} /><img src={hero} alt="Rice paddy field at sunset in Karnataka" className="absolute inset-0 w-full h-full object-cover" width={1920} height={1088} fetchPriority="high" decoding="async" /></picture>
       <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.20_0.05_158)]/55 via-[oklch(0.20_0.05_158)]/35 to-[oklch(0.20_0.05_158)]/85" />
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-      <div className="relative container-page py-8 md:py-12 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full glass-dark text-gold text-sm font-medium tracking-[0.14em] uppercase animate-fade-in-up">
+      <div className="relative container-page py-5 md:py-7 text-center max-w-5xl mx-auto">
+        <div className="inline-flex items-center gap-2 mb-3 px-4 py-1 rounded-full glass-dark text-gold text-xs font-medium tracking-[0.14em] uppercase animate-fade-in-up">
           <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
           Established 2000 · Ballari, Karnataka
         </div>
-        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-background leading-[1.02] animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+        <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-background leading-[1.02] animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
           From Our <span className="italic text-gold underline decoration-gold/40 underline-offset-8">Farmers</span>
           <br />to Your Family
         </h1>
 
-        <p className="mt-5 text-lg md:text-xl text-background/85 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
+        <p className="mt-3 text-base md:text-lg text-background/85 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
           Premium rice brands — naturally grown, stone-milled, and packed with care.
           Trusted by <span className="text-gold font-semibold">50,000+ families</span> and{" "}
           <span className="text-gold font-semibold">500+ businesses</span> across Karnataka.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-          <a href="#products" className="btn-luxe group inline-flex items-center gap-2 bg-gradient-gold text-gold-foreground font-bold px-8 py-4 rounded-full shadow-gold">
+        <div className="mt-5 flex flex-wrap justify-center gap-3 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+          <a href="#products" className="btn-luxe group inline-flex items-center gap-2 bg-gradient-gold text-gold-foreground font-bold px-6 py-3 rounded-full shadow-gold">
             Shop Premium Rice <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-smooth" />
           </a>
-          <a href="#story" className="btn-luxe inline-flex items-center gap-2 glass-dark text-background font-semibold px-8 py-4 rounded-full">
+          <a href="#story" className="btn-luxe inline-flex items-center gap-2 glass-dark text-background font-semibold px-6 py-3 rounded-full">
             <Play className="h-4 w-4" /> Watch Our Story
           </a>
         </div>
 
-        <div className="mt-8 grid grid-cols-3 md:grid-cols-6 gap-4">
+        <div className="mt-5 grid grid-cols-3 md:grid-cols-6 gap-3">
           {heroStats.map((s) => <StatCounter key={s.l} {...s} />)}
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-2 text-background/60 animate-fade-in-up">
+        <div className="mt-3 flex flex-col items-center gap-1 text-background/60 animate-fade-in-up">
           <span className="text-[11px] font-semibold tracking-[0.3em] uppercase">Scroll to explore</span>
           <ChevronDown className="h-5 w-5 animate-bounce" />
         </div>
