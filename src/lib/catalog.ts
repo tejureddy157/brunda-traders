@@ -59,7 +59,7 @@ function toYpr(row: DbProduct): YprProduct {
     description: row.description,
     weight_kg: Number(row.weight_kg) || base?.weight_kg || 26,
     price_inr: Number(row.price_inr) || base?.price_inr || 0,
-    mrp_inr: base?.mrp_inr ?? Math.round(Number(row.price_inr) * 1.12),
+    mrp_inr: Number(row.price_inr),
     rating: base?.rating ?? 4.8,
     badge: base?.badge ?? (row.featured ? "Featured" : "Premium Quality"),
     features: base?.features ?? ["Fine Quality", "100% Pure", "FSSAI Certified"],
@@ -85,9 +85,11 @@ async function load() {
       .order("weight_kg"),
   ]);
 
-  const products = (prods ?? []).length
-    ? ((prods ?? []) as DbProduct[]).map(toYpr)
-    : fallbackProducts;
+  if (pErr || !prods) {
+    emit({ ...snapshot, loaded: true, error: "We couldn't load the latest products. Please check your connection." });
+    return;
+  }
+  const products = (prods as DbProduct[]).map(toYpr);
 
   const variants: Record<string, PackVariant[]> = {};
   for (const r of (vars ?? []) as PackVariant[]) {
@@ -98,20 +100,22 @@ async function load() {
       mrp_inr: Number(r.mrp_inr),
     });
   }
-  for (const p of products) if (!variants[p.slug]?.length) variants[p.slug] = fallbackVariants(p);
 
   emit({ products, variants, loaded: true });
 }
 
+const OFFLINE = "We couldn't load the latest products. Please check your connection.";
+function safeLoad() { return load().catch(() => emit({ ...snapshot, loaded: true, error: OFFLINE })); }
+
 function scheduleReload() {
   clearTimeout(reloadTimer);
-  reloadTimer = setTimeout(() => { void load(); }, 250);
+  reloadTimer = setTimeout(() => { void safeLoad(); }, 250);
 }
 
 function start() {
   if (started || typeof window === "undefined") return;
   started = true;
-  void load();
+  void safeLoad();
   supabase
     .channel("catalog-sync")
     .on("postgres_changes", { event: "*", schema: "public", table: "products" }, scheduleReload)
