@@ -83,7 +83,7 @@ async function load() {
       .eq("active", true)
       .order("sort_order")
       .order("weight_kg"),
-  ]).catch(() => [{ data: null, error: { message: "offline" } }, { data: null }] as const);
+  ]);
 
   if (pErr || !prods) {
     emit({ ...snapshot, loaded: true, error: "We couldn't load the latest products. Please check your connection." });
@@ -105,15 +105,18 @@ async function load() {
   emit({ products, variants, loaded: true });
 }
 
+const OFFLINE = "We couldn't load the latest products. Please check your connection.";
+function safeLoad() { return load().catch(() => emit({ ...snapshot, loaded: true, error: OFFLINE })); }
+
 function scheduleReload() {
   clearTimeout(reloadTimer);
-  reloadTimer = setTimeout(() => { void load(); }, 250);
+  reloadTimer = setTimeout(() => { void safeLoad(); }, 250);
 }
 
 function start() {
   if (started || typeof window === "undefined") return;
   started = true;
-  void load();
+  void safeLoad();
   supabase
     .channel("catalog-sync")
     .on("postgres_changes", { event: "*", schema: "public", table: "products" }, scheduleReload)
