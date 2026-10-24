@@ -83,11 +83,13 @@ async function load() {
       .eq("active", true)
       .order("sort_order")
       .order("weight_kg"),
-  ]);
+  ]).catch(() => [{ data: null, error: { message: "offline" } }, { data: null }] as const);
 
-  const products = (prods ?? []).length
-    ? ((prods ?? []) as DbProduct[]).map(toYpr)
-    : fallbackProducts;
+  if (pErr || !prods) {
+    emit({ ...snapshot, loaded: true, error: "We couldn't load the latest products. Please check your connection." });
+    return;
+  }
+  const products = (prods as DbProduct[]).map(toYpr);
 
   const variants: Record<string, PackVariant[]> = {};
   for (const r of (vars ?? []) as PackVariant[]) {
