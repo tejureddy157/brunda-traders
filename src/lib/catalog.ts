@@ -59,7 +59,7 @@ function toYpr(row: DbProduct): YprProduct {
     description: row.description,
     weight_kg: Number(row.weight_kg) || base?.weight_kg || 26,
     price_inr: Number(row.price_inr) || base?.price_inr || 0,
-    mrp_inr: base?.mrp_inr ?? Math.round(Number(row.price_inr) * 1.12),
+    mrp_inr: Number(row.price_inr),
     rating: base?.rating ?? 4.8,
     badge: base?.badge ?? (row.featured ? "Featured" : "Premium Quality"),
     features: base?.features ?? ["Fine Quality", "100% Pure", "FSSAI Certified"],
@@ -100,7 +100,6 @@ async function load() {
       mrp_inr: Number(r.mrp_inr),
     });
   }
-  for (const p of products) if (!variants[p.slug]?.length) variants[p.slug] = fallbackVariants(p);
 
   emit({ products, variants, loaded: true });
 }

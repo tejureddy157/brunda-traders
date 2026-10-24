@@ -19,7 +19,9 @@ export function fallbackVariants(p: YprProduct): PackVariant[] {
 
 export function variantsFor(map: Record<string, PackVariant[]>, p: YprProduct): PackVariant[] {
   const rows = map[p.slug];
-  return rows && rows.length ? rows : fallbackVariants(p);
+  if (rows && rows.length) return rows;
+  // Only the product's own configured pack — never invented sizes or prices.
+  return [{ product_slug: p.slug, weight_kg: p.weight_kg, price_inr: p.price_inr, mrp_inr: p.price_inr }];
 }
 
 export const perKg = (v: PackVariant) => Math.round(v.price_inr / v.weight_kg);
