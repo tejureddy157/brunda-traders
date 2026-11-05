@@ -15,6 +15,8 @@ export type Catalog = {
   products: YprProduct[];
   variants: Record<string, PackVariant[]>;
   loaded: boolean;
+  /** Human-readable load failure message, shown with a retry button. */
+  error?: string;
 };
 
 type DbProduct = {
@@ -70,7 +72,7 @@ function toYpr(row: DbProduct): YprProduct {
 }
 
 async function load() {
-  const [{ data: prods }, { data: vars }] = await Promise.all([
+  const [{ data: prods, error: pErr }, { data: vars }] = await Promise.all([
     supabase
       .from("products")
       .select("id,slug,name,category,description,image_url,weight_kg,price_inr,featured,in_stock,status,sort_order")
@@ -106,6 +108,11 @@ async function load() {
 
 const OFFLINE = "We couldn't load the latest products. Please check your connection.";
 function safeLoad() { return load().catch(() => emit({ ...snapshot, loaded: true, error: OFFLINE })); }
+
+/** Manual retry for a failed load (used by the storefront error banner). */
+export async function reloadCatalog() {
+  await safeLoad();
+}
 
 function scheduleReload() {
   clearTimeout(reloadTimer);
