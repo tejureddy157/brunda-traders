@@ -26,16 +26,16 @@ export function ProductCard({ p, options, onOpen, index }: { p: YprProduct; opti
       style={{ animationDelay: `${Math.min(index, 8) * 50}ms` }}
     >
       <button type="button" onClick={onOpen} aria-label={`View ${p.name}`} className="absolute inset-0 z-0 rounded-[20px] focus-visible:outline-2 focus-visible:outline-ring" />
-      <div className="pointer-events-none relative aspect-[4/5] bg-secondary/40">
+      <div className="pointer-events-none relative aspect-square bg-gradient-to-b from-secondary/30 to-card">
         <ProductShot src={imageFor(p)} alt={p.name} className="absolute inset-0 product-card-img" />
-        <div className="absolute left-3 top-3 flex flex-col gap-1.5">
+        <div className="absolute left-3 top-3 z-20 flex flex-col gap-1.5">
           {p.featured && <span className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">Featured</span>}
           {out && <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Out of stock</span>}
         </div>
-        {off && <span className="absolute right-3 top-3 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-gold-foreground">-{off}%</span>}
+        {off && <span className="absolute right-3 top-3 z-20 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-gold-foreground">-{off}%</span>}
       </div>
       <div className="pointer-events-none relative flex flex-1 flex-col p-4">
-        <h3 className="font-serif text-lg font-semibold leading-snug text-foreground line-clamp-2 min-h-[3.1rem]">{p.name}</h3>
+        <h3 className="font-serif text-lg font-semibold leading-snug text-foreground line-clamp-2 min-h-[2.8rem]">{p.name}</h3>
         <p className="mt-0.5 text-xs text-muted-foreground line-clamp-1">{p.category}</p>
         <p className="mt-2 text-[11px] font-medium text-muted-foreground line-clamp-1">
           {options.map((o) => `${o.weight_kg} kg`).join(" · ")}
@@ -63,7 +63,7 @@ export function ProductCard({ p, options, onOpen, index }: { p: YprProduct; opti
 export function ProductCardSkeleton() {
   return (
     <div className="flex flex-col overflow-hidden rounded-[20px] border border-gold/20 bg-card">
-      <div className="aspect-[4/5] animate-pulse bg-secondary/60" />
+      <div className="aspect-square animate-pulse bg-secondary/60" />
       <div className="space-y-2 p-4">
         <div className="h-5 w-3/4 animate-pulse rounded bg-secondary" />
         <div className="h-3 w-1/2 animate-pulse rounded bg-secondary" />

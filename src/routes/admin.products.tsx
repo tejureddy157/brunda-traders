@@ -188,9 +188,11 @@ function ProductsPage() {
 
   /* ---------- save ---------- */
 
-  const onSave = async () => {
+  const onSave = async (target: "draft" | "active" = "active") => {
     if (!editing) return;
-    if (rendering || uploading || editing.imagePending) return toast.error("A finished background-free bag image is required before saving");
+    if (rendering || uploading) return toast.error("Please wait for the image to finish processing");
+    if (target === "active" && editing.imagePending) return toast.error("A finished background-free bag image is required before publishing");
+    if (target === "draft" && editing.imagePending && editing.sourceImage) editing.image_url = editing.image_url || editing.sourceImage;
     const packs = editing.packs.filter((p) => !p._delete && p.weight_kg > 0);
     if (!editing.name?.trim()) return toast.error("Product name is required");
     if (!editing.image_url) return toast.error("Please add a product image");
@@ -213,7 +215,7 @@ function ProductsPage() {
       min_stock_threshold: Number(editing.min_stock_threshold ?? 10),
       in_stock: Boolean(editing.in_stock),
       featured: Boolean(editing.featured),
-      status: editing.status ?? "active",
+      status: target,
       sort_order: Number(editing.sort_order ?? 0),
     };
 
@@ -255,7 +257,7 @@ function ProductsPage() {
     }
 
     setSaving(false);
-    toast.success(editing.id ? "Product updated" : "Product created");
+    toast.success(target === "draft" ? "Saved as draft — hidden from the shop" : "Published to the shop");
     setEditing(null);
     refresh();
   };
@@ -445,8 +447,11 @@ function ProductsPage() {
 
             <div className="flex items-center justify-end gap-2 p-5 border-t border-zinc-800">
               <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800">Cancel</button>
-              <button onClick={onSave} disabled={saving || rendering || uploading || aiBusy || editing.imagePending} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
-                {saving ? "Saving…" : editing.id ? "Save Changes" : "Create Product"}
+              <button onClick={() => onSave("draft")} disabled={saving || rendering || uploading || aiBusy} className="px-4 py-2 rounded-lg border border-zinc-700 text-zinc-200 hover:bg-zinc-800 font-semibold disabled:opacity-50">
+                Save as Draft
+              </button>
+              <button onClick={() => onSave("active")} disabled={saving || rendering || uploading || aiBusy || editing.imagePending} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
+                {saving ? "Saving…" : "Publish"}
               </button>
             </div>
           </div>

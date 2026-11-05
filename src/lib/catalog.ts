@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { fallbackProducts, productImages, type YprProduct } from "@/lib/products";
 import { fallbackVariants, type PackVariant } from "@/lib/variants";
+import cutoutLifeOrange from "@/assets/cutout-life-line-orange.png";
+import cutoutLifeGreen from "@/assets/cutout-life-line-green.png";
+import cutoutGold from "@/assets/cutout-brunda-gold.png";
+import cutoutOutlook from "@/assets/cutout-ypr-outlook.png";
 
 /**
  * Single shared catalog store for the whole storefront.
@@ -40,8 +44,18 @@ const listeners = new Set<(c: Catalog) => void>();
 let started = false;
 let reloadTimer: ReturnType<typeof setTimeout> | undefined;
 
+/** Background-free cutouts for the original catalog photos (which were stored with backdrops). */
+const cutouts: Record<string, string> = {
+  "life-line-sona-masoori-rice": cutoutLifeOrange,
+  "life-line": cutoutLifeGreen,
+  "brunda-gold-sona-masoori-rice": cutoutGold,
+  "ypr-out-look-sona-masoori-rice": cutoutOutlook,
+};
+
 export function imageFor(p: YprProduct): string {
   const uploaded = p.image_url && /^https?:\/\//.test(p.image_url) ? p.image_url : undefined;
+  // Newly converted uploads ("3d-" files) are already background-free; prefer them.
+  if (cutouts[p.slug] && !(uploaded && uploaded.includes("/products/3d-"))) return cutouts[p.slug];
   return uploaded ?? productImages[p.slug] ?? p.image_url ?? "";
 }
 
