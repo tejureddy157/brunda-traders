@@ -433,6 +433,11 @@
 .product-stage { background: transparent; }
 .product-bag { filter: drop-shadow(var(--product-shadow)); }
 .home-hero { min-height: min(480px, calc(100svh - 150px)); }
+/* On tablet/desktop the hero fills the space below the 64px header exactly,
+   so the next section never peeks in and the stats stay above the fold. */
+@media (min-width: 768px) {
+  .home-hero { min-height: calc(100svh - 64px); }
+}
 .journey-stage { scroll-margin-top: 80px; }
 .journey-wrap { height: auto; }
 @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
