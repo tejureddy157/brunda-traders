@@ -120,41 +120,34 @@ function Hero() {
 
 /* ================= PRODUCTS ================= */
 
-function FeaturedCard({ p }: { p: YprProduct }) {
+function FeaturedCard({ p, i }: { p: YprProduct; i: number }) {
   const { add } = useCart();
   const { variants } = useCatalog();
   const options = variantsFor(variants, p);
   const [kg, setKg] = useState<number>(26);
   const variant = options.find((o) => o.weight_kg === kg) ?? options[options.length - 1];
+  if (!variant) return null;
   return (
-    <article className="group relative flex h-full flex-col rounded-[2rem] bg-card/90 backdrop-blur-sm border border-border/60 shadow-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant">
-      <div className="relative aspect-square overflow-hidden rounded-t-[2rem]">
-        <ProductShot src={imageFor(p)} alt={p.name} className="absolute inset-0" />
+    <article className="home-pick group relative flex flex-col rounded-3xl bg-card/90 border border-border/60 shadow-soft transition-smooth hover:-translate-y-1.5 hover:shadow-elegant overflow-hidden" style={{ animationDelay: `${i * 0.12}s` }}>
+      <div className="home-pick-shine" aria-hidden />
+      <div className="relative aspect-[4/3] bg-gradient-to-b from-secondary/40 to-transparent">
+        <ProductShot src={imageFor(p)} alt={p.name} className="absolute inset-3 transition-transform duration-500 group-hover:scale-105" />
       </div>
-
-      <div className="px-7 pb-7 pt-1 flex flex-col flex-1">
-
-        <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-primary/80 line-clamp-1">{p.badge}</p>
-        <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-bold line-clamp-2 min-h-[4rem]">{p.name}</h3>
-        <p className="mt-2 text-[15px] text-muted-foreground leading-relaxed line-clamp-2 min-h-[3rem]">{p.tagline}</p>
-
-        <div className="mt-5 flex gap-1.5">
+      <div className="px-5 pb-5 pt-2 flex flex-col flex-1">
+        <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-accent line-clamp-1">{p.badge}</p>
+        <h3 className="mt-1 font-serif text-lg leading-tight font-bold line-clamp-1">{p.name}</h3>
+        <p className="mt-1 text-sm text-muted-foreground line-clamp-2 min-h-[2.5rem]">{p.tagline}</p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {options.map((o) => (
-            <button
-              key={o.weight_kg}
-              onClick={() => setKg(o.weight_kg)}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-bold border transition-smooth ${variant.weight_kg === o.weight_kg ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:border-primary/50"}`}
-            >
+            <button key={o.weight_kg} onClick={() => setKg(o.weight_kg)}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-smooth ${variant.weight_kg === o.weight_kg ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground hover:border-primary/50"}`}>
               {o.weight_kg} kg
             </button>
           ))}
         </div>
-
-        <div className="mt-auto pt-5 border-t border-border/70 flex items-end justify-between gap-3">
-
+        <div className="mt-auto pt-4 flex items-end justify-between gap-3">
           <div>
-            <div className="text-sm text-muted-foreground">{variant.weight_kg} kg</div>
-            <div className="font-serif text-xl font-bold text-primary">{inr(variant.price_inr)}</div>
+            <div className="font-serif text-lg font-bold text-primary">{inr(variant.price_inr)}</div>
             <div className="text-[11px] text-muted-foreground">≈ ₹{perKg(variant)}/kg</div>
           </div>
           <button
@@ -162,9 +155,8 @@ function FeaturedCard({ p }: { p: YprProduct }) {
               add({ slug: `${p.slug}-${variant.weight_kg}kg`, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: imageFor(p) });
               toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
             }}
-            className="btn-luxe inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
-          >
-            <ShoppingCart className="h-4 w-4" /> Add
+            className="btn-luxe inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground">
+            <ShoppingCart className="h-3.5 w-3.5" /> Add
           </button>
         </div>
       </div>
@@ -174,30 +166,21 @@ function FeaturedCard({ p }: { p: YprProduct }) {
 
 function ProductsSection() {
   const { products: catalogProducts } = useCatalog();
-
+  const picks = [...catalogProducts].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 3);
   return (
-
-    <section id="products" className="container-page py-24 md:py-32">
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-4">Our Collection</p>
-        <h2 className="font-serif text-4xl md:text-6xl font-bold leading-tight">Premium Rice Brands</h2>
-        <p className="mt-5 text-lg text-muted-foreground">
-          Carefully sourced and processed by <b>Padmavathi Rice Industries, Ballari</b>. Each brand represents a commitment to purity, taste, and nutrition.
-        </p>
-      </div>
-
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {catalogProducts.map((p) => <FeaturedCard key={p.slug} p={p} />)}
-      </div>
-
-
-      <div className="mt-12 text-center">
-        <Link to="/products" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
-          View Full Collection <ArrowRight className="h-4 w-4" />
+    <section id="products" className="container-page py-14 md:py-20">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+        <div className="max-w-xl">
+          <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-accent mb-2">Our Collection</p>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold leading-tight">Premium Rice Brands</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Carefully sourced and processed by <b>Padmavathi Rice Industries, Ballari</b>.</p>
+        </div>
+        <Link to="/products" className="group inline-flex items-center gap-2 self-start md:self-auto rounded-full border border-primary/30 px-5 py-2.5 text-sm text-primary font-bold hover:bg-primary hover:text-primary-foreground transition-smooth">
+          View all rice <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
-        <p className="mt-6 text-xs text-muted-foreground">
-          Processed & Packed by Padmavathi Rice Industries, Ballari. Marketed by M/s. Brunda Traders, YPR &amp; Sons.
-        </p>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+        {picks.map((p, i) => <FeaturedCard key={p.slug} p={p} i={i} />)}
       </div>
     </section>
   );
