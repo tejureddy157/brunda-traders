@@ -1,4 +1,8 @@
 # Requested improvements
+- [x] Keep WhatsApp checkout; defer online payment options for now.
+- [ ] Finish non-generative, approval-gated product photo publishing and verify a draft/preview flow without changing live listings.
+- [ ] Refine premium storefront motion and visual consistency; verify desktop and phone layouts.
+- [ ] Check current site errors and run the relevant product-listing tests.
 - [ ] Compact header and expand family story with smaller About photos.
 - [ ] Refresh owner portal palette and restrained motion.
 - [ ] Remove backgrounds from existing bags and validate future transparent conversions.
