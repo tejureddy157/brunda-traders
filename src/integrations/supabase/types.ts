@@ -151,6 +151,69 @@ export type Database = {
         }
         Relationships: []
       }
+      guest_order_requests: {
+        Row: {
+          address_line1: string
+          address_line2: string | null
+          city: string
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          items: Json
+          notes: string | null
+          phone: string
+          pincode: string
+          shipping_inr: number
+          state: string
+          status: string
+          subtotal_inr: number
+          total_inr: number
+          tracking_token_hash: string
+          updated_at: string
+        }
+        Insert: {
+          address_line1: string
+          address_line2?: string | null
+          city: string
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          items: Json
+          notes?: string | null
+          phone: string
+          pincode: string
+          shipping_inr?: number
+          state: string
+          status?: string
+          subtotal_inr: number
+          total_inr: number
+          tracking_token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          address_line1?: string
+          address_line2?: string | null
+          city?: string
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          items?: Json
+          notes?: string | null
+          phone?: string
+          pincode?: string
+          shipping_inr?: number
+          state?: string
+          status?: string
+          subtotal_inr?: number
+          total_inr?: number
+          tracking_token_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           business_type: string | null
