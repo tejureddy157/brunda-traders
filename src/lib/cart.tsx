@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 export type CartItem = {
   slug: string;
+  product_slug: string;
   name: string;
   weight_kg: number;
   price_inr: number;

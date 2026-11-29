@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRequireAdmin } from "@/lib/admin";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { Plus, Pencil, Trash2, Search, Package, X, Upload, Sparkles, Layers } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, Package, X, Sparkles, Layers } from "lucide-react";
 import { inr } from "@/lib/cart";
 import { toast } from "sonner";
 import { describeProductImage } from "@/lib/ai-vision.functions";
-import { optimizeProductImage } from "@/lib/product-image";
-import { streamImage } from "@/lib/stream-image";
+import { ImageStudio, type ImageDecision } from "@/components/admin/ImageStudio";
 
 export const Route = createFileRoute("/admin/products")({
   head: () => pageHead('Products — Brunda Traders Admin', 'Manage products for Brunda Traders through the secure owner portal.', true),
@@ -32,17 +31,22 @@ type Product = {
   featured: boolean;
   status: string;
   sort_order: number;
+  original_image_url: string | null;
+  image_processing_status: string;
+  image_processing_error: string | null;
+  image_last_processed_at: string | null;
 };
 
 type Pack = { id?: string; weight_kg: number; price_inr: number; mrp_inr: number; active: boolean; _delete?: boolean };
 
-type Draft = Partial<Product> & { packs: Pack[]; sourceImage?: string; imagePending?: boolean; imageError?: string };
+type Draft = Partial<Product> & { packs: Pack[]; imagePending?: boolean; imageError?: string };
 
 const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const emptyDraft = (): Draft => ({
   slug: "", name: "", category: "Sona Masoori Rice", description: "", image_url: "",
+  original_image_url: null, image_processing_status: "pending", image_processing_error: null, image_last_processed_at: null,
   wholesale_price_inr: null, stock_qty: 0, min_stock_threshold: 10,
   in_stock: true, featured: false, status: "active", sort_order: 0,
   packs: [
@@ -59,7 +63,6 @@ function ProductsPage() {
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
 
   const refresh = async () => {
@@ -106,62 +109,7 @@ function ProductsPage() {
   const patchPack = (i: number, patch: Partial<Pack>) =>
     setEditing((d) => (d ? { ...d, packs: d.packs.map((p, idx) => (idx === i ? { ...p, ...patch } : p)) } : d));
 
-  /* ---------- image upload + AI autofill ---------- */
-
-  const onPickFile = async (file: File) => {
-    if (!editing) return;
-    if (!file.type.startsWith("image/")) return toast.error("Please choose an image file");
-    if (file.size > 8 * 1024 * 1024) return toast.error("Image must be under 8 MB");
-    setUploading(true);
-    let optimized: Blob;
-    try { optimized = await optimizeProductImage(file); }
-    catch { setUploading(false); return toast.error("Could not read this image. Choose a JPG, PNG or WebP photo."); }
-    const path = `products/${crypto.randomUUID()}.webp`;
-    const { error } = await supabase.storage.from("product-images").upload(path, optimized, { contentType: "image/webp", upsert: false });
-    if (error) { setUploading(false); return toast.error(error.message); }
-    const { data: signed, error: sErr } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
-    setUploading(false);
-    if (sErr || !signed) return toast.error(sErr?.message ?? "Could not read uploaded image");
-    setEditing((d) => (d ? { ...d, sourceImage: signed.signedUrl, imagePending: true, imageError: undefined } : d));
-    toast.success("Image uploaded — creating realistic 3D bag…");
-    autoFill(signed.signedUrl);
-    void render3d(new File([optimized], "bag.webp", { type: "image/webp" }));
-  };
-
-  const [rendering, setRendering] = useState(false);
-  const [renderPreview, setRenderPreview] = useState<string | null>(null);
-  const render3d = async (file: File) => {
-    setRendering(true);
-    setRenderPreview(null);
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const fd = new FormData();
-      fd.append("image", file);
-      let finalImage: string | undefined;
-      await streamImage("/api/render-bag", fd, (src, isFinal) => {
-        setRenderPreview(src);
-        if (isFinal) finalImage = src;
-      }, undefined, { Authorization: `Bearer ${session?.access_token ?? ""}` });
-      if (!finalImage) throw new Error("No finished bag image returned");
-      const source = await (await fetch(finalImage)).blob();
-      const optimized = await optimizeProductImage(source, true);
-      const path = `products/3d-${crypto.randomUUID()}.webp`;
-      const { error } = await supabase.storage.from("product-images").upload(path, optimized, { contentType: "image/webp" });
-      if (error) throw error;
-      const { data: signed } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
-      if (!signed) throw new Error("Could not save the 3D image");
-      setEditing((d) => (d ? { ...d, image_url: signed.signedUrl, sourceImage: undefined, imagePending: false, imageError: undefined } : d));
-      toast.success("3D bag ready — save the product to publish it");
-    } catch (e) {
-      const message = e instanceof Error ? e.message : "3D conversion failed";
-      setEditing((d) => d ? { ...d, imagePending: true, imageError: message } : d);
-      toast.error(message);
-    } finally {
-      setRendering(false);
-      setRenderPreview(null);
-    }
-  };
-
+  /* ---------- AI-assisted product details ---------- */
   const autoFill = async (url?: string) => {
     const imageUrl = url ?? editing?.image_url;
     if (!imageUrl) return toast.error("Add an image first");
@@ -190,12 +138,11 @@ function ProductsPage() {
 
   const onSave = async (target: "draft" | "active" = "active") => {
     if (!editing) return;
-    if (rendering || uploading) return toast.error("Please wait for the image to finish processing");
-    if (target === "active" && editing.imagePending) return toast.error("A finished background-free bag image is required before publishing");
-    if (target === "draft" && editing.imagePending && editing.sourceImage) editing.image_url = editing.image_url || editing.sourceImage;
     const packs = editing.packs.filter((p) => !p._delete && p.weight_kg > 0);
     if (!editing.name?.trim()) return toast.error("Product name is required");
     if (!editing.image_url) return toast.error("Please add a product image");
+    if (editing.imagePending || editing.image_processing_status !== "approved") return toast.error("Approve the background-free product photo before saving");
+    if (aiBusy) return toast.error("Please wait for the product details to finish");
     if (packs.length === 0) return toast.error("Add at least one bag size");
 
     setSaving(true);
@@ -209,6 +156,10 @@ function ProductsPage() {
       category: editing.category ?? "Rice",
       description: editing.description ?? "",
       image_url: editing.image_url,
+      original_image_url: editing.original_image_url ?? null,
+      image_processing_status: editing.image_processing_status ?? "approved",
+      image_processing_error: editing.image_processing_error ?? null,
+      image_last_processed_at: editing.image_last_processed_at ?? null,
       weight_kg: base.weight_kg,
       price_inr: base.price_inr,
       stock_qty: Number(editing.stock_qty ?? 0),
@@ -357,29 +308,33 @@ function ProductsPage() {
             </div>
 
             <div className="p-5 space-y-5 max-h-[72vh] overflow-y-auto">
-              {/* Image from files */}
+              {/* Product photo approval */}
               <Field label="Product photo *">
-                <div className="flex items-start gap-4">
-                  <div className="h-28 w-28 shrink-0 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center">
-                    {renderPreview || editing.sourceImage || editing.image_url
-                      ? <img src={renderPreview ?? editing.sourceImage ?? editing.image_url} alt="Product preview" className={`h-full w-full object-contain transition-[filter] ${renderPreview ? "blur-xl" : "blur-0"}`} />
-                      : <Package className="h-7 w-7 text-zinc-700" />}
-                  </div>
-                  <div className="space-y-2">
-                    <label className="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium px-3 py-2 rounded-lg cursor-pointer">
-                      <Upload className="h-4 w-4" /> {uploading ? "Uploading…" : "Choose from files"}
-                      <input type="file" accept="image/jpeg,image/png,image/webp" disabled={rendering || uploading || aiBusy} className="hidden"
-                        onChange={(e) => { const f = e.target.files?.[0]; if (f) onPickFile(f); e.target.value = ""; }} />
-                    </label>
-                    <button type="button" onClick={() => autoFill()} disabled={aiBusy || !editing.image_url}
-                      className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-medium px-3 py-2 rounded-lg disabled:opacity-40">
-                      <Sparkles className="h-4 w-4" /> {aiBusy ? "Reading image…" : "Generate name & description"}
-                    </button>
-                    {rendering && <p className="text-xs text-amber-300 animate-pulse">Creating realistic 3D bag (about 30–60s)…</p>}
-                    {editing.imageError && <p role="alert" className="text-xs text-destructive">{editing.imageError}</p>}
-                    <p className="text-xs text-zinc-500 max-w-xs">Upload a flat bag photo — it is turned into a realistic 3D bag automatically, and the name, category and description are filled in automatically from the pack.</p>
-                  </div>
-                </div>
+                <ImageStudio
+                  current={editing.image_url}
+                  original={editing.original_image_url}
+                  onFile={(url) => {
+                    setEditing((d) => d ? { ...d, original_image_url: url, imagePending: true, image_processing_status: "pending", image_processing_error: null } : d);
+                    void autoFill(url);
+                  }}
+                  onChange={(decision: ImageDecision) => {
+                    setEditing((d) => d ? {
+                      ...d,
+                      image_url: decision.image_url,
+                      original_image_url: decision.original_image_url,
+                      image_processing_status: decision.image_processing_status,
+                      image_processing_error: decision.image_processing_error,
+                      image_last_processed_at: decision.image_last_processed_at,
+                      imagePending: decision.image_processing_status !== "approved",
+                      imageError: decision.image_processing_error ?? undefined,
+                    } : d);
+                  }}
+                />
+                <button type="button" onClick={() => autoFill()} disabled={aiBusy || !editing.image_url}
+                  className="mt-3 inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-3 py-2 text-sm font-medium text-emerald-300 disabled:opacity-40">
+                  <Sparkles className="h-4 w-4" /> {aiBusy ? "Reading image…" : "Generate name & description"}
+                </button>
+                {editing.imageError && <p role="alert" className="mt-2 text-xs text-destructive">{editing.imageError}</p>}
               </Field>
 
               <div className="grid sm:grid-cols-2 gap-3">
@@ -447,10 +402,10 @@ function ProductsPage() {
 
             <div className="flex items-center justify-end gap-2 p-5 border-t border-zinc-800">
               <button onClick={() => setEditing(null)} className="px-4 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800">Cancel</button>
-              <button onClick={() => onSave("draft")} disabled={saving || rendering || uploading || aiBusy} className="px-4 py-2 rounded-lg border border-zinc-700 text-zinc-200 hover:bg-zinc-800 font-semibold disabled:opacity-50">
+              <button onClick={() => onSave("draft")} disabled={saving || aiBusy || editing.imagePending || editing.image_processing_status !== "approved"} className="px-4 py-2 rounded-lg border border-zinc-700 text-zinc-200 hover:bg-zinc-800 font-semibold disabled:opacity-50">
                 Save as Draft
               </button>
-              <button onClick={() => onSave("active")} disabled={saving || rendering || uploading || aiBusy || editing.imagePending} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
+              <button onClick={() => onSave("active")} disabled={saving || aiBusy || editing.imagePending || editing.image_processing_status !== "approved"} className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold disabled:opacity-50">
                 {saving ? "Saving…" : "Publish"}
               </button>
             </div>

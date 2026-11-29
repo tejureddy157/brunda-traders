@@ -10,21 +10,41 @@ export type EnhanceOptions = {
   padding: number;
   /** Vertical nudge, percent of canvas (-15..15). */
   offsetY: number;
-  background: "ivory" | "cream" | "white";
 };
 
-export const defaultEnhance: EnhanceOptions = { tolerance: 38, padding: 9, offsetY: 0, background: "ivory" };
+export const defaultEnhance: EnhanceOptions = { tolerance: 38, padding: 9, offsetY: 0 };
 
 export type EnhanceResult = { blob: Blob; url: string; warnings: string[] };
 
-const BG: Record<EnhanceOptions["background"], [string, string]> = {
-  ivory: ["#FFFEFA", "#F4F0E3"],
-  cream: ["#F8F2E2", "#EBE3CC"],
-  white: ["#FFFFFF", "#F3F3F1"],
-};
-
 export const OUT_W = 1000;
 export const OUT_H = 1250;
+
+/** Require meaningful alpha transparency before an image can be published. */
+export function hasTransparentPixels(rgba: ArrayLike<number>, minimumCoverage = 0.005): boolean {
+  if (rgba.length < 4 || rgba.length % 4 !== 0) return false;
+  let transparent = 0;
+  const pixels = rgba.length / 4;
+  for (let offset = 3; offset < rgba.length; offset += 4) {
+    const alpha = rgba[offset];
+    if (alpha !== undefined && alpha < 250) transparent += 1;
+  }
+  return transparent / pixels >= minimumCoverage;
+}
+
+export async function blobHasTransparentPixels(blob: Blob): Promise<boolean> {
+  const bitmap = await createImageBitmap(blob);
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return false;
+    context.drawImage(bitmap, 0, 0);
+    return hasTransparentPixels(context.getImageData(0, 0, canvas.width, canvas.height).data);
+  } finally {
+    bitmap.close();
+  }
+}
 
 export async function enhanceBagPhoto(source: Blob, opts: EnhanceOptions): Promise<EnhanceResult> {
   const bitmap = await createImageBitmap(source);
@@ -59,7 +79,8 @@ export async function enhanceBagPhoto(source: Blob, opts: EnhanceOptions): Promi
     for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
     for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
     while (stack.length) {
-      const i = stack.pop()!;
+      const i = stack.pop();
+      if (i === undefined) continue;
       const x = i % w, y = (i / w) | 0;
       if (x > 0) push(i - 1);
       if (x < w - 1) push(i + 1);
@@ -96,31 +117,28 @@ export async function enhanceBagPhoto(source: Blob, opts: EnhanceOptions): Promi
   // 4. Composite on studio background, centred with padding and soft shadow.
   const out = document.createElement("canvas");
   out.width = OUT_W; out.height = OUT_H;
-  const o = out.getContext("2d")!;
-  const [c1, c2] = BG[opts.background];
-  const g = o.createRadialGradient(OUT_W / 2, OUT_H * 0.4, 50, OUT_W / 2, OUT_H / 2, OUT_H * 0.75);
-  g.addColorStop(0, c1); g.addColorStop(1, c2);
-  o.fillStyle = g; o.fillRect(0, 0, OUT_W, OUT_H);
+  const o = out.getContext("2d");
+  if (!o) throw new Error("Image processing is not available in this browser");
   const pad = Math.max(0, Math.min(30, opts.padding)) / 100;
   const fit = Math.min((OUT_W * (1 - pad * 2)) / bw, (OUT_H * (1 - pad * 2)) / bh);
   const dw = bw * fit, dh = bh * fit;
   const dx = (OUT_W - dw) / 2;
   const dy = (OUT_H - dh) / 2 + (opts.offsetY / 100) * OUT_H;
-  if (opts.tolerance > 0) {
-    o.save();
-    o.fillStyle = "rgba(20,43,32,0.16)";
-    o.filter = "blur(18px)";
-    o.beginPath();
-    o.ellipse(OUT_W / 2, dy + dh - 6, dw * 0.42, Math.max(10, dh * 0.035), 0, 0, Math.PI * 2);
-    o.fill();
-    o.restore();
-  }
   o.imageSmoothingQuality = "high";
   o.filter = "contrast(1.03) saturate(1.03)";
+  o.shadowColor = "rgba(20,43,32,0.20)";
+  o.shadowBlur = 18;
+  o.shadowOffsetY = 4;
   o.drawImage(work, l, t, bw, bh, dx, dy, dw, dh);
   o.filter = "none";
+  o.shadowColor = "transparent";
+  o.shadowBlur = 0;
+  o.shadowOffsetY = 0;
 
   const blob = await new Promise<Blob>((res, rej) => out.toBlob((x) => (x ? res(x) : rej(new Error("Could not export image"))), "image/webp", 0.86));
+  if (!(await blobHasTransparentPixels(blob))) {
+    throw new Error("The background is still visible. Use a plain, contrasting surface or adjust background removal before approving.");
+  }
   return { blob, url: URL.createObjectURL(blob), warnings };
 }
 

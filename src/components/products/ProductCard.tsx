@@ -9,7 +9,7 @@ import { ProductShot } from "@/components/site/ProductShot";
 
 export function addVariantToCart(add: ReturnType<typeof useCart>["add"], p: YprProduct, v: PackVariant, qty = 1) {
   for (let i = 0; i < qty; i++) {
-    add({ slug: `${p.slug}-${v.weight_kg}kg`, name: `${p.name} (${v.weight_kg} kg)`, weight_kg: v.weight_kg, price_inr: v.price_inr, image: imageFor(p) });
+    add({ product_slug: p.slug, slug: `${p.slug}-${v.weight_kg}kg`, name: `${p.name} (${v.weight_kg} kg)`, weight_kg: v.weight_kg, price_inr: v.price_inr, image: imageFor(p) });
   }
   toast.success(`${p.name} ${v.weight_kg} kg added to cart`);
 }

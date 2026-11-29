@@ -152,7 +152,7 @@ function FeaturedCard({ p, i }: { p: YprProduct; i: number }) {
           </div>
           <button
             onClick={() => {
-              add({ slug: `${p.slug}-${variant.weight_kg}kg`, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: imageFor(p) });
+              add({ product_slug: p.slug, slug: `${p.slug}-${variant.weight_kg}kg`, name: `${p.name} (${variant.weight_kg} kg)`, weight_kg: variant.weight_kg, price_inr: variant.price_inr, image: imageFor(p) });
               toast.success(`${p.name} ${variant.weight_kg}kg added to cart`);
             }}
             className="btn-luxe inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground">
