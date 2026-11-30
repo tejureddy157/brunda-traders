@@ -1,5 +1,6 @@
 # Requested improvements
 - [x] Keep WhatsApp checkout; defer online payment options for now.
+- [x] Respect the disconnected Shopify store; keep checkout on WhatsApp unless the user reconnects it.
 - [ ] Add secure customer order tracking without accounts to the WhatsApp order-request flow.
 - [ ] Finish non-generative, approval-gated product photo publishing and verify a draft/preview flow without changing live listings.
 - [ ] Refine premium storefront motion and visual consistency; verify desktop and phone layouts.
