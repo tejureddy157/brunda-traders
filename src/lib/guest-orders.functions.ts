@@ -1,4 +1,5 @@
-import { createServerFn, setResponseHeader } from "@tanstack/react-start";
+import { createServerFn } from "@tanstack/react-start";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 const orderInputSchema = z.object({
@@ -22,13 +23,27 @@ const orderInputSchema = z.object({
 
 const tokenSchema = z.object({ token: z.string().regex(/^[0-9a-f]{64}$/) });
 
-type OrderSnapshot = {
+export type GuestOrderSnapshot = {
   product_name: string;
   weight_kg: number;
   quantity: number;
   unit_price_inr: number;
   line_total_inr: number;
 };
+
+export type GuestOrderLookup =
+  | { found: false }
+  | {
+      found: true;
+      reference: string;
+      created_at: string;
+      updated_at: string;
+      status: string;
+      items: GuestOrderSnapshot[];
+      subtotal_inr: number;
+      shipping_inr: number;
+      total_inr: number;
+    };
 
 function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -61,7 +76,7 @@ export const createGuestOrder = createServerFn({ method: "POST" })
 
     const productBySlug = new Map(products.map((product) => [product.slug, product]));
     const variantByKey = new Map(variants.map((variant) => [`${variant.product_slug}:${Number(variant.weight_kg)}`, variant]));
-    const items: OrderSnapshot[] = [];
+    const items: GuestOrderSnapshot[] = [];
 
     for (const requested of data.items) {
       const product = productBySlug.get(requested.product_slug);
@@ -125,7 +140,7 @@ export const createGuestOrder = createServerFn({ method: "POST" })
 
 export const getGuestOrderByToken = createServerFn({ method: "POST" })
   .inputValidator((input) => tokenSchema.parse(input))
-  .handler(async ({ data }) => {
+  .handler(async ({ data }): Promise<GuestOrderLookup> => {
     setResponseHeader("Cache-Control", "private, no-store");
     const trackingTokenHash = await hashToken(data.token);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -143,7 +158,7 @@ export const getGuestOrderByToken = createServerFn({ method: "POST" })
       created_at: order.created_at,
       updated_at: order.updated_at,
       status: order.status,
-      items: order.items as OrderSnapshot[],
+      items: order.items as GuestOrderSnapshot[],
       subtotal_inr: Number(order.subtotal_inr),
       shipping_inr: Number(order.shipping_inr),
       total_inr: Number(order.total_inr),

@@ -43,7 +43,6 @@ function Checkout() {
   });
 
   if (receipt) {
-    const trackingPath = `/track/${receipt.token}`;
     return (
       <div className="container-page py-10 md:py-16">
         <section className="mx-auto max-w-2xl border-y border-gold/35 py-9 md:py-12" aria-labelledby="request-ready-title">
@@ -85,9 +84,9 @@ function Checkout() {
       const saved = await saveOrder({ data: {
         full_name: d.full_name,
         phone: d.phone,
-        email: d.email,
-        business_name: d.business,
-        gst_number: d.gst,
+        email: d.email ?? "",
+        business_name: d.business ?? "",
+        gst_number: d.gst ?? "",
         address_line1: d.address,
         address_line2: "",
         city: d.city,

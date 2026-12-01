@@ -3,15 +3,16 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check, Clock3, PackageCheck, RefreshCw, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/page-head";
-import { getGuestOrderByToken } from "@/lib/guest-orders.functions";
+import { getGuestOrderByToken, type GuestOrderLookup } from "@/lib/guest-orders.functions";
 import { guestOrderStatuses, isGuestOrderStatus } from "@/lib/guest-order-utils";
 import { inr } from "@/lib/cart";
 
-const trackingQuery = (token: string) => queryOptions({
+const trackingQuery = (token: string) => queryOptions<GuestOrderLookup>({
   queryKey: ["guest-order-tracking", token],
-  queryFn: () => /^[0-9a-f]{64}$/.test(token)
-    ? getGuestOrderByToken({ data: { token } })
-    : Promise.resolve({ found: false as const }),
+  queryFn: async (): Promise<GuestOrderLookup> => {
+    if (!/^[0-9a-f]{64}$/.test(token)) return { found: false };
+    return getGuestOrderByToken({ data: { token } });
+  },
 });
 
 export const Route = createFileRoute("/track/$token")({

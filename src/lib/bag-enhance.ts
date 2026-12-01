@@ -1,7 +1,7 @@
 /**
  * Non-generative product photo enhancement (runs in the browser).
  * Never redraws the bag: it only isolates it from a plain backdrop, corrects
- * levels, centres it and composites it on a studio ivory 4:5 canvas.
+ * levels and centres the transparent cutout on a consistent 4:5 canvas.
  */
 export type EnhanceOptions = {
   /** 0 keeps the original background; higher removes more of the backdrop. */

@@ -38,7 +38,7 @@ export function ImageStudio({ current, original, onChange, onFile }: {
   const [opts, setOpts] = useState<EnhanceOptions>(defaultEnhance);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sourcePreviewRef = useRef<string | null>(null);
   const enhancedPreviewRef = useRef<string | null>(null);
 
@@ -59,7 +59,7 @@ export function ImageStudio({ current, original, onChange, onFile }: {
     setPreview(null);
   };
 
-  const run = async (f: File, o: EnhanceOptions) => {
+  const run = async (f: File, o: EnhanceOptions, sourceUrl = origUrl) => {
     setBusy("Enhancing photo…"); setError(null);
     try {
       const r = await enhanceBagPhoto(f, o);
@@ -69,15 +69,15 @@ export function ImageStudio({ current, original, onChange, onFile }: {
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Enhancement failed";
       setError(msg); clearEnhancedPreview();
-      onChange({ image_url: current ?? "", original_image_url: origUrl, image_processing_status: "failed", image_processing_error: msg, image_last_processed_at: null });
+      onChange({ image_url: current ?? "", original_image_url: sourceUrl, image_processing_status: "failed", image_processing_error: msg, image_last_processed_at: null });
     } finally { setBusy(null); }
   };
 
   useEffect(() => {
     if (!file) return;
-    clearTimeout(timer.current);
+    if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => void run(file, opts), 250);
-    return () => clearTimeout(timer.current);
+    return () => { if (timer.current) clearTimeout(timer.current); };
   }, [opts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pick = async (f: File) => {
@@ -90,17 +90,19 @@ export function ImageStudio({ current, original, onChange, onFile }: {
     setBusy("Saving original photo…");
     setError(null);
     onChange({ image_url: current ?? "", original_image_url: origUrl, image_processing_status: "pending", image_processing_error: null, image_last_processed_at: null });
+    let sourceUrl = origUrl;
     try {
       const url = await store(f, "original");
+      sourceUrl = url;
       setOrigUrl(url); onFile?.(url);
       onChange({ image_url: current ?? "", original_image_url: url, image_processing_status: "pending", image_processing_error: null, image_last_processed_at: null });
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Upload failed";
       setError(msg);
-      onChange({ image_url: current ?? "", original_image_url: origUrl, image_processing_status: "failed", image_processing_error: msg, image_last_processed_at: null });
+      onChange({ image_url: current ?? "", original_image_url: sourceUrl, image_processing_status: "failed", image_processing_error: msg, image_last_processed_at: null });
       setBusy(null); return toast.error(msg);
     }
-    await run(f, defaultEnhance);
+    await run(f, defaultEnhance, sourceUrl);
   };
 
   const approve = async () => {

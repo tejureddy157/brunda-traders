@@ -31,7 +31,6 @@ import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminSecurityRouteImport } from './routes/admin.security'
-import { Route as ApiRenderBagRouteImport } from './routes/api/render-bag'
 import { Route as TrackTokenRouteImport } from './routes/track.$token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -144,11 +143,6 @@ const AdminSecurityRoute = AdminSecurityRouteImport.update({
   path: '/admin/security',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiRenderBagRoute = ApiRenderBagRouteImport.update({
-  id: '/api/render-bag',
-  path: '/api/render-bag',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TrackTokenRoute = TrackTokenRouteImport.update({
   id: '/track/$token',
   path: '/track/$token',
@@ -178,7 +172,6 @@ export interface FileRoutesByFullPath {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
-  '/api/render-bag': typeof ApiRenderBagRoute
   '/track/$token': typeof TrackTokenRoute
 }
 export interface FileRoutesByTo {
@@ -204,7 +197,6 @@ export interface FileRoutesByTo {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
-  '/api/render-bag': typeof ApiRenderBagRoute
   '/track/$token': typeof TrackTokenRoute
 }
 export interface FileRoutesById {
@@ -231,7 +223,6 @@ export interface FileRoutesById {
   '/admin/products': typeof AdminProductsRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
-  '/api/render-bag': typeof ApiRenderBagRoute
   '/track/$token': typeof TrackTokenRoute
 }
 export interface FileRouteTypes {
@@ -259,7 +250,6 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/security'
-    | '/api/render-bag'
     | '/track/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -285,7 +275,6 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/security'
-    | '/api/render-bag'
     | '/track/$token'
   id:
     | '__root__'
@@ -311,7 +300,6 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/reports'
     | '/admin/security'
-    | '/api/render-bag'
     | '/track/$token'
   fileRoutesById: FileRoutesById
 }
@@ -338,7 +326,6 @@ export interface RootRouteChildren {
   AdminProductsRoute: typeof AdminProductsRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AdminSecurityRoute: typeof AdminSecurityRoute
-  ApiRenderBagRoute: typeof ApiRenderBagRoute
   TrackTokenRoute: typeof TrackTokenRoute
 }
 
@@ -498,13 +485,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSecurityRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/render-bag': {
-      id: '/api/render-bag'
-      path: '/api/render-bag'
-      fullPath: '/api/render-bag'
-      preLoaderRoute: typeof ApiRenderBagRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/track/$token': {
       id: '/track/$token'
       path: '/track/$token'
@@ -538,7 +518,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminProductsRoute: AdminProductsRoute,
   AdminReportsRoute: AdminReportsRoute,
   AdminSecurityRoute: AdminSecurityRoute,
-  ApiRenderBagRoute: ApiRenderBagRoute,
   TrackTokenRoute: TrackTokenRoute,
 }
 export const routeTree = rootRouteImport
