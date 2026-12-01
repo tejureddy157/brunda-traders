@@ -6,6 +6,7 @@ import { imageFor } from "@/lib/catalog";
 import { inr, useCart } from "@/lib/cart";
 import { discountPercent, perKgPrice } from "@/lib/product-listing";
 import { ProductShot } from "@/components/site/ProductShot";
+import { Button } from "@/components/ui/button";
 
 export function addVariantToCart(add: ReturnType<typeof useCart>["add"], p: YprProduct, v: PackVariant, qty = 1) {
   for (let i = 0; i < qty; i++) {
@@ -46,14 +47,15 @@ export function ProductCard({ p, options, onOpen, index }: { p: YprProduct; opti
             {off && <span className="text-sm text-muted-foreground line-through">{inr(v.mrp_inr)}</span>}
           </div>
           <div className="h-4 text-[11px] text-muted-foreground">{kg ? `${inr(kg)}/kg · ${v.weight_kg} kg pack` : ""}</div>
-          <button
+          <Button
             type="button"
             disabled={out}
             onClick={() => addVariantToCart(add, p, v)}
-            className="pointer-events-auto relative z-10 mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            size="sm"
+            className="btn-luxe pointer-events-auto relative z-10 mt-3 h-10 w-full rounded-full bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary-glow"
           >
             <ShoppingCart className="h-4 w-4" /> {out ? "Out of stock" : "Add to Cart"}
-          </button>
+          </Button>
         </div>
       </div>
     </article>

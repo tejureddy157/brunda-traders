@@ -31,6 +31,18 @@ export function hasTransparentPixels(rgba: ArrayLike<number>, minimumCoverage = 
   return transparent / pixels >= minimumCoverage;
 }
 
+export function hasTransparentEdges(rgba: ArrayLike<number>, width: number, height: number): boolean {
+  if (width < 2 || height < 2 || rgba.length !== width * height * 4) return false;
+  const samplePoints = [0, 0.25, 0.5, 0.75, 1];
+  for (const point of samplePoints) {
+    const x = Math.round(point * (width - 1));
+    const y = Math.round(point * (height - 1));
+    const edgeOffsets = [x * 4 + 3, ((height - 1) * width + x) * 4 + 3, (y * width) * 4 + 3, (y * width + width - 1) * 4 + 3];
+    if (edgeOffsets.some((offset) => (rgba[offset] ?? 255) >= 32)) return false;
+  }
+  return true;
+}
+
 export async function blobHasTransparentPixels(blob: Blob): Promise<boolean> {
   const bitmap = await createImageBitmap(blob);
   try {
@@ -40,7 +52,8 @@ export async function blobHasTransparentPixels(blob: Blob): Promise<boolean> {
     const context = canvas.getContext("2d", { willReadFrequently: true });
     if (!context) return false;
     context.drawImage(bitmap, 0, 0);
-    return hasTransparentPixels(context.getImageData(0, 0, canvas.width, canvas.height).data);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    return hasTransparentPixels(pixels) && hasTransparentEdges(pixels, canvas.width, canvas.height);
   } finally {
     bitmap.close();
   }
@@ -89,7 +102,7 @@ export async function enhanceBagPhoto(source: Blob, opts: EnhanceOptions): Promi
     }
     let bg = 0; for (let i = 0; i < mask.length; i++) bg += mask[i];
     const share = bg / mask.length;
-    if (share < 0.03) warnings.push("The backdrop could not be separated (busy or similar colour). Try a higher background removal, or a photo on a plain surface.");
+    if (share < 0.03) throw new Error("The backdrop could not be separated. Use a plain, contrasting surface and try again.");
     if (share > 0.97) throw new Error("Background removal also removed the bag. Lower the background removal setting.");
     // Apply soft-edged alpha (3x3 feather).
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {

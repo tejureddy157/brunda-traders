@@ -529,14 +529,21 @@
 /* Products collection */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-.product-card { animation: product-in 0.45s ease-out both; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.product-card:hover { transform: translateY(-4px); box-shadow: 0 22px 48px -24px oklch(0.22 0.06 156 / 0.38); }
-.product-card .product-card-img img { transition: transform 0.4s ease; }
-.product-card:hover .product-card-img img { transform: scale(1.04); }
+.product-card { animation: product-in 0.45s ease-out both; transition: transform 0.45s var(--ease-luxe), box-shadow 0.45s var(--ease-luxe), border-color 0.45s var(--ease-luxe); }
+.product-card:hover, .product-card:focus-within { transform: translateY(-5px); box-shadow: var(--shadow-elegant); border-color: color-mix(in oklab, var(--gold) 68%, var(--border)); }
+.product-card .product-card-img img { transition: transform 0.65s var(--ease-luxe), filter 0.65s var(--ease-luxe); }
+.product-card:hover .product-card-img img, .product-card:focus-within .product-card-img img { transform: translateY(-2px) scale(1.045); }
+.transparency-grid {
+  background-color: var(--card);
+  background-image: linear-gradient(45deg, color-mix(in oklab, var(--muted-foreground) 9%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--muted-foreground) 9%, transparent) 75%),
+    linear-gradient(45deg, color-mix(in oklab, var(--muted-foreground) 9%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--muted-foreground) 9%, transparent) 75%);
+  background-position: 0 0, 10px 10px;
+  background-size: 20px 20px;
+}
 @keyframes product-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .product-card, .product-card .product-card-img img { animation: none; transition: none; }
-  .product-card:hover, .product-card:hover .product-card-img img { transform: none; }
+  .product-card:hover, .product-card:focus-within, .product-card:hover .product-card-img img, .product-card:focus-within .product-card-img img { transform: none; }
 }
 
 

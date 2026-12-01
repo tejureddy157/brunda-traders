@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isGuestOrderStatus, productSlugForCartLine } from "./guest-order-utils";
+import { hasTransparentEdges, hasTransparentPixels } from "./bag-enhance";
 
 describe("guest order helpers", () => {
   it("keeps the catalog slug separate from a selected pack size", () => {
@@ -11,5 +12,14 @@ describe("guest order helpers", () => {
     expect(isGuestOrderStatus("pending")).toBe(true);
     expect(isGuestOrderStatus("delivered")).toBe(true);
     expect(isGuestOrderStatus("refunded")).toBe(false);
+  });
+
+  it("rejects opaque image pixels before an owner can approve a product photo", () => {
+    const opaque = new Uint8ClampedArray([10, 20, 30, 255, 40, 50, 60, 255, 70, 80, 90, 255, 100, 110, 120, 255]);
+    const cutout = new Uint8ClampedArray([10, 20, 30, 0, 40, 50, 60, 255, 70, 80, 90, 255, 100, 110, 120, 0]);
+    expect(hasTransparentPixels(opaque)).toBe(false);
+    expect(hasTransparentPixels(cutout)).toBe(true);
+    expect(hasTransparentEdges(opaque, 2, 2)).toBe(false);
+    expect(hasTransparentEdges(cutout, 2, 2)).toBe(true);
   });
 });

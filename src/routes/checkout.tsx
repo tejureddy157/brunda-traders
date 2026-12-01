@@ -1,5 +1,5 @@
 import { pageHead } from "@/lib/page-head";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -59,7 +59,7 @@ function Checkout() {
               <MessageCircle className="h-4 w-4" /> Send in WhatsApp <ArrowRight className="h-4 w-4" />
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <a href={trackingPath}><PackageCheck className="h-4 w-4" /> Track this request</a>
+              <Link to="/track/$token" params={{ token: receipt.token }}><PackageCheck className="h-4 w-4" /> Track this request</Link>
             </Button>
           </div>
           <div className="mt-7 border-t border-border pt-5">
@@ -72,7 +72,7 @@ function Checkout() {
   }
 
   if (items.length === 0) {
-    return <div className="container-page py-24 text-center"><h1 className="font-serif text-2xl font-semibold">No items to checkout.</h1><Button asChild className="mt-5 rounded-full"><a href="/products">Browse rice</a></Button></div>;
+    return <div className="container-page py-24 text-center"><h1 className="font-serif text-2xl font-semibold">No items to checkout.</h1><Button asChild className="mt-5 rounded-full"><Link to="/products">Browse rice</Link></Button></div>;
   }
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
