@@ -36,6 +36,8 @@ type DbProduct = {
   in_stock: boolean;
   status: string;
   sort_order: number;
+  original_image_url: string | null;
+  image_processing_status: string;
 };
 
 const seed: Catalog = { products: fallbackProducts, variants: {}, loaded: false };
@@ -54,7 +56,9 @@ const cutouts: Record<string, string> = {
 
 export function imageFor(p: YprProduct): string {
   const uploaded = p.image_url && /^https?:\/\//.test(p.image_url) ? p.image_url : undefined;
-  // Newly converted uploads ("3d-" files) are already background-free; prefer them.
+  // Approved uploads have a separate source image; prefer their transparent output over legacy cutouts.
+  if (uploaded && p.original_image_url && p.image_processing_status === "approved") return uploaded;
+  // Preserve earlier converted bags while falling back to bundled cutouts for older opaque photos.
   if (cutouts[p.slug] && !(uploaded && uploaded.includes("/products/3d-"))) return cutouts[p.slug];
   return uploaded ?? productImages[p.slug] ?? p.image_url ?? "";
 }
@@ -82,6 +86,8 @@ function toYpr(row: DbProduct): YprProduct {
     featured: row.featured,
     in_stock: row.in_stock,
     image_url: row.image_url || base?.image_url,
+    original_image_url: row.original_image_url,
+    image_processing_status: row.image_processing_status,
   };
 }
 
@@ -89,7 +95,7 @@ async function load() {
   const [{ data: prods, error: pErr }, { data: vars }] = await Promise.all([
     supabase
       .from("products")
-      .select("id,slug,name,category,description,image_url,weight_kg,price_inr,featured,in_stock,status,sort_order")
+      .select("id,slug,name,category,description,image_url,weight_kg,price_inr,featured,in_stock,status,sort_order,original_image_url,image_processing_status")
       .eq("status", "active")
       .order("sort_order")
       .order("name"),

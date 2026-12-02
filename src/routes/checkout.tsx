@@ -39,7 +39,7 @@ function Checkout() {
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [form, setForm] = useState({
     full_name: "", phone: "", email: "", business: "", gst: "",
-    address: "", city: "", state: "Karnataka", pincode: "", notes: "",
+    address: "", city: "", state: "Karnataka", pincode: "", notes: "", website: "",
   });
 
   if (receipt) {
@@ -93,6 +93,7 @@ function Checkout() {
         state: d.state,
         pincode: d.pincode,
         notes: d.notes ?? "",
+        website: form.website,
         items: items.map((item) => ({
           product_slug: productSlugForCartLine(item),
           weight_kg: item.weight_kg,
@@ -143,6 +144,10 @@ function Checkout() {
       </div>
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <form onSubmit={submit} className="space-y-4" aria-busy={loading}>
+          <label aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0">
+            Leave this field empty
+            <input tabIndex={-1} autoComplete="off" value={form.website} onChange={(event) => setForm({ ...form, website: event.target.value })} />
+          </label>
           <div className="grid sm:grid-cols-2 gap-4">
             <Input required autoComplete="name" placeholder="Full name *" value={form.full_name} onChange={set("full_name")} />
             <Input required autoComplete="tel" placeholder="Mobile number *" value={form.phone} onChange={set("phone")} />

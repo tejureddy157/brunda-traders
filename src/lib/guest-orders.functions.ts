@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
-import { setResponseHeader } from "@tanstack/react-start/server";
+import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 
 const orderInputSchema = z.object({
@@ -14,6 +16,7 @@ const orderInputSchema = z.object({
   state: z.string().trim().min(2).max(80),
   pincode: z.string().trim().min(4).max(10).regex(/^[\d\s-]+$/),
   notes: z.string().trim().max(500),
+  website: z.string().max(0),
   items: z.array(z.object({
     product_slug: z.string().trim().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     weight_kg: z.number().positive().max(1000),
@@ -63,11 +66,35 @@ function makeTrackingToken(): string {
 export const createGuestOrder = createServerFn({ method: "POST" })
   .inputValidator((input) => orderInputSchema.parse(input))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const origin = getRequestHeader("origin");
+    const host = getRequestHeader("host");
+    if (origin && host) {
+      try {
+        if (new URL(origin).host !== host) throw new Error("Orders can only be placed from this website.");
+      } catch {
+        throw new Error("Orders can only be placed from this website.");
+      }
+    }
+    if (data.website) throw new Error("We couldn't prepare this order request.");
+
+    const supabaseUrl = process.env["SUPABASE_URL"];
+    const publishableKey = process.env["SUPABASE_PUBLISHABLE_KEY"];
+    if (!supabaseUrl || !publishableKey) throw new Error("Order service is temporarily unavailable.");
+    const publicClient = createClient<Database>(supabaseUrl, publishableKey, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: {
+        fetch: (input, init) => {
+          const headers = new Headers(init?.headers);
+          if (publishableKey.startsWith("sb_") && headers.get("Authorization") === `Bearer ${publishableKey}`) headers.delete("Authorization");
+          headers.set("apikey", publishableKey);
+          return fetch(input, { ...init, headers });
+        },
+      },
+    });
     const slugs = [...new Set(data.items.map((item) => item.product_slug))];
     const [{ data: products, error: productsError }, { data: variants, error: variantsError }] = await Promise.all([
-      supabaseAdmin.from("products").select("slug,name,status,in_stock").in("slug", slugs).eq("status", "active"),
-      supabaseAdmin.from("product_variants").select("product_slug,weight_kg,price_inr,active").in("product_slug", slugs).eq("active", true),
+      publicClient.from("products").select("slug,name,status,in_stock").in("slug", slugs).eq("status", "active"),
+      publicClient.from("product_variants").select("product_slug,weight_kg,price_inr,active").in("product_slug", slugs).eq("active", true),
     ]);
 
     if (productsError || variantsError || !products || !variants) {
@@ -100,6 +127,7 @@ export const createGuestOrder = createServerFn({ method: "POST" })
     const subtotal = items.reduce((sum, item) => sum + item.line_total_inr, 0);
     const token = makeTrackingToken();
     const trackingTokenHash = await hashToken(token);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: order, error: insertError } = await supabaseAdmin
       .from("guest_order_requests")
       .insert({

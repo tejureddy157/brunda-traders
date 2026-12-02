@@ -75,6 +75,10 @@ export async function enhanceBagPhoto(source: Blob, opts: EnhanceOptions): Promi
   const img = ctx.getImageData(0, 0, w, h);
   const px = img.data;
 
+  if (opts.tolerance === 0 && !(hasTransparentPixels(px) && hasTransparentEdges(px, w, h))) {
+    throw new Error("Turn on background removal before approving a photo with a backdrop.");
+  }
+
   if (sharpness(px, w, h) < 18) warnings.push("The photo looks blurry — please review the result before approving.");
 
   // 1. Background isolation by flood fill from the borders (only plain backdrops).

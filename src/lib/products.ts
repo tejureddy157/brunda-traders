@@ -27,6 +27,8 @@ export type YprProduct = {
   featured: boolean;
   in_stock: boolean;
   image_url?: string;
+  original_image_url?: string | null;
+  image_processing_status?: string;
 };
 
 export const fallbackProducts: YprProduct[] = [
