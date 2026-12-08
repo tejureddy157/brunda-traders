@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, MessageCircle, PackageCheck } from "lucide-react";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => pageHead('Checkout — Brunda Traders', 'Send your Brunda Traders rice order and delivery details through WhatsApp.'),
+  head: () => pageHead('Checkout — Brunda Traders', 'Prepare a Brunda Traders rice order request, continue in WhatsApp, and track its progress privately.'),
   component: Checkout,
 });
 
