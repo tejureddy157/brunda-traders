@@ -1,733 +1,262 @@
-# Brunda Harvest Hub
+# 🌾 BRUNDA HARVEST HUB
+### Premium Rice Trading • Milling • Retail & Wholesale
 
-MASTER PROMPT - M/s Brunda Traders Ecommerce Website
+<p align="center">
+  <strong>M/S BRUNDA TRADERS</strong><br/>
+  From Farm to Family — Quality in Every Grain.
+</p>
 
-Build a complete enterprise-grade, production-ready, fully responsive eCommerce website for "M/s Brunda Traders", a trusted rice trading and rice milling company.
+<p align="center">
+  <img src="https://img.shields.io/badge/Industry-Agriculture%20%26%20Food-2E7D32?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-E--Commerce-C5A253?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Status-In%20Development-1F2937?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Powered%20By-Lovable-8B5CF6?style=flat-square"/>
+</p>
 
-Company Information
+---
 
-Business Name: M/s Brunda Traders
+## ✦ Project Overview
 
-Industry: Rice Trading & Rice Manufacturing
+**Brunda Harvest Hub** is a modern digital commerce platform developed for **M/s Brunda Traders**, a rice trading and milling business focused on delivering quality rice through transparent sourcing, professional processing, and reliable distribution.
 
-Business Model:
+The platform brings together traditional agricultural expertise and modern digital technology to create a seamless experience for retail customers, wholesale buyers, and business administrators.
 
-Wholesale Rice Supply
+From product discovery to order management, the platform is designed to simplify the entire rice purchasing journey.
 
-Retail Rice Sales
+> **Our Philosophy:** Farm Freshness. Trusted Quality. Timeless Tradition.
 
-Direct Farm Procurement
+---
 
-Own Rice Mill
+## ✦ The Brand
 
-Paddy Processing
+**M/s Brunda Traders** operates across the rice supply chain, connecting agricultural procurement with rice processing and distribution.
 
-Rice Packaging
+### Our Business Model
 
-Bulk Orders
+- Direct paddy procurement from farmers.
+- In-house rice milling and processing.
+- Quality inspection, grading, and polishing.
+- Professional rice packaging.
+- Wholesale and bulk distribution.
+- Retail rice sales.
 
-Retail Orders
+### Our Commitment
 
-Company Story:
+Delivering quality rice through responsible sourcing, consistent processing standards, and long-term customer relationships.
 
-M/s Brunda Traders directly procures high-quality paddy from farmers and processes it in its own modern rice mill. The entire process from procurement, cleaning, milling, grading, polishing, packaging, and delivery is handled with strict quality standards. The company serves both wholesale and retail customers and has built long-term trust with customers through quality products and transparent business practices.
+---
 
-Technology Stack
+## ✦ Platform Highlights
 
-Frontend:
+| Experience | Key Capabilities |
+|:--|:--|
+| 🛍️ E-Commerce | Product discovery, cart, wishlist and checkout |
+| 🌾 Product Catalogue | Rice varieties, weight options and stock availability |
+| 📦 Order Management | Order placement, tracking and order history |
+| 🏢 Wholesale Portal | Bulk purchasing and business inquiries |
+| 👤 Customer Portal | Registration, authentication and profile management |
+| ⚙️ Admin Console | Products, orders, customers and inventory |
+| 🤖 AI Assistant | Product guidance and customer support |
+| 💬 WhatsApp Integration | Business communication and order notifications |
+| 📊 Analytics | Sales, revenue and operational insights |
+| 🖼️ Brand Gallery | Farms, milling, processing and packaging |
 
-Next.js 15
+---
 
-React 19
+## ✦ Website Experience
 
-TypeScript
+### 01 — Home
+A premium brand introduction featuring agricultural imagery, brand messaging, product highlights, and conversion-focused calls to action.
 
-Tailwind CSS
+### 02 — About Us
+The company's story, values, mission, vision, procurement practices, and commitment to quality.
 
-Framer Motion
+### 03 — Products
+An organized catalogue featuring premium rice varieties, product descriptions, pricing, weight variants, and availability.
 
-Shadcn UI
+### 04 — Gallery
+A visual showcase of agricultural sourcing, milling infrastructure, processing facilities, packaging, and distribution.
 
-Backend:
+### 05 — Rice Processing
+A detailed presentation of the rice production journey:
 
-Node.js
+`Procurement → Cleaning → Drying → Milling → Sorting → Quality Inspection → Packaging → Delivery`
 
-Express.js
+### 06 — Contact
+Business inquiries, wholesale requests, customer support, contact information, and location details.
 
-PostgreSQL
+---
 
-Prisma ORM
+## ✦ Digital Infrastructure
 
-Authentication:
+### Customer Experience
+- Customer registration and login.
+- Secure authentication.
+- Shopping cart and wishlist.
+- Checkout and order placement.
+- Order tracking and history.
+- Saved delivery addresses.
+- Profile management.
 
-JWT Authentication
-
-Role Based Access Control
-
-Customer Login
-
-Admin Login
-
-Secure Password Hashing using bcrypt
-
-Hosting Ready:
-
-Vercel Frontend
-
-VPS / Railway Backend
-
-PostgreSQL Database
-
-Website Design Requirements
-
-Create a premium agricultural and food industry inspired design.
-
-Color Theory:
-
-Primary Color:
-#2E7D32 (Natural Green)
-
-Secondary Color:
-#F9A825 (Golden Rice)
-
-Accent Color:
-#FFF8E1
-
-Background:
-#FFFFFF
-
-Text:
-#212121
-
-Design Style:
-
-Modern
-
-Premium
-
-Trustworthy
-
-Elegant
-
-Minimalistic
-
-Corporate
-
-Mobile First
-
-Animations:
-
-Smooth Scroll
-
-Fade In
-
-Hover Effects
-
-Card Animations
-
-Image Reveal Effects
-
-Loading Animations
-
-Realistic Images
-
-Use highly realistic and professional images throughout the website.
-
-Image Categories:
-
-Hero Section:
-
-Golden Rice Fields
-
-Farmers Harvesting Paddy
-
-Premium Rice Bags
-
-About Section:
-
-Rice Farms
-
-Farmers
-
-Procurement Process
-
-Rice Mill Section:
-
-Modern Rice Mill
-
-Machinery
-
-Cleaning Process
-
-Sorting Process
-
-Processing Section:
-
-Paddy Cleaning
-
-Drying
-
-Milling
-
-Grading
-
-Packaging
-
-Products:
-
-Premium Rice
-
-Basmati Rice
-
-Sona Masuri
-
-Steam Rice
-
-Raw Rice
-
-Broken Rice
-
-Gallery:
-
-Rice Fields
-
-Rice Mill
-
-Packaging Unit
-
-Storage Facility
-
-Loading and Dispatch
-
-Website Pages
-
-1. Home Page
-
-Sections:
-
-Hero Section
-
-Full Width Hero Banner
-
-Professional Rice Industry Images
-
-CTA Buttons
-
-Headline:
-
-"Farm Fresh Rice Directly From Our Fields To Your Family"
-
-Subheadline:
-
-"Trusted Wholesale & Retail Rice Suppliers With Our Own Rice Milling Infrastructure"
-
-Buttons:
-
-Shop Now
-
-Contact Us
-
-Features Section
-
-Show:
-
-Direct Farm Procurement
-
-Own Rice Mill
-
-Premium Quality
-
-Fast Delivery
-
-Bulk Orders
-
-Trusted Customers
-
-Company Statistics:
-
-Years of Experience
-
-Tons Processed
-
-Happy Customers
-
-Wholesale Partners
-
-2. About Us Page
-
-Company Story
-
-Mission
-
-Vision
-
-Core Values
-
-Why Choose Us
-
-Timeline:
-
-Procurement
-
-Processing
-
-Quality Check
-
-Packaging
-
-Delivery
-
-3. Products Page
-
-Product Categories:
-
-Premium Rice
-
-Sona Masuri
-
-Basmati Rice
-
-Steam Rice
-
-Raw Rice
-
-Broken Rice
-
-Each Product Should Have:
-
-Product Image
-
-Product Name
-
-Description
-
-Weight Variants
-
-Price
-
-Stock Status
-
-Add To Cart
-
-Filters:
-
-Category
-
-Price
-
-Weight
-
-Availability
-
-Search Functionality
-
-4. Gallery Page
-
-Professional Gallery Layout
-
-Categories:
-
-Farms
-
-Rice Mill
-
-Processing
-
-Packaging
-
-Storage
-
-Delivery
-
-Lightbox Preview
-
-Masonry Gallery
-
-5. Rice Processing Page
-
-Explain Complete Process:
-
-Step 1:
-Paddy Procurement
-
-Step 2:
-Cleaning
-
-Step 3:
-Drying
-
-Step 4:
-Milling
-
-Step 5:
-Sorting
-
-Step 6:
-Quality Inspection
-
-Step 7:
-Packaging
-
-Step 8:
-Delivery
-
-Use Professional Infographics
-
-6. Contact Page
-
-Contact Form
-
-Google Map
-
-Business Information
-
-WhatsApp Button
-
-Call Button
-
-Email Button
-
-Inquiry Form
-
-Ecommerce Features
-
-Shopping Cart
-
-Wishlist
-
-Checkout
-
-Coupon System
-
-Order Tracking
-
-Invoice Generation
-
-Order History
-
-Customer Authentication
-
-Customer Registration
-
-Customer Login
-
-Forgot Password
-
-Reset Password
-
-Email Verification
-
-OTP Verification
-
-Profile Management
-
-Saved Addresses
-
-Order History
-
-Wishlist
-
-Admin Authentication
-
-Separate Admin Login Portal
-
-Admin Dashboard UI must be completely different from Customer UI.
-
-Admin Features:
-
-Dashboard Overview
-
-Total Sales
-
-Total Orders
-
-Total Customers
-
-Revenue Analytics
-
-Order Analytics
-
-Product Management
-
-Inventory Management
-
-Customer Management
-
-Gallery Management
-
-Content Management
-
-Website Settings
-
-Admin Dashboard Pages
-
-Dashboard
-
-Orders
-
-Customers
-
-Products
-
-Inventory
-
-Analytics
-
-Gallery
-
-Messages
-
-Settings
-
-Admins
-
-Reports
-
-Customer Management
-
-View Customer Details
-
-Customer Orders
-
-Order Status
-
-Customer Contact Information
-
-Purchase History
-
-Customer Addresses
-
-Order Management
-
-Pending Orders
-
-Processing Orders
-
-Completed Orders
-
-Cancelled Orders
-
-Bulk Order Requests
-
-Wholesale Requests
-
-Notifications System
-
-When Customer Places Order:
-
-Send Email Notification To Admin
-
-Send WhatsApp Notification To Admin
-
-Send Email Confirmation To Customer
-
-Send WhatsApp Confirmation To Customer
-
-Include:
-
-Customer Name
-
-Phone Number
-
-Email
-
-Products Purchased
-
-Quantity
-
-Order Value
-
-Delivery Address
-
-Order ID
-
-WhatsApp Integration
-
-WhatsApp Business API
-
-Automatic Notifications
-
-Order Updates
-
-Customer Support
-
-Inquiry Automation
-
-AI Chatbot
-
-Website AI Assistant
-
-Features:
-
-Answer Product Questions
-
-Rice Type Recommendations
-
-Bulk Order Assistance
-
-Wholesale Inquiry Collection
-
-Lead Generation
-
-Order Status Tracking
-
-Contact Collection
-
-Business Information
-
-Available On Every Page
-
-Floating Chat Widget
-
-Lead Management System
-
-Capture:
-
-Name
-
-Phone
-
-Email
-
-Business Type
-
-Requirement
-
-Store Leads In Database
-
-Admin Can View Leads
-
-SEO Requirements
-
-Advanced SEO
-
-Schema Markup
-
-Open Graph
-
-Meta Tags
-
-Local SEO
-
-Image Optimization
-
-Sitemap
-
-Robots.txt
-
-Performance Requirements
-
-PageSpeed Above 95
-
-Fully Responsive
-
-SEO Optimized
-
-Mobile Friendly
-
-Accessibility Compliant
-
-Fast Loading
-
-Image Optimization
-
-Lazy Loading
-
-Security Requirements
-
-JWT Authentication
-
-Role Based Access
-
-Input Validation
-
-Rate Limiting
-
-CSRF Protection
-
-XSS Protection
-
-SQL Injection Protection
-
-Secure APIs
-
-Database Structure
-
-Users
-
-Admins
-
-Products
-
-Categories
-
-Orders
-
-Order Items
-
-Cart
-
-Wishlist
-
-Addresses
-
-Gallery
-
-Messages
-
-Leads
-
-Notifications
-
-Settings
-
-Final Goal
-
-Create a world-class rice industry eCommerce platform that combines:
-
-Premium Branding
-
-Modern Design
-
-Wholesale Management
-
-Retail Ecommerce
-
-AI Chatbot
-
-WhatsApp Automation
-
-Email Automation
-
-Admin Dashboard
-
-Customer Dashboard
-
-Secure Authentication
-
-Complete Backend Functionality
-
-The website should look comparable to top food manufacturing and agricultural brands while maintaining trust, professionalism, and conversion-focused design.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://brunda-traders.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b24c978a-b4bf-4a40-bc83-ec70ae2a7ddd).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
+### Administrative Experience
+- Dedicated admin dashboard.
+- Sales and revenue overview.
+- Product and category management.
+- Inventory monitoring.
+- Customer management.
+- Order processing and status updates.
+- Gallery and content management.
+- Inquiry and lead management.
+- Business analytics and reports.
+
+### Intelligent Automation
+- AI-powered website assistant.
+- Product recommendations.
+- Wholesale inquiry collection.
+- Lead capture and management.
+- WhatsApp business communication.
+- Automated email notifications.
+- Customer order confirmations.
+
+---
+
+## ✦ Technology Stack
+
+### Frontend
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Shadcn UI
+
+### Backend & Database
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
+
+- Node.js
+- Express.js
+- PostgreSQL
+- Prisma ORM
+
+### Security & Authentication
+- JWT-based authentication.
+- Role-based access control.
+- Bcrypt password hashing.
+- Input validation.
+- Secure API architecture.
+- Rate limiting and security protections.
+
+### Deployment & Infrastructure
+- Vercel — Frontend hosting.
+- Railway / VPS — Backend hosting.
+- PostgreSQL — Database infrastructure.
+
+---
+
+## ✦ Design Philosophy
+
+The visual identity of Brunda Harvest Hub is inspired by agriculture, natural ingredients, and premium food brands.
+
+| Design Element | Brand Direction |
+|:--|:--|
+| Primary | Natural Green `#2E7D32` |
+| Secondary | Golden Rice `#F9A825` |
+| Accent | Warm Ivory `#FFF8E1` |
+| Background | Pure White `#FFFFFF` |
+| Typography | Modern and minimal |
+| Experience | Elegant, responsive and intuitive |
+
+**Design Principles**
+
+- Premium agricultural branding.
+- High-quality visual storytelling.
+- Clean and minimal layouts.
+- Smooth animations and transitions.
+- Mobile-first responsive design.
+- Accessibility and usability.
+
+---
+
+## ✦ Platform Architecture
+
+```text
+                  BRUNDA HARVEST HUB
+                           |
+             +-------------+-------------+
+             |                           |
+       CUSTOMER PORTAL               ADMIN PORTAL
+             |                           |
+      Product Catalogue           Admin Dashboard
+      Shopping Cart               Order Management
+      Wishlist                    Inventory Control
+      Checkout                    Customer Management
+      Order Tracking              Sales Analytics
+             |                           |
+             +-------------+-------------+
+                           |
+                     BACKEND API
+                           |
+             +-------------+-------------+
+             |             |             |
+         Database     Authentication   Automation
+         PostgreSQL   JWT / RBAC       AI / WhatsApp
+         Prisma       Bcrypt           Email
+```
+
+---
+
+## ✦ Project Preview
+
+**Live Website:**  
+[brunda-traders.lovable.app](https://brunda-traders.lovable.app)
+
+**Development Platform:**  
+[Lovable](https://lovable.dev/projects/b24c978a-b4bf-4a40-bc83-ec70ae2a7ddd)
+
+---
+
+## ✦ Getting Started
+
+To run the project locally:
+
+### Prerequisites
+- Node.js
+- npm
+- Git
+
+### Installation
+
+```bash
+git clone <repository-url>
 cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Open your local development server in the browser to explore the application.
+
+---
+
+## ✦ Project Vision
+
+Brunda Harvest Hub aims to bring the traditional rice trading business into the modern digital ecosystem.
+
+By combining agricultural expertise, digital commerce, intelligent automation, and streamlined business operations, the platform aspires to deliver a more connected experience for farmers, customers, retailers, and wholesale partners.
+
+---
+
+<p align="center">
+  <strong>BRUNDA HARVEST HUB</strong><br/>
+  <em>Rooted in Tradition. Designed for Tomorrow.</em>
+  <br/><br/>
+  © M/s Brunda Traders. All Rights Reserved.
+</p>
